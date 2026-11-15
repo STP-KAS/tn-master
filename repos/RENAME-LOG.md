@@ -52,3 +52,7 @@ All renames on Sun 11 Oct 2026 with `gh repo rename`, by STP-KAS. GitHub redirec
 - The four full gusto repos were merged into `tn10-storm-2026-10-02` (`ramp/`, `ledger/`, `match/`); the three sources were archived.
 - Archived (read-only, never deleted): `tn10-storm-2026-09-25-r1-private`, `tn10-storm-2026-09-25-vprogs-desk-private`, `tn10-storm-2026-10-09-challenge`, `tn10-storm-2026-10-11-draft`, the three merged gusto repos, and the five private originals of the new `-public` clean copies.
 - `history/MASTER.md` moved from `tn10-storm-2026-10-10` to [tn-master](../history/MASTER.md) (pointer left).
+
+## 15 Nov 2026, numbered rehearsal series
+
+The 11 Nov prerun series is named `tn10-storm-2026-run-N`. GitHub redirects the older `tn10-storm-2026-11-11-prerun` names. `tn10-storm-2026-run-24-retry-1` is the rename of `tn10-storm-2026-11-11-prerun-24-retry-1`. There is no run 27. The Wednesday neuron stays `tn10-storm-2026-11-11`. Day storms stay dated. Local clone folders were not renamed. Runs 1-26 and 28-47 already had counts and logs. Runs 48 and 49 were plan pages until the 15 Nov close. On 15 Nov 2026 we call it a day for now. Pre-run 49 is the last run of this stretch.

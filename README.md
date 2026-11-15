@@ -6,6 +6,8 @@
 
 TN10 storms are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: many senders pushing simple transactions at public and private nodes, then covenant families, then counting what the chain actually accepted. This repo holds no raw data. It links into each storm repo.
 
+Review of 34 pushbacks (O1–O34), re-read 15 Nov 2026: [pushback-review/](pushback-review/README.md).
+
 **Every neuron uploads.** A neuron is one storm repo, one clock, one question. The day it is created, it gets a row here. The hour the clock closes, the result or the miss is written here. Success and failure both stay. The page is [docs/NEURON.md](docs/NEURON.md). Read it before a test starts.
 
 > ## Thank you, Kaspa Pulse ([@gokugalax](https://x.com/gokugalax), [kaspapulse.com](https://kaspapulse.com))

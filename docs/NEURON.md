@@ -4,7 +4,7 @@
 
 # Every neuron uploads
 
-A **neuron** is one storm. One repo. One clock. One question. The name is `tn10-storm-YYYY-MM-DD`, plus a suffix when that date already has a repo. The Wednesday neuron stays `tn10-storm-2026-11-11`. The rehearsal series that followed it is numbered `tn10-storm-2026-run-N`. GitHub redirects the older `tn10-storm-2026-11-11-prerun` names. There is no run 27. On 15 Nov 2026 we call it a day for now. Pre-run 49 is the last run of this stretch. This page does not arm another one.
+A **neuron** is one storm. One repo. One clock. One question. The name is `tn10-storm-YYYY-MM-DD`, plus a suffix when that date already has a repo. The Wednesday neuron stays `tn10-storm-2026-11-11`. The rehearsal series that followed it is numbered `tn10-storm-2026-run-N`. GitHub redirects the older `tn10-storm-2026-11-11-prerun` names. There is no run 27. On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of this stretch. This page does not arm another one. The ordered list of every index row is [RECAP.md](../RECAP.md).
 
 The operator's start line is: go to tn-master and read the rules. This page is that page. [docs/LESSONS.md](LESSONS.md) is the operations list. The neuron's own `RULES.md` is the clock.
 

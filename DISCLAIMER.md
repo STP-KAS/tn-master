@@ -8,7 +8,7 @@
 
 **Certainty labels used on these pages:** **A** = measured on TN10 and in the linked files; **B** = same node code, so it probably applies elsewhere, but not tested there; **C** = opinion or guess. "Not sure / open for debate" means exactly that.
 
-## For now
+## Until further notice
 
 On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of this stretch. The record is in the index, findings 107 to 109, and the three run repos. This page does not arm another run until further notice. It is not a conclusion about Kaspa, and it is not advice.
 

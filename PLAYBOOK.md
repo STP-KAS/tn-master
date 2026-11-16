@@ -10,7 +10,7 @@ Who does what, and the gates before each machine may start. A pre-run's own plan
 
 TN10 ops oversees this rehearsal end to end: Mini, the desk (Build), and the bot. TN10 only. Never mainnet. Do not edit the Tuesday repo, the Wednesday repo, or a closed pre-run's go files. Do not write `REVIEW_CLOSED`.
 
-On 15 Nov 2026 we call it a day for now. Pre-run 49 is the last run of this stretch. This page does not arm another one.
+On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of this stretch. This page does not arm another one.
 
 The operator's start is the arm. From pre-run 3 on, that start was his instruction to go, not a paste in chat. The agents start their runners once the gates are facts.
 

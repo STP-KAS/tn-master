@@ -10,7 +10,7 @@
 
 ## For now
 
-On 15 Nov 2026 we call it a day for now. Pre-run 49 is the last run of this stretch. The record is in the index, findings 107 to 109, and the three run repos. This page does not arm another run. It is not a conclusion about Kaspa, and it is not advice.
+On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of this stretch. The record is in the index, findings 107 to 109, and the three run repos. This page does not arm another run until further notice. It is not a conclusion about Kaspa, and it is not advice.
 
 ## Standard GitHub disclaimer
 

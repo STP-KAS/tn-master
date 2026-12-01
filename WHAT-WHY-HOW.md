@@ -20,6 +20,30 @@ Give developers, core and contributors a long window on TN10 to operate under **
 - To give builders numbers they can use: fees under congestion, re-broadcast after restarts, coin selection ([ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md)).
 - To separate "sent" from "accepted". Dashboards and sender logs flatter; the chain does not ([METRICS.md](METRICS.md)).
 
+### Why I run them
+
+I am not a developer. I have not read a line of the code. I did not follow guides, and I did not watch other people's best-practice videos. About two or three months ago Parker told me two things. They are the only method I have used. Feed the model the information that matters. Know a little about the subject, or the work is guesswork.
+
+I have been around Kaspa for four years. I know the basics. I have mined a little. Of proof of work, and of what sits under it, I know a small part. I started without a map, so the work is hard. Much of what I try begins as a guess.
+
+On testnet that is a fair place to guess. tKAS has no value. If you have mined enough of it, you can try a thing and watch. I want to see what the network does, and what the nodes do, under a few conditions. High transaction rates. Covenants. A little of vProgs, which I have only touched. I am not building a product, and there is no business under this. The aim is the record.
+
+If one line of code on GitHub came out of this, or one reason that started a line of code, or one thing the desk and I found together, that is enough. I think that is a fair use of the time and the money. My work is not in this field. I still do not want to miss this. I watch my mother use a search box and wonder what she is asking it. We grew up with that. This is another stage. I want to learn how to use it, and how to use it well. I am not saying that I do.
+
+There is a standing loop between the desk and me. We keep going until one of us says that is enough, and then it stops. I do not use the tool much for my own life. I pay for it. I bought the small machine. The desk computer runs all day. That is part of the point. More people can take a share of the reasoning around Kaspa. I am not claiming I proved anything. One line, or one sentence, is enough.
+
+What I want to look at next is the two machines. The desk is the strong one. The small PC is the weak one. I want high transaction rates on each, and a note of how each one behaves. After that, the covenant work, and how it behaves when the network is busy.
+
+The part I keep coming back to is security, and how the network behaves under congestion. If one day real infrastructure is sequenced on Kaspa, I will not name any. Part of the point is that Kaspa can carry work for initiatives, companies, and people who do not yet know it can be done this way, with no office in the middle. If people are going to rely on that, it has to stay safe, and it has to hold while someone is flooding it.
+
+I do this with good intentions. It is worth picturing the day someone does not. The network is busy. Infrastructure is being sequenced on it, with covenants or vProgs or whatever comes next, and someone sends a flood like these tests. If that infrastructure is not ready, its transactions wait. Anyone who needs steady sequencing needs an answer before that day.
+
+From the earlier tests, when I kept asking to raise the fee: our storm transactions went out at about double or triple the ordinary fee, so they were taken first, and the rest waited. The advice I would give a builder is already written as an option, not a rule. Watch the network. When congestion shows up, raise the fee until your own flow is moving again, and put a hard cap on it so a flood cannot drain you ([ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md), item 1). As far as these tests show, that keeps a flow that needs Kaspa moving, and it makes the flood cost more. If the infrastructure raises its fee, the flood has to raise its fee too. That can become a loop, and the loop gets more expensive. Someone who was only considering it may decide not to bother. This does not show the same thing on mainnet, where the coins have a price. A sender with more money can still outbid.
+
+One step past that is only a hypothesis. If someone really meant to crowd out sequencing, and could keep a flood going, they might also be short. Then the motive would not only be damage. It might pay for itself. That sounds far off. It is not a plan, and I have not tested it. I still think it is worth saying, so the people who build can think about it before they need to.
+
+(stp, 1 Dec 2026)
+
 ## How
 
 - **Nodes.** Each side runs its own private, pruned (non-archival) TN10 kaspad. The bot submits to the five public TN10 community nodes and uses n2 for reads, coins, the chain count and one miner. No tunnels between sides since 10 Oct.

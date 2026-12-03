@@ -47,6 +47,7 @@ One step past that is only a hypothesis. If someone really meant to crowd out se
 ## How
 
 - **Nodes.** Each side runs its own private, pruned (non-archival) TN10 kaspad. The bot submits to the five public TN10 community nodes and uses n2 for reads, coins, the chain count and one miner. No tunnels between sides since 10 Oct.
+- **Public peer, quiet day.** The steps for a reachable peer port, RPC still on this PC, and a few CPU miner threads are [docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md). A load test puts the peer port back on this machine only. Paste that page on the small PC.
 - **Senders.** Lanes of pre-split coins; light no-signature hops (anyone-can-spend, not realistic payments) on the bot side; fee tiers in sompi/gram; a rate target per step or a flat-out target.
 - **Clock.** One UTC clock and one T0 for both sides (lesson of 10 Oct). Every log is per UTC second or minute.
 - **Rules.** Kaspa Pulse's **node-dead rule**: a sender stops when its node is dead, and a failed submit is a reject, never sent. Disk and RAM guards. No fee above the cap unless stp says so (logged as a deviation).

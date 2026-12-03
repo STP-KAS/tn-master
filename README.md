@@ -132,6 +132,7 @@ tn-master/
   credits/                  KASPA-PULSE.md (every input and what we changed), kaspa-pulse/ (his counts)
   repos/                    INDEX.md (every storm repo), RENAME-LOG.md (old -> new names)
   docs/                     NEURON.md, LESSONS.md, OPEN-QUESTIONS.md
+  docs/PUBLIC-NODE.md       public-node playbook (paste on the small PC)
 ```
 
 | Page | What |
@@ -149,6 +150,7 @@ tn-master/
 | [repos/RENAME-LOG.md](repos/RENAME-LOG.md) | The 11 Oct 2026 renames |
 | [docs/NEURON.md](docs/NEURON.md) | Every storm repo is indexed here the day it is created, and locked here the hour the clock closes |
 | [docs/LESSONS.md](docs/LESSONS.md) · [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Operations lessons; what still needs testing |
+| [docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md) | Playbook: a public TN10 peer and a few CPU miner threads. Paste it on the small PC |
 | [tn10-lowio-1148-notes](https://github.com/STP-KAS/tn10-lowio-1148-notes) | Notes on rusty-kaspa PR #1148 (lowio preset): diff read, risks, A/B test (FINDINGS 18) |
 
 Counts only. No IP, host, port, key, seed, txid or wallet address on these pages. Public TN10 node names are allowed.

@@ -11,7 +11,7 @@ TN10 storms are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: man
 1. [DISCLAIMER.md](DISCLAIMER.md).
 2. [RECAP.md](RECAP.md): every index row, in index order, one outcome line. Not a new measurement.
 3. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
-4. [FINDINGS.md](FINDINGS.md): items 1 to 124, no missing number.
+4. [FINDINGS.md](FINDINGS.md): items 1 to 125, no missing number.
 5. The headline table on this page: the detailed numbers. It is not in clock order through 14 Nov.
 6. [history/TIMELINE.md](history/TIMELINE.md): one line per day through pre-run 23, then one line for 14–15 Nov.
 7. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.

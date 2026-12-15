@@ -4,7 +4,7 @@
 
 # Recap of every TN10 row
 
-This is the ordered list of all 99 index rows, numbered 1 to 99. [repos/INDEX.md](repos/INDEX.md) is the source of the row, the class, the status, and the outcome. [FINDINGS.md](FINDINGS.md) is the long text, items 1 to 111, with no missing number. [README.md](README.md) is the detailed headline table. That headline table is not in clock order through 14 Nov. [history/TIMELINE.md](history/TIMELINE.md) is line by line through pre-run 23, then one line for 14–15 Nov.
+This is the ordered list of all 99 index rows, numbered 1 to 99. [repos/INDEX.md](repos/INDEX.md) is the source of the row, the class, the status, and the outcome. [FINDINGS.md](FINDINGS.md) is the long text, items 1 to 112, with no missing number. [README.md](README.md) is the detailed headline table. That headline table is not in clock order through 14 Nov. [history/TIMELINE.md](history/TIMELINE.md) is line by line through pre-run 23, then one line for 14–15 Nov.
 
 Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](METRICS.md) before comparing a Processed number with a network-unique number. Pulse has not counted the rehearsal.
 
@@ -126,6 +126,6 @@ Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](ME
 | 96 | 2026-11-15 | PRE-RUN | done | [tn10-storm-2026-run-49](https://github.com/STP-KAS/tn10-storm-2026-run-49) | Table filled. The pair cleared 2,200 submit-OK a second on every full minute that was written. 3,040 was not every minute. The 4,053 step did not run |
 | 97 | 2026-12-01 | RUN | open | [tn10-storm-2026-12-01](https://github.com/STP-KAS/tn10-storm-2026-12-01) | Open. Best minute 2,525.6 included, not 4,000 |
 | 98 | 2026-12-03 | RUN | not run | [tn10-storm-2026-12-03-mini](https://github.com/STP-KAS/tn10-storm-2026-12-03-mini) | Not started |
-| 99 | 2026-12-15 | COMPANION | n/a (companion) | [kaspa-ots-note](https://github.com/STP-KAS/kaspa-ots-note) | 24 of 24 SquarePeg converts; PaperHall 20 of 20 peg fills from 100 tKAS at 216 cents; OTS is not a drop-in for 1984 |
+| 99 | 2026-12-15 | COMPANION | n/a (companion) | [kaspa-ots-note](https://github.com/STP-KAS/kaspa-ots-note) | 24 of 24 SquarePeg converts; PaperHall 20 of 20 peg fills from 100 tKAS at 216 cents; then 8 of 8 from 50 tKAS at 108 cents and 8 of 8 DAG+TOC from 80 tKAS at 173 cents; OTS is not a drop-in for 1984 |
 
 On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of that stretch. Rows 97 and 98 were already in the index. Row 99 is a desk companion, not a neuron. This page does not arm a run. This page is not a conclusion about Kaspa, and it is not advice.

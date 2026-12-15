@@ -4,7 +4,7 @@
 
 # Recap of every TN10 row
 
-This is the ordered list of all 96 index rows, numbered 1 to 96. [repos/INDEX.md](repos/INDEX.md) is the source of the row, the class, the status, and the outcome. [FINDINGS.md](FINDINGS.md) is the long text, items 1 to 109, with no missing number. [README.md](README.md) is the detailed headline table. That headline table is not in clock order through 14 Nov. [history/TIMELINE.md](history/TIMELINE.md) is line by line through pre-run 23, then one line for 14–15 Nov.
+This is the ordered list of all 99 index rows, numbered 1 to 99. [repos/INDEX.md](repos/INDEX.md) is the source of the row, the class, the status, and the outcome. [FINDINGS.md](FINDINGS.md) is the long text, items 1 to 110, with no missing number. [README.md](README.md) is the detailed headline table. That headline table is not in clock order through 14 Nov. [history/TIMELINE.md](history/TIMELINE.md) is line by line through pre-run 23, then one line for 14–15 Nov.
 
 Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](METRICS.md) before comparing a Processed number with a network-unique number. Pulse has not counted the rehearsal.
 
@@ -124,5 +124,8 @@ Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](ME
 | 94 | 2026-11-14 | PRE-RUN | done | [tn10-storm-2026-run-47](https://github.com/STP-KAS/tn10-storm-2026-run-47) | Table filled. The 4,053 minutes after the reload reached the offer on submit-OK. RETURN was not written |
 | 95 | 2026-11-15 | PRE-RUN | done | [tn10-storm-2026-run-48](https://github.com/STP-KAS/tn10-storm-2026-run-48) | Table filled. One coin per second on 1,206 coins held the locked ladder. The follow-up left that ceiling and stayed under 3,040 a second |
 | 96 | 2026-11-15 | PRE-RUN | done | [tn10-storm-2026-run-49](https://github.com/STP-KAS/tn10-storm-2026-run-49) | Table filled. The pair cleared 2,200 submit-OK a second on every full minute that was written. 3,040 was not every minute. The 4,053 step did not run |
+| 97 | 2026-12-01 | RUN | open | [tn10-storm-2026-12-01](https://github.com/STP-KAS/tn10-storm-2026-12-01) | Open. Best minute 2,525.6 included, not 4,000 |
+| 98 | 2026-12-03 | RUN | not run | [tn10-storm-2026-12-03-mini](https://github.com/STP-KAS/tn10-storm-2026-12-03-mini) | Not started |
+| 99 | 2026-12-15 | COMPANION | n/a (companion) | [kaspa-ots-note](https://github.com/STP-KAS/kaspa-ots-note) | 24 of 24 SquarePeg converts; inbox 200−10+5=195; 26×38,120=991,120; OTS is not a drop-in for 1984 |
 
-On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of this stretch. This page is not a conclusion about Kaspa, and it is not advice.
+On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of that stretch. Rows 97 and 98 were already in the index. Row 99 is a desk companion, not a neuron. This page does not arm a run. This page is not a conclusion about Kaspa, and it is not advice.

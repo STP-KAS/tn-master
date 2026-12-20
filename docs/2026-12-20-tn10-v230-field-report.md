@@ -32,6 +32,7 @@
 | Multi-cycle `64 KB` + `180 KB` endurance soak | `6,211` txs / `430.10 MB`, priority fee `+487.3%` to `587.30 sompi/g`; flat `kaspad` RAM (`< 1%` delta), zero handle leaks, flat disk | [224](FINDINGS.md) |
 | Hardened `sixpack.wtf/1984/congestion-fee.mjs` | Patched fallback to `getFeeEstimate()` when `mempoolSize` is omitted (`19/19` unit tests pass); proved live during `180 x 64 KB` burst (`11.25 MB`, `0` errs): `squarePlan` flagged `congested = true` (`fee_estimate`) on `6/9` samples and escalated `8,700 -> 10,780` sompi/g | [229](FINDINGS.md) |
 | 43-min congested competing-fee-tier endurance (Phase 1: 3 x 30 s bursts; Phase 2: 30-min soak + 6 spikes) | `4,200` accepted / `4,195` confirmed (`100%` inclusion, `0` timeouts), `327.38 MB`, `2,857.70 tKAS` fees; Burst 1 peaked `909.1 sompi/g` normal / `7,874.4 sompi/g` priority and decayed to `100 sompi/g` in `5 s`; monotonic p95 separation from `12,564 ms` (`1x`) down to `1,408 ms` (`squarePlan`, `2.74x` faster p50); `kaspad` WS `7.38 -> 10.04 GB`, `0` handle leaks | [236](FINDINGS.md) |
+| Multi-worker `9,563.5 tx/s` spike -> native `kaspad v2.3.0` crash | `573,813` accepted txs (`259.13 MB`, `4,678.39 tKAS` fees) in `108 s`, `getFeeEstimate()` peaked `289.87` normal / `2,489.67` priority sompi/g; native `0xc0000005` access violation at `13:59:35` (`WS 10.60 GB`, `74.02%` sys RAM, well below OOM); auto-restarted `47 s` later into RocksDB replay | [239](FINDINGS.md) |
 
 ### 3.1 Workload-by-Feerate Priority & Inclusion Matrix (Finding 236, Evidence A)
 
@@ -140,6 +141,21 @@ Fee onset at 10 tx/s; highest clean step 40 tx/s (2.50 MB/s).
 
 The scripted 5-minute cooldown did not run (crash before it); the last row is one manual sample.
 
+### 3.3 Live `kaspad v2.3.0` Native Crash (`0xc0000005`) Under Multi-Worker `9,563.5 tx/s` Spike (Finding 239, Evidence A)
+
+- **Window & setup:** `2026-12-20` crash at `13:59:35` Brussels time on our local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`) under 4 P2PK worker processes, 2 `64 KB` payload worker processes, and live dApp workloads.
+- **Load & fee-market behavior before crash (`108 s`):**
+  - Combined throughput: **`9,563.5 tx/s`** (`9,524.2 tx/s` P2PK + `39.2 tx/s` `64 KB` payload = `4.319 MB/s`), **`573,813` accepted transactions**, `259.13 MB` pushed, `4,678.39 tKAS` fees burned.
+  - `getFeeEstimate()` peaked at **`289.87 sompi/g` normal (`+190%`)** and **`2,489.67 sompi/g` priority (`+2,390%`)**.
+  - Live priority separation on `KCC20_FanIn_N4`: `215 ms` at `25x` and `829 ms` at `squarePlan` vs `30,599 ms` at `1x`.
+- **Crash signature (Windows Event Log):**
+  - Application Error `Event ID 1000`: `kaspad.exe`, `Exception code: 0xc0000005` (`STATUS_ACCESS_VIOLATION`), `Fault offset: 0x000000000139d9c8`, module timestamp `0x6b22a683`.
+  - WER `Event ID 1001` (`APPCRASH`): `Fault bucket 1690187984660307644`, type `4`; minidump generated.
+- **Pre-crash telemetry (`13:56:26`) & recovery:**
+  - `kaspad` WS `10,603 MB`, PM `14,089.8 MB`, `4,171` handles, system RAM `74.02%`, `C:\` free `278.12 GB` — well below OOM or disk limits, pointing to a native memory-safety/concurrency fault under extreme multi-connection RPC/mempool load rather than hardware exhaustion.
+  - Local keeper restarted `kaspad.exe` automatically at `14:00:22` (`47 s` after crash) into RocksDB replay.
+- **Counter:** Local TN10 `v2.3.0` node. Not Pulse's count.
+
 ## 4. Live Covenant Suites, Hardening Fixes & Composability (Evidence A)
 
 | Contract / Suite | Verified live `v2.3.0` outcome | Finding |
@@ -207,3 +223,4 @@ The scripted 5-minute cooldown did not run (crash before it); the last row is on
 - **Untouched reference files:** `pow-rail/code/covenant/seal_escrow.sil`, `sixpack.wtf/1984/covenant/kcc20.ag`, and `kaspa-ots-note/sim/pack.mjs` were deliberately kept untouched to preserve reproducibility of earlier runs.
 - **Shared bank UTXO depletion & `kaspad` WS RAM retention in Finding 236:** In the 43-minute competing-fee-tier endurance run, shared bank UTXO fragmentation starved Phase 2 filler top-ups, `seal_escrow_hardened` batch settles, and `512/512` Phase 2 `KOC2` race loops—for our next graduated TPS ramp, each workload should hold an isolated pre-split UTXO pool with automated background consolidation. `kaspad` WS RAM also rose from `7.38 GB` to `10.04 GB` (`PM 12.30 GB`) and did not release during the `90 s` cooldown (zero handle leaks; `264.47 GB` free on `C:\`), which we should watch across a longer post-run idle window.
 - **Graduated ramp & collision (Findings 237–238):** Our single Node/WASM client process topped out at ~1,000 tx/s, so the P2PK ramp did not find a node limit; rejection reasons in the 1,500 tx/s and "max" steps were not logged. Only 1 of 3 collision spikes ran, with background load too light to move feerates; per-workload pools of 20 x 15 tKAS were too small for squarePlan fees, and `seal_escrow_hardened` settles on resumed escrow UTXOs failed signature checks. The scripted 5-minute cooldown did not run; `kaspad` WS held at ~10.64 GB after ~6.6 min idle. For the 3-hour soak: several client processes, logged rejection reasons, pools sized from measured squarePlan fees with automatic refill, fresh escrows each run, and a scheduled idle window that is not tied to the load script finishing.
+- **Native `kaspad v2.3.0` crash at `9,563.5 tx/s` (Finding 239):** Pushing 4 P2PK workers + 2 `64 KB` payload workers + live dApps simultaneously triggered a native `0xc0000005` (`STATUS_ACCESS_VIOLATION`, fault offset `0x000000000139d9c8`) at `13:59:35` while RAM (`74.02%`) and disk (`278.12 GB` free) were well within headroom. For the 3-hour soak we cap our multi-process spike rate below that cliff and keep the hardware/health watchdog active.

@@ -1,6 +1,6 @@
 # Consolidated TN10 `kaspad v2.3.0` Live Field Report (2026-12-20)
 
-> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–235) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count.
+> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–236) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count.
 
 ## 1. Setup & Scope
 
@@ -31,6 +31,64 @@
 | Sharp `64 KB` burst + 5-min sustained + combined `80 KB` bursts | `13,739` txs / `899.77 MB` total (`554.13 MB` sustained); real fee-tier priority separation achieved; `squarePlan` bump 2 delivered **`9.1x–58.1x` faster** covenant confirmation under combined saturation | [220](FINDINGS.md), [221](FINDINGS.md) |
 | Multi-cycle `64 KB` + `180 KB` endurance soak | `6,211` txs / `430.10 MB`, priority fee `+487.3%` to `587.30 sompi/g`; flat `kaspad` RAM (`< 1%` delta), zero handle leaks, flat disk | [224](FINDINGS.md) |
 | Hardened `sixpack.wtf/1984/congestion-fee.mjs` | Patched fallback to `getFeeEstimate()` when `mempoolSize` is omitted (`19/19` unit tests pass); proved live during `180 x 64 KB` burst (`11.25 MB`, `0` errs): `squarePlan` flagged `congested = true` (`fee_estimate`) on `6/9` samples and escalated `8,700 -> 10,780` sompi/g | [229](FINDINGS.md) |
+| 43-min congested competing-fee-tier endurance (Phase 1: 3 x 30 s bursts; Phase 2: 30-min soak + 6 spikes) | `4,200` accepted / `4,195` confirmed (`100%` inclusion, `0` timeouts), `327.38 MB`, `2,857.70 tKAS` fees; Burst 1 peaked `909.1 sompi/g` normal / `7,874.4 sompi/g` priority and decayed to `100 sompi/g` in `5 s`; monotonic p95 separation from `12,564 ms` (`1x`) down to `1,408 ms` (`squarePlan`, `2.74x` faster p50); `kaspad` WS `7.38 -> 10.04 GB`, `0` handle leaks | [236](FINDINGS.md) |
+
+### 3.1 Workload-by-Feerate Priority & Inclusion Matrix (Finding 236, Evidence A)
+
+- **Window & setup:** `2026-12-20 11:53:40`–`12:36:55` Brussels time (`43.25 min`), local synced Windows 11 Pro `kaspad v2.3.0` TN10 (`C:\Users\Fermi\...`, `vDAA 654,281,730` -> `654,309,413`).
+- **Totals:** `4,225` submitted, `4,200` accepted, `4,195` confirmed (`1,720` Phase 1 + `2,475` Phase 2; `100%` inclusion, `0` timeouts), `514` pre-submit/runner rejections, `327.38 MB` pushed, `2,857.70 tKAS` fees burned.
+- **Phase 1 bursts (3 x 30 s):** Burst 1 `926` txs / `53.22 MB` (peak `909.1` normal / `7,874.4` priority, `5 s` decay); Burst 2 `537` txs / `54.62 MB` (peak `176.2` / `333.5`, `5 s` decay); Burst 3 `257` txs / `27.00 MB` (peak `146.8` / `188.7`, `5 s` decay).
+- **Phase 2 endurance (30 min, 6 spikes):** `2,475` confirmed txs / `192.53 MB`; telemetry-sampled peak `186.1` normal / `469.8` priority, p50/p95 `100 / 100 sompi/g`.
+
+#### Overall Fee-Tier Summary (All Workloads Combined)
+
+| Fee Tier | Confirmed | Inclusion | p50 (ms) | p95 (ms) | Max (ms) | Speedup vs `1x` (p50) | Fees (tKAS) | Payload (MB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1x` | 2,099 | 100% | 1,300 | 12,564 | 40,258 | 1.00x | 472.60 | 214.04 |
+| `2x` | 976 | 100% | 1,314 | 17,503 | 30,807 | 0.99x | 495.09 | 68.11 |
+| `5x` | 590 | 100% | 1,309 | 10,472 | 16,947 | 0.99x | 648.93 | 32.23 |
+| `10x` | 163 | 100% | 1,329 | 8,039 | 9,713 | 0.98x | 275.72 | 5.76 |
+| `25x` | 155 | 100% | 1,340 | 4,447 | 6,276 | 0.97x | 352.39 | 3.72 |
+| `50x` | 175 | 100% | 732 | 2,704 | 4,142 | 1.78x | 451.46 | 3.33 |
+| `squarePlan` | 37 | 100% | 474 | 1,408 | 1,570 | 2.74x | 161.11 | 0.18 |
+
+#### Workload x Fee-Tier Breakdown
+
+| Workload | Tier | Confirmed | Inclusion | p50 (ms) | p95 (ms) | Max (ms) | Fees (tKAS) | Payload (MB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Filler` | `1x` | 2,003 | 100% | 1,344 | 13,096 | 40,258 | 458.80 | 213.86 |
+| `Filler` | `2x` | 895 | 100% | 1,419 | 18,186 | 30,807 | 471.25 | 68.11 |
+| `Filler` | `5x` | 525 | 100% | 1,366 | 10,798 | 16,947 | 602.24 | 32.04 |
+| `Filler` | `10x` | 120 | 100% | 2,404 | 8,141 | 9,713 | 209.39 | 5.58 |
+| `Filler` | `25x` | 122 | 100% | 2,005 | 5,172 | 6,276 | 250.21 | 3.72 |
+| `Filler` | `50x` | 145 | 100% | 829 | 2,717 | 4,142 | 346.46 | 3.33 |
+| `KOC2_64KB` | `1x` | 3 | 100% | 2,060 | 31,953 | 31,953 | 0.41 | 0.18 |
+| `KOC2_64KB` | `5x` | 3 | 100% | 1,125 | 2,108 | 2,108 | 1.93 | 0.18 |
+| `KOC2_64KB` | `10x` | 3 | 100% | 1,123 | 2,107 | 2,107 | 3.86 | 0.18 |
+| `KOC2_64KB` | `squarePlan` | 3 | 100% | 672 | 1,123 | 1,123 | 33.58 | 0.18 |
+| `AmmPool_Swap` | `1x` | 2 | 100% | 313 | 2,073 | 2,073 | 0.04 | 0.00 |
+| `AmmPool_Swap` | `5x` | 1 | 100% | 324 | 324 | 324 | 0.02 | 0.00 |
+| `AmmPool_Swap` | `squarePlan` | 1 | 100% | 1,126 | 1,126 | 1,126 | 0.30 | 0.00 |
+| `vault.sil` | `1x` | 66 | 100% | 471 | 1,432 | 2,809 | 9.63 | 0.00 |
+| `vault.sil` | `2x` | 57 | 100% | 465 | 939 | 14,621 | 16.18 | 0.00 |
+| `vault.sil` | `5x` | 33 | 100% | 471 | 946 | 1,095 | 23.78 | 0.00 |
+| `vault.sil` | `10x` | 21 | 100% | 463 | 777 | 780 | 33.00 | 0.00 |
+| `vault.sil` | `25x` | 18 | 100% | 323 | 1,106 | 1,106 | 54.29 | 0.00 |
+| `vault.sil` | `50x` | 15 | 100% | 168 | 780 | 780 | 49.80 | 0.00 |
+| `vault.sil` | `squarePlan` | 18 | 100% | 478 | 1,570 | 1,570 | 67.22 | 0.00 |
+| `peg.sil` | `1x` | 24 | 100% | 470 | 1,417 | 1,565 | 3.58 | 0.00 |
+| `peg.sil` | `2x` | 24 | 100% | 465 | 1,095 | 1,245 | 7.66 | 0.00 |
+| `peg.sil` | `5x` | 27 | 100% | 622 | 1,095 | 1,892 | 20.36 | 0.00 |
+| `peg.sil` | `10x` | 18 | 100% | 464 | 636 | 636 | 27.88 | 0.00 |
+| `peg.sil` | `25x` | 15 | 100% | 321 | 1,100 | 1,100 | 47.90 | 0.00 |
+| `peg.sil` | `50x` | 15 | 100% | 468 | 1,105 | 1,105 | 55.20 | 0.00 |
+| `peg.sil` | `squarePlan` | 15 | 100% | 323 | 935 | 935 | 60.00 | 0.00 |
+| `KCC20_FanIn` | `1x` | 1 | 100% | 10,494 | 10,494 | 10,494 | 0.15 | 0.00 |
+| `KCC20_FanIn` | `5x` | 1 | 100% | 309 | 309 | 309 | 0.61 | 0.00 |
+| `KCC20_FanIn` | `10x` | 1 | 100% | 952 | 952 | 952 | 1.60 | 0.00 |
+| `seal_escrow_hardened` | `all` | 0* | — | — | — | — | — | — |
+
+*Note on `seal_escrow_hardened` and Phase 2 `KOC2` races:* `390 x 1.0 tKAS` escrow UTXOs were funded on-chain, but shared bank UTXO pool depletion mid-Phase-2 caused `1,024` logged `No available UTXO` errors—starving Phase 2 `seal_escrow_hardened` batch settles (`N = 10/25`) and all `512/512` Phase 2 `KOC2` race loops. All `15` ephemeral P2PK roles were swept cleanly to `0.0000 tKAS` (`1,268.47 tKAS` returned).
 
 ## 4. Live Covenant Suites, Hardening Fixes & Composability (Evidence A)
 
@@ -96,3 +154,4 @@
 - **`N = 256` script-verification boundary:** In `seal_escrow_hardened.sil` batch scaling, `N = 255` confirmed (`nodeMass 495,642`) while `N = 256` failed script verification (`false stack entry at end of script execution`) two escrows below the `500,000` compute-mass ceiling; tracing whether that `256` boundary lives in SilverScript's compiled bytecode or the VM's index encoding remains open.
 - **Contract-enforced / probe dust:** Sealed `vault`/`peg` (`0.2 tKAS` each), `clock` (`0.5 tKAS` each), and 6 rejected over-limit P2SH script-cliff probes (`0.30 tKAS`) left small unspendable dust UTXOs on TN10 by design; all ephemeral P2PK keys and all Sprint 12 contract addresses were swept to `0.0000 tKAS`.
 - **Untouched reference files:** `pow-rail/code/covenant/seal_escrow.sil`, `sixpack.wtf/1984/covenant/kcc20.ag`, and `kaspa-ots-note/sim/pack.mjs` were deliberately kept untouched to preserve reproducibility of earlier runs.
+- **Shared bank UTXO depletion & `kaspad` WS RAM retention in Finding 236:** In the 43-minute competing-fee-tier endurance run, shared bank UTXO fragmentation starved Phase 2 filler top-ups, `seal_escrow_hardened` batch settles, and `512/512` Phase 2 `KOC2` race loops—for our next graduated TPS ramp, each workload should hold an isolated pre-split UTXO pool with automated background consolidation. `kaspad` WS RAM also rose from `7.38 GB` to `10.04 GB` (`PM 12.30 GB`) and did not release during the `90 s` cooldown (zero handle leaks; `264.47 GB` free on `C:\`), which we should watch across a longer post-run idle window.

@@ -1,11 +1,12 @@
 # Consolidated TN10 `kaspad v2.3.0` Live Field Report (2026-12-20)
 
-> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–236) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count.
+> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–240) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count. All `2026-12-20` test runs logged here were executed with **Grok Bot** (distinct from Grok Build, which operates differently).
 
 ## 1. Setup & Scope
 
 - **Node & OS:** Synced local Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`, UTXO index enabled, `vDAA ~654,180,000–654,242,600`).
 - **Build & verification tooling:** Linux box with SilverScript `silverc` (`v0.1.0`), Node.js `v24`, and `kaspa-wasm`.
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently; noted for future comparison).
 - **Network:** Kaspa Testnet-10 (`testnet-10`) only. Mainnet was never touched.
 - **Evidence grading:** **A** = directly observed live on our synced TN10 `v2.3.0` node; **B** = derived/interpolated from live measurements; **C** = unverified / out of scope (e.g. mainnet behavior or production audits).
 
@@ -35,6 +36,8 @@
 | Multi-worker `9,563.5 tx/s` spike -> native `kaspad v2.3.0` crash | `573,813` accepted txs (`259.13 MB`, `4,678.39 tKAS` fees) in `108 s`, `getFeeEstimate()` peaked `289.87` normal / `2,489.67` priority sompi/g; native `0xc0000005` access violation at `13:59:35` (`WS 10.60 GB`, `74.02%` sys RAM, well below OOM); auto-restarted `47 s` later into RocksDB replay | [239](FINDINGS.md) |
 
 ### 3.1 Workload-by-Feerate Priority & Inclusion Matrix (Finding 236, Evidence A)
+
+*Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
 
 - **Window & setup:** `2026-12-20 11:53:40`–`12:36:55` Brussels time (`43.25 min`), local synced Windows 11 Pro `kaspad v2.3.0` TN10 (`C:\Users\Fermi\...`, `vDAA 654,281,730` -> `654,309,413`).
 - **Totals:** `4,225` submitted, `4,200` accepted, `4,195` confirmed (`1,720` Phase 1 + `2,475` Phase 2; `100%` inclusion, `0` timeouts), `514` pre-submit/runner rejections, `327.38 MB` pushed, `2,857.70 tKAS` fees burned.
@@ -94,6 +97,8 @@
 
 ### 3.2 Graduated TPS/Mass Ramp & 60 s Multi-dApp Collision (Findings 237–238, Evidence A)
 
+*Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
+
 Setup: one Node.js `v24.19.0` + kaspa WASM SDK process, local Windows 11 Pro `kaspad v2.3.0` TN10 node, isolated per-workload UTXO pools (`3,929.88 tKAS` funded). Part A `12:59–13:14`, Part B `13:27–13:29` Brussels time. ~45 s per step.
 
 #### Profile 1 — 1-in/1-out P2PK (`1,690 g/tx`)
@@ -143,6 +148,8 @@ The scripted 5-minute cooldown did not run (crash before it); the last row is on
 
 ### 3.3 Live `kaspad v2.3.0` Native Crash (`0xc0000005`) Under Multi-Worker `9,563.5 tx/s` Spike (Finding 239, Evidence A)
 
+*Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
+
 - **Window & setup:** `2026-12-20` crash at `13:59:35` Brussels time on our local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`) under 4 P2PK worker processes, 2 `64 KB` payload worker processes, and live dApp workloads.
 - **Load & fee-market behavior before crash (`108 s`):**
   - Combined throughput: **`9,563.5 tx/s`** (`9,524.2 tx/s` P2PK + `39.2 tx/s` `64 KB` payload = `4.319 MB/s`), **`573,813` accepted transactions**, `259.13 MB` pushed, `4,678.39 tKAS` fees burned.
@@ -157,6 +164,8 @@ The scripted 5-minute cooldown did not run (crash before it); the last row is on
 - **Counter:** Local TN10 `v2.3.0` node. Not Pulse's count.
 
 ### 3.4 3-Hour Soak Stopped at Cycle 12 of 18 — Third `0xc0000005` Crash & Pool-Exhaustion Fall-Off (Finding 240, Evidence A)
+
+*Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
 
 Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`; 4 P2PK worker processes, 2 `64 KB` payload worker processes, one dApp engine) started at `14:29:33` Brussels time and ended early at `16:33:40` in cycle 12 of 18 (`7,447 s` elapsed, 11 cycles completed). `kaspad.exe` crashed three times today with the identical signature (Application Error `Event ID 1000`, `0xc0000005`, fault offset `0x000000000139d9c8`, module timestamp `0x6b22a683`): `13:59:35` (launch-verification spike, ~`9,563.5 tx/s`, Finding 239), `14:30:54` (~32 s into the cycle 1 spike, on a freshly restarted node at `1.38 GB` WS) and `16:32:08` (cycle 12 sustained phase, at the ~`100 tx/s` level the soak had settled into, system RAM ~`58%`). The third crash shows the fault is not limited to extreme spikes. The Event Log also holds an earlier `0xc0000005` at `03:34:09` with a different offset (`0x0000000001585f00`), outside this soak. The keeper restarted `kaspad` at `16:32:37`; wRPC listened again ~`16:59` and the node was synced by `17:00`.
 

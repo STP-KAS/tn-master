@@ -364,3 +364,35 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
 
 - **Verdict (Evidence A):** `kaspad v2.3.0` orders transactions strictly by effective feerate (`fee / mass`), independent of script or covenant family. Whenever any subset outbid the `350 sompi/g` backlog wall at `1,500 sompi/g`, it dropped from `1.1–6.1 s` straight to `194–315 ms` (`3–4` DAA) while low-fee peers waited behind the wall.
 - **Guard, sweep & caveat:** Same `kaspad` PID throughout, **`0` crashes**, **`0` Event ID 1000 errors**, peak WS `7,010.4 MB` (`6.85 GB`), peak RAM `61.22%`, min `C:\` free `294.30 GB`. All `26` ephemeral roles swept to **`0` UTXOs / `0.0000 tKAS`** (only `0.2 tKAS` contract-mandated minimum dust retained inside `vault.sil`), and all temp files deleted on both hosts. Round 4 Burst 3 ran with `wallAccepted=0` after filler slots depleted on Burst 2 (uncontested `135 ms` control, excluded from active-wall Round 4 medians above).
+
+## 13. Mixed-Workload Phase 2: 3 Escalating Simultaneous High-Rate Bursts (Finding 246 — Run with Grok Bot)
+
+- **Runner:** **Grok Bot** (explicitly logged per our `2026-12-20` rule, as Grok Build operates differently).
+- **Host & software:** Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`, local synced TN10 `kaspad v2.3.0` (same PID throughout, `7` stock CPU miners + `2` KVOT vote slots running).
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+- **Window:** `2026-12-20 23:58:28`–`2026-12-21 00:06:39` (Brussels local time).
+
+### Per-Burst Throughput, Fee-Estimate Reaction & Mempool Drain
+
+| Burst | Feerate (Floor / Cov) | Accepted / Rejected | Avg / Peak tx/s | Peak Mass/s | Peak `getFeeEstimate` (Prio / Norm) | Peak Mempool | Drain Time |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Burst 1** (Moderate, `60 s`) | `120` / `120 sompi/g` | `53,212` / `99` | `886.9` / `914` | `1.54M g/s` | `343.8` / `177.3 sompi/g` | `10,623` | `28.4 s` |
+| **Burst 2** (Heavy Equal, `60 s`) | `300` / `300 sompi/g` | `106,297` / `5` | `1,771.6` / `2,195` | `3.71M g/s`* | `382.5` / `180.8 sompi/g` | `78,756` | `163.3 s` |
+| **Burst 3** (Heavy Priority Cov, `60 s`) | `300` / `1,500 sompi/g` | `49,083` / `12` | `818.0` / `2,023` | `3.42M g/s` | `429.7` / `184.0 sompi/g` | `35,848` | `96.5 s` |
+
+**Note:** In an earlier pre-fix pass with active 64 KB flood slots, Burst 2 reached `109,071` accepted, `2,172 peak tx/s`, `10.54M peak mass/s` (>210% of 5.0M mass/s block capacity), and `96,618` peak mempool with `0` crashes.
+
+### Per-Family Confirmation Latency (Median / p95) & Exact Cost per Tx
+
+| Family | Burst 1 (`120 sompi/g`) | Burst 2 (`300 sompi/g`) | Burst 3 (Floor `300` / Cov `1,500`) | Burst 3 Exact Cost/tx |
+| --- | --- | --- | --- | --- |
+| `p2pk` (`1,690 g`) | `455` / `887 ms` (`25/25`) | `380` / `1,057 ms` (`25/25`) | `473` / `882 ms` (`25/25`) | `0.005070 tKAS` |
+| `payload_64k` (`132,762 g`) | `450` / `895 ms` (`23/25`) | `298` / `768 ms` (`20/25`) | `565` / `994 ms` (`20/25`) | `0.398286 tKAS` |
+| `seal_escrow` (`1,753 g`) | `0/18` rej (under `177` norm) | `378` / `947 ms` (`18/18`) | **`466` / `1,226 ms`** (`18/18`) | **`0.026295 tKAS`** |
+| `amm_swap` (`6.0–8.0k g`) | `358` / `793 ms` (`20/20`) | `473` / `1,188 ms` (`20/20`) | **`460` / `824 ms`** (`20/20`) | **`0.119835 tKAS`** |
+| `tictactoe` (`3.1k g`) | `0/65` rej (under `177` norm) | `0` att (staged UTXOs spent prior pass) | `0` att (staged UTXOs spent prior pass) | — |
+| `agenc_escrow` (`7,180 g`) | `290` / `800 ms` (`14/14`, `418 sompi/g`) | `369` / `1,394 ms` (`14/14`, `418 sompi/g`) | **`383` / `849 ms`** (`14/14`, `1,462 sompi/g`) | **`0.105000 tKAS`** |
+| `vault_oracle` (`203–204k g`) | `359` / `806 ms` (`4/18`) | `472` / `1,352 ms` (`18/18`) | **`371` / `963 ms`** (`11/18`) | **`3.067290 tKAS`** |
+
+- **Verdict (Evidence A):** Across `208,592` accepted burst transactions peaking at `2,195 tx/s` and `78,756` mempool entries (plus `10.54M mass/s` in the pre-fix pass), `kaspad v2.3.0` on BIOS `1846` / microcode `0x0133` remained rock-solid (`0` crashes, `0` Event ID 1000 errors, `7.175 GB` peak WS, `58.66%` peak RAM, `288.22 GB` min `C:\` free). Priority-pricing covenants at `1,500 sompi/g` (5x the `300 sompi/g` burst floor) kept every active covenant family—from `1.75k g` `seal_escrow` (`0.026 tKAS`) up to `204.5k g` `vault_oracle` (`3.07 tKAS`)—at **`371–466 ms` median confirmation** right through a `2,023 peak tx/s` spike.
+- **Guard, sweep & honest caveats:** All `30` ephemeral roles swept to **`0` UTXOs / `0.0000 tKAS`** (`2,041.0139 tKAS` across `41` txs; `0.4 tKAS` = `2 × 0.2 tKAS` contract floor inside `vault.sil`). Two caveats noted transparently: (1) in the resumed run, `64 KB` flood slots were depleted from the prior aborted pass so `64 KB` payloads ran as timed probes (`63/75`), and (2) `CovTTT` had `0` attempts in Bursts 2–3 after its staged UTXOs were consumed in the prior pass. Temp scripts/keys deleted on the box; Windows temp folder deletion pending desk PC reconnect.

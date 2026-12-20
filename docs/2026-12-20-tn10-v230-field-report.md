@@ -315,3 +315,29 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - **Hardware guard:** Peak `kaspad` WS `6,690.0 MB` (post-run `5,858.7 MB`), peak system RAM `73.89%`, min `C:\` free `297.96 GB`; zero guard breaches and zero interruption to background miners/KVOT.
   - **Sweep & cleanup:** All `5` ephemeral roles swept back to our desk wallet (`269.60 tKAS` in `9` initial txs + `~70.28 tKAS` batch pass + `207.02 tKAS` in `31` RBF txs) and verified at **`0` UTXOs / `0.0000 tKAS`**; all temporary scripts and key files deleted on both hosts.
 - **Honest caveats:** A single 30-minute pure-P2PK verification (with Waves 2–3 throttled by UTXO pool depletion) is strong first evidence supporting the Finding 242 BIOS/microcode attribution, but it is **not** yet equivalent to a multi-hour full-rate soak or multi-day uptime check. Counter is local TN10 `v2.3.0` node. Not Pulse's count.
+
+## 11. Post-BIOS `1846` / Microcode `0x0133` 60-Minute Sustained Pure P2PK Soak (Finding 244)
+
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently).
+- **Pre-flight (`21:04:44`):** Windows 11 Pro `i7-13700K` (`ASUS TUF GAMING Z790-PLUS WIFI`, `C:\Users\Fermi\...`) on **BIOS `1846`** (`2026-10-16`, Intel microcode **`0x0133`**), booted `19:24:01`. `kaspad v2.3.0` synced on the same process ID (WS `6,895.7 MB`), `7` stock CPU miners + `2` KVOT vote slots (`a1`/`a2`) active, `296.14 GB` free on `C:\`, `67.93%` RAM, `0` `kaspad` Event ID 1000 crashes / `0` new minidumps since boot.
+- **Workload & outcome (`21:14:01`–`22:20:05`, `3,963.4 s` wall / `3,660.9 s` active across `6` × `10 min` waves) [Evidence A]:**
+  - **Result:** **Crash-free (`0` crashes, `0` new Event ID 1000 entries, `0` new minidumps).** `kaspad.exe` remained on the same process ID and synced throughout.
+  - **Totals:** `5,821,800` submitted / **`3,933,177` accepted** / `1,888,623` rejected, **`1,074.4 avg tx/s`** across `61.0 min` active waves, **peak 30 s rolling `1,983.4 tx/s`**, `768.94 MB` sent, `10,163.41 tKAS` fees, peak fee `169.40` normal / `282.32` priority `sompi/g`.
+
+| Wave | Window (local) | Duration | Accepted txs | Avg tx/s | Peak 30s tx/s | Max WS (MB) | Max RAM (%) | Min `C:\` (GB) | Crashed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `21:14:16`–`21:24:26` | `609.8 s` | `1,196,402` | `1,961.9` | `1,983.4` | `7,756.1` | `74.98%` | `294.31` | No |
+| 2 | `21:24:40`–`21:34:47` | `606.9 s` | `353,567` | `582.6` | `1,680.9` | `8,813.6` | `78.87%` | `295.45` | No |
+| 3 | `21:35:03`–`21:45:18` | `615.2 s` | `790,922` | `1,285.7` | `1,536.3` | `9,137.5` | `80.35%` | `295.23` | No |
+| 4 | `21:45:37`–`21:55:48` | `610.5 s` | `385,994` | `632.2` | `1,367.1` | `10,052.2` | `83.74%` | `295.03` | No |
+| 5 | `21:56:07`–`22:06:17` | `610.4 s` | `708,093` | `1,160.1` | `1,223.2` | `10,498.8` | `85.48%` | `294.82` | No |
+| 6 | `22:06:33`–`22:16:41` | `608.1 s` | `498,199` | `819.2` | `1,191.8` | `9,570.9` | `83.02%` | `294.80` | No |
+| **Total / Peak** | **`21:14:01`–`22:20:05`** | **`3,660.9 s`** | **`3,933,177`** | **`1,074.4`** | **`1,983.4`** | **`10,498.8`** | **`85.48%`** | **`294.31`** | **`0`** |
+
+- **Hardware guard & honest throughput note:** Peak `kaspad` WS `10,498.8 MB` (settled to `8,931.0 MB` post-run), peak RAM `85.48%` (settled to `70.32%`), min `C:\` free `294.31 GB`; zero guard breaches and zero interruption to the `7` stock miners or KVOT slots. Using a dedicated ephemeral reserve key (`4,537.02 tKAS` initial, topped up between waves, split fanout `<= 37` outputs/tx) and adaptive `1.05x`/`1.5x` fees prevented Finding 243's zero-tx depletion across all `6` waves; Waves 2–6 averaged `582.6–1,285.7 tx/s` (below Wave 1's `1,961.9 tx/s`) because mid-wave client slot-healing re-merged confirmed outpoints during mempool backpressure, causing self-inflicted `double_spend`/`mempool_orphan` rejections.
+- **Sweep & cleanup [Evidence A]:** Swept all `7` ephemeral roles (`reserve` + `6` workers) back to our desk wallet: `3,843.54 tKAS` (`1` reserve tx) + `9,551.72 tKAS` (`736` normal + `442` RBF worker txs) = **`13,395.25 tKAS`** across **`1,179`** sweep txs. All `7` roles verified at **`0` UTXOs / `0.0000 tKAS`**; all temporary scripts, run directories, and key files deleted on both hosts.
+- **External / Public Context [Evidence A public records]:**
+  - **`kaspanet/rusty-kaspa` GitHub issues:** `0` public issues matching Windows `0xc0000005` / `WorkerThread::steal` crashes. The only open Windows 11 crash issue, [`#556`](https://github.com/kaspanet/rusty-kaspa/issues/556) (`2024-09-11`), was an unrelated `MSVCP140.dll` Visual C++ Redistributable crash on `v0.15.1`.
+  - **`rayon-rs/rayon` GitHub issues:** `0` issues matching `0xc0000005`, `STATUS_ACCESS_VIOLATION`, or `ACCESS_VIOLATION`.
+  - **Official Intel Raptor Lake Vmin-Shift advisories:** Intel's [Sep 25, 2024 Root Cause & `0x12B` microcode update](https://community.intel.com/t/intel-core-13th-and-14th-gen-desktop-instability-root-cause-update/127016) and [May 1, 2025 `0x12F` microcode update](https://community.intel.com/t/intel-core-13th-and-14th-gen-vmin-shift-instabilty-update-new-microcode-update-0x12f/132113) document 13th/14th-gen desktop instability on unpatched microcode (our host previously ran `2023-09-08` microcode `0x011D`).
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.

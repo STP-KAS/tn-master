@@ -90,6 +90,56 @@
 
 *Note on `seal_escrow_hardened` and Phase 2 `KOC2` races:* `390 x 1.0 tKAS` escrow UTXOs were funded on-chain, but shared bank UTXO pool depletion mid-Phase-2 caused `1,024` logged `No available UTXO` errors—starving Phase 2 `seal_escrow_hardened` batch settles (`N = 10/25`) and all `512/512` Phase 2 `KOC2` race loops. All `15` ephemeral P2PK roles were swept cleanly to `0.0000 tKAS` (`1,268.47 tKAS` returned).
 
+
+### 3.2 Graduated TPS/Mass Ramp & 60 s Multi-dApp Collision (Findings 237–238, Evidence A)
+
+Setup: one Node.js `v24.19.0` + kaspa WASM SDK process, local Windows 11 Pro `kaspad v2.3.0` TN10 node, isolated per-workload UTXO pools (`3,929.88 tKAS` funded). Part A `12:59–13:14`, Part B `13:27–13:29` Brussels time. ~45 s per step.
+
+#### Profile 1 — 1-in/1-out P2PK (`1,690 g/tx`)
+
+| Target | Submitted tx/s | Accepted tx/s | Rejected | mass/s | Normal peak / avg | Priority peak | Decay to 100 | Probe p50 / p95 / max |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 | 250.38 | 250.38 | 0 | 423,142 | 176.1 / 118.0 | 332.1 | 1 s | 466 / 785 / 1,095 ms |
+| 500 | 500.31 | 500.31 | 0 | 845,524 | 173.8 / 128.1 | 313.3 | 5 s | 469 / 1,249 / 1,256 ms |
+| 1,000 | 1,000.24 | 1,000.24 | 0 | 1,690,406 | 176.1 / 167.2 | 332.0 | >30 s | 803 / 4,209 / 4,390 ms |
+| 1,500 | 986.98 | 129.51 | 38,586 | 218,872 | 169.3 / 136.7 | 281.5 | >30 s | 476 / 1,104 / 1,454 ms |
+| 2,000 | 1,022.84 | 1,022.84 | 0 | 1,728,600 | 170.4 / 167.0 | 288.4 | 22.2 s | 947 / 3,437 / 3,449 ms |
+| max | 993.84 | 0.42 | 44,704 | 710 | 110.5 / 100.5 | 115.0 | 0 s | 475 / 1,117 / 1,163 ms |
+
+Single-process client ceiling: ~1,000 tx/s submitted. Rejection reasons were not recorded by our runner.
+
+#### Profile 2 — `65,536 B` payload (`132,762 g/tx`)
+
+| Target | Submitted tx/s | Accepted tx/s | Rejected | MB/s | mass/s | Normal peak / avg | Priority peak | Decay to 100 | Probe p50 / p95 / max |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 5.00 | 5.00 | 0 | 0.31 | 663,810 | 100 / 100 | 100 | 0 s | 626 / 1,253 / 1,254 ms |
+| 10 | 10.00 | 10.00 | 0 | 0.63 | 1,327,620 | 125.0 / 106.4 | 139.0 | 0 s | 932 / 2,193 / 2,194 ms |
+| 20 | 20.02 | 20.02 | 0 | 1.25 | 2,657,895 | 155.0 / 137.6 | 215.1 | 7.1 s | 2,028 / 5,778 / 5,778 ms |
+| 40 | 40.07 | 40.07 | 0 | 2.50 | 5,319,773 | 160.6 / 152.0 | 237.1 | >30 s | 1,873 / 12,659 / 12,659 ms |
+| max | 637.93 | 18.22 | 27,887 | 1.14 | 2,418,924 | 149.1 / 145.0 | 195.5 | 4 s | 2,332 / 17,500 / 17,500 ms |
+
+Fee onset at 10 tx/s; highest clean step 40 tx/s (2.50 MB/s).
+
+#### Part B — 60 s collision (spike 1 of 3 completed)
+
+| Metric | Value |
+| --- | --- |
+| dApp txs | 150 submitted / 148 accepted / 148 confirmed / 2 rejected / 0 timeouts |
+| Latency p50 / p95 / max | 322 / 791 / 1,408 ms |
+| Fees / payload | 402.23 tKAS / 1.63 MB |
+| Background load | 3,993 accepted in 60 s; feerates flat at 100 sompi/g |
+| Stopped | spike 2 after ~8 s: `KCC-20` pool empty; `vault` squarePlan mints short on change; `seal_escrow_hardened` settles `failed to verify the sig` (4 times, cause unconfirmed) |
+
+#### Part C — `kaspad` telemetry
+
+| Point | WS | PM | Handles | C: free | System RAM |
+| --- | --- | --- | --- | --- | --- |
+| Pre-run idle | 10,451.7 MB | 12,601.6 MB | 4,127 | 278.86 GB | 78.27% |
+| Peak during run | 10,630.7 MB | 12,685.2 MB | 4,143 | 278.64 GB (min) | 80.61% |
+| ~6.6 min idle after | 10,637.8 MB | 12,670.2 MB | 4,024 | 278.62 GB | 79.45% |
+
+The scripted 5-minute cooldown did not run (crash before it); the last row is one manual sample.
+
 ## 4. Live Covenant Suites, Hardening Fixes & Composability (Evidence A)
 
 | Contract / Suite | Verified live `v2.3.0` outcome | Finding |
@@ -120,6 +170,7 @@
 - [`b70a92f`](https://github.com/STP-KAS/tn-master/commit/b70a92f6099ff25467967bdba66a49f58d494607) — Findings 228–230: `v2.3.0` `KCC-20` fan-in, hardened fee-helper burst, and `AmmPool` covenant proof
 - [`82ece6b`](https://github.com/STP-KAS/tn-master/commit/82ece6b8538ccc34eee9ad9af9c84a406a18f73f) — Findings 231–233: `v2.3.0` script/budget cliffs, `KOC2` large-payload, and `promise-pass.sil`
 - *(This commit)* — Findings 234–235 & this consolidated `2026-12-20` `v2.3.0` live field report
+- Findings 237–238 — `v2.3.0` graduated TPS/mass ramp, 60 s multi-dApp collision, and `kaspad` idle RAM sample
 
 ### `STP-KAS/pow-rail`
 - [`48e727b`](https://github.com/STP-KAS/pow-rail/commit/48e727be995121824275d510720031296afa9e7c) — Live TN10 `seal_escrow.sil`, 2-in/1-out exploit, and pruning probe
@@ -155,3 +206,4 @@
 - **Contract-enforced / probe dust:** Sealed `vault`/`peg` (`0.2 tKAS` each), `clock` (`0.5 tKAS` each), and 6 rejected over-limit P2SH script-cliff probes (`0.30 tKAS`) left small unspendable dust UTXOs on TN10 by design; all ephemeral P2PK keys and all Sprint 12 contract addresses were swept to `0.0000 tKAS`.
 - **Untouched reference files:** `pow-rail/code/covenant/seal_escrow.sil`, `sixpack.wtf/1984/covenant/kcc20.ag`, and `kaspa-ots-note/sim/pack.mjs` were deliberately kept untouched to preserve reproducibility of earlier runs.
 - **Shared bank UTXO depletion & `kaspad` WS RAM retention in Finding 236:** In the 43-minute competing-fee-tier endurance run, shared bank UTXO fragmentation starved Phase 2 filler top-ups, `seal_escrow_hardened` batch settles, and `512/512` Phase 2 `KOC2` race loops—for our next graduated TPS ramp, each workload should hold an isolated pre-split UTXO pool with automated background consolidation. `kaspad` WS RAM also rose from `7.38 GB` to `10.04 GB` (`PM 12.30 GB`) and did not release during the `90 s` cooldown (zero handle leaks; `264.47 GB` free on `C:\`), which we should watch across a longer post-run idle window.
+- **Graduated ramp & collision (Findings 237–238):** Our single Node/WASM client process topped out at ~1,000 tx/s, so the P2PK ramp did not find a node limit; rejection reasons in the 1,500 tx/s and "max" steps were not logged. Only 1 of 3 collision spikes ran, with background load too light to move feerates; per-workload pools of 20 x 15 tKAS were too small for squarePlan fees, and `seal_escrow_hardened` settles on resumed escrow UTXOs failed signature checks. The scripted 5-minute cooldown did not run; `kaspad` WS held at ~10.64 GB after ~6.6 min idle. For the 3-hour soak: several client processes, logged rejection reasons, pools sized from measured squarePlan fees with automatic refill, fresh escrows each run, and a scheduled idle window that is not tied to the load script finishing.

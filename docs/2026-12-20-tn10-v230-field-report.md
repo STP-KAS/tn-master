@@ -1,6 +1,8 @@
 # Consolidated TN10 `kaspad v2.3.0` Live Field Report (2026-12-20)
 
-> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–241) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count. All `2026-12-20` test runs logged here were executed with **Grok Bot** (distinct from Grok Build, which operates differently).
+> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–242) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count. All `2026-12-20` test runs logged here were executed with **Grok Bot** (distinct from Grok Build, which operates differently).
+
+> **Update (see Section 9 / Finding 242 — run with Grok Bot):** Later forensic minidump and Windows Event Log analysis (**Finding 242**, Section 9 below) traced `0x139d9c8` to `rayon-core-1.12.1` (`WorkerThread::steal`) and `0x1585f00` to `tokio-1.42.1`/`mio-1.0.2` (`Events::clear`) on our `i7-13700K` running a `2023-09-08` BIOS (`1402`) with unpatched microcode `0x011D`, where older `kaspad v2.1.0` (`20x`) and unrelated Windows/dev processes (`MsMpEng.exe`, `TiWorker.exe`, `rustc.exe`) also hit `0xc0000005`. Therefore, these crashes are **not** confirmed as a `rusty-kaspa v2.3.0` bug and should not be cited as one until re-tested on patched microcode (`0x12B`/`0x12F`+) or a second machine.
 
 ## 1. Setup & Scope
 
@@ -163,6 +165,8 @@ The scripted 5-minute cooldown did not run (crash before it); the last row is on
   - Local keeper restarted `kaspad.exe` automatically at `14:00:22` (`47 s` after crash) into RocksDB replay.
 - **Counter:** Local TN10 `v2.3.0` node. Not Pulse's count.
 
+> **Update (see Section 9 / Finding 242 — run with Grok Bot):** Later forensic minidump and Windows Event Log analysis (**Finding 242**, Section 9 below) traced `0x139d9c8` to `rayon-core-1.12.1` (`WorkerThread::steal`) and `0x1585f00` to `tokio-1.42.1`/`mio-1.0.2` (`Events::clear`) on our `i7-13700K` running a `2023-09-08` BIOS (`1402`) with unpatched microcode `0x011D`, where older `kaspad v2.1.0` (`20x`) and unrelated Windows/dev processes (`MsMpEng.exe`, `TiWorker.exe`, `rustc.exe`) also hit `0xc0000005`. Therefore, these crashes are **not** confirmed as a `rusty-kaspa v2.3.0` bug and should not be cited as one until re-tested on patched microcode (`0x12B`/`0x12F`+) or a second machine.
+
 ### 3.4 3-Hour Soak Stopped at Cycle 12 of 18 — Third `0xc0000005` Crash & Pool-Exhaustion Fall-Off (Finding 240, Evidence A)
 
 *Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
@@ -178,6 +182,8 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 - **Sweep & cleanup:** `5,233.46 tKAS` swept back to our desk wallet in 60 txs (≤40 inputs each); all 21 ephemeral keys re-checked live at `0` UTXOs / `0.0000 tKAS`. Coins still locked in contracts (the AmmPool covenant, whose state was not persisted when the orchestrator died, and `vault`/`peg`/escrow/KCC-20 contract UTXOs) were left on TN10 and not quantified. Run folder and key files deleted.
 - **`kaspad` after (`17:01`):** WS `1,234.5 MB`, PM `1,884.7 MB`, `4,606` handles, system RAM `37.61%`, `294.01 GB` free on `C:\`, synced.
 - **Counter:** Local TN10 `v2.3.0` node. Not Pulse's count.
+
+> **Update (see Section 9 / Finding 242 — run with Grok Bot):** Later forensic minidump and Windows Event Log analysis (**Finding 242**, Section 9 below) traced `0x139d9c8` to `rayon-core-1.12.1` (`WorkerThread::steal`) and `0x1585f00` to `tokio-1.42.1`/`mio-1.0.2` (`Events::clear`) on our `i7-13700K` running a `2023-09-08` BIOS (`1402`) with unpatched microcode `0x011D`, where older `kaspad v2.1.0` (`20x`) and unrelated Windows/dev processes (`MsMpEng.exe`, `TiWorker.exe`, `rustc.exe`) also hit `0xc0000005`. Therefore, these crashes are **not** confirmed as a `rusty-kaspa v2.3.0` bug and should not be cited as one until re-tested on patched microcode (`0x12B`/`0x12F`+) or a second machine.
 
 
 ### 3.5 Crash-Isolation Campaign — Pure P2PK Reproduces `0xc0000005` While Pure `64 KB` Payloads & Pure Covenants Stay Crash-Free (Finding 241, Evidence A)
@@ -197,6 +203,8 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 - **Background process & miner impact (read-only check):** Local `sixpack.wtf` / Till HTTP server had zero connections to `kaspad`. Our desk `watch-kvot-pool` supervisor manages `7` stock `kaspa-miner` processes (gRPC) and `2` wRPC `node` processes (`a1`/`a2`); the `17:44:13` crash interrupted them for ~`4 min` until `watch-kvot-pool` automatically restarted all `7` miners and `a1`/`a2` at `17:48:15`–`17:48:16`. Checking `watch-kaspad-down.log` also confirmed **3 crashes at the exact same offset `0x000000000139d9c8` on `2026-12-19`** (`20:43:24`, `20:46:32`, `23:19:59`) prior to today's Grok Bot runs, plus `1` crash at `0x0000000001585f00` at `2026-12-20 03:34:09`.
 - **Sweep & post-run state:** Swept `7,940.96 tKAS` across `38` txs back to our desk wallet; all `23` ephemeral keys verified at `0` UTXOs / `0.0000 tKAS`. One brief failed Phase C init attempt (missing `KCC20FanIn8.compiled.json` before copying it) left a small initial `AmmPool`/`vault`/`peg` genesis (~20 tKAS) on TN10. Post-run `kaspad` synced at WS `5,809.2 MB`, PM `6,447.0 MB`, `3,889` handles, `7` stock miners active, system RAM `58.06%`, `291.78 GB` free on `C:\`.
 - **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+
+> **Update (see Section 9 / Finding 242 — run with Grok Bot):** Later forensic minidump and Windows Event Log analysis (**Finding 242**, Section 9 below) traced `0x139d9c8` to `rayon-core-1.12.1` (`WorkerThread::steal`) and `0x1585f00` to `tokio-1.42.1`/`mio-1.0.2` (`Events::clear`) on our `i7-13700K` running a `2023-09-08` BIOS (`1402`) with unpatched microcode `0x011D`, where older `kaspad v2.1.0` (`20x`) and unrelated Windows/dev processes (`MsMpEng.exe`, `TiWorker.exe`, `rustc.exe`) also hit `0xc0000005`. Therefore, these crashes are **not** confirmed as a `rusty-kaspa v2.3.0` bug and should not be cited as one until re-tested on patched microcode (`0x12B`/`0x12F`+) or a second machine.
 
 ## 4. Live Covenant Suites, Hardening Fixes & Composability (Evidence A)
 

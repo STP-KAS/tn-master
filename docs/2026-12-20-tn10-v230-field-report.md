@@ -341,3 +341,26 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - **`rayon-rs/rayon` GitHub issues:** `0` issues matching `0xc0000005`, `STATUS_ACCESS_VIOLATION`, or `ACCESS_VIOLATION`.
   - **Official Intel Raptor Lake Vmin-Shift advisories:** Intel's [Sep 25, 2024 Root Cause & `0x12B` microcode update](https://community.intel.com/t/intel-core-13th-and-14th-gen-desktop-instability-root-cause-update/127016) and [May 1, 2025 `0x12F` microcode update](https://community.intel.com/t/intel-core-13th-and-14th-gen-vmin-shift-instabilty-update-new-microcode-update-0x12f/132113) document 13th/14th-gen desktop instability on unpatched microcode (our host previously ran `2023-09-08` microcode `0x011D`).
 - **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+
+## 12. Mixed-Workload Phase 1: 7-Family Equal-Feerate Baseline & Fee-Priority Flip Matrix (Finding 245 — Run with Grok Bot)
+
+- **Runner:** **Grok Bot** (explicitly logged per our `2026-12-20` rule, as Grok Build operates differently).
+- **Host & software:** Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`, local synced TN10 `kaspad v2.3.0` (same PID throughout, `7` stock CPU miners + `2` KVOT vote slots running).
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+- **Window:** `2026-12-20 23:04:50`–`23:13:00` (Brussels local time).
+- **Live families tested simultaneously (`7/7` compiled and confirmed on `v2.3.0`):** `p2pk` (`100,020 g`), `payload_64k` (`65,536 B` `KOC2`, `132,762 g`), `seal_escrow` (`seal_escrow_hardened.sil`, `264 B`, `1,753 g`), `amm_swap` (`AmmPool.sil`, `281 B`, `3,078 g`), `tictactoe` (`CovTTT` `covttt.sil`, `1,806 B`, `3,112 g`; `vprog-tictactoe` RISC0 guest requires a separate `ttd` DA/CUDA prover node not running), `agenc_escrow` (`AgencKas` `escrow.sil`, `6,001 B`, `6,883 g`), and `vault_oracle` (`vault.sil`, `12,493 B`, `212,663 g`).
+
+### Phase 1A (Equal `300 sompi/g`, No Backlog) & Phase 1B (Controlled `37.9`-Block `350 sompi/g` Backlog Wall)
+
+| Family | Script / Mass | Phase 1A Equal `300` (5 bursts) | Phase 1B R1 Equal `300` vs Wall | Phase 1B R2 Cov `1500` vs P2PK/Pay `300` | Phase 1B R3 P2PK/Pay `1500` vs Cov `300` | Phase 1B R4 AMM+TTT `1500` vs Others `300` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `p2pk` | P2PK / `100,020 g` | `510 ms` (`3.2` DAA) | `2,885 ms` (rk `2.67`) | `387 ms` med / `1,941 ms` p95 (rk `4.67`) | **`247 ms`** (rk **`1.00`**) | `631 ms` (rk `3.50`) |
+| `payload_64k` | `64 KB` / `132,762 g` | `510 ms` (`3.2` DAA) | `2,893 ms` (rk `3.00`) | `3,714 ms` (rk `6.67`) | **`247 ms`** (rk **`2.00`**) | `2,073 ms` (rk `4.50`) |
+| `seal_escrow` | `264 B` / `1,753 g` | `510 ms` (`3.2` DAA) | `6,138 ms` (rk `6.33`) | **`315 ms`** (rk **`1.33`**) | `3,250 ms` (rk `5.67`) | `510–5,507 ms` (rk `4.00`) |
+| `amm_swap` | `281 B` / `3,078 g` | `511 ms` (`3.2` DAA) | `5,949 ms` (rk `4.67`) | **`315 ms`** (rk **`3.00`**) | `1,122 ms` (rk `3.33`) | **`194 ms`** (rk **`1.00`**) |
+| `tictactoe` | `1,806 B` / `3,112 g` | `511 ms` (`3.2` DAA) | `4,453 ms` (rk `3.67`) | **`315 ms`** (rk `4.33`) | `2,061 ms` (rk `4.00`) | **`194 ms`** (rk **`2.50`**) |
+| `agenc_escrow` | `6,001 B` / `6,883 g` | `511 ms` (`3.2` DAA) | `4,954 ms` (rk `5.33`) | **`315 ms`** (rk `4.00`) | `5,700 ms` (rk `6.00`) | `4,643 ms` (rk `7.00`) |
+| `vault_oracle` | `12,493 B` / `212,663 g` | `511 ms` (`3.2` DAA) | `2,070 ms` (rk `2.33`) | **`315 ms`** (rk **`4.00`**) | `3,319 ms` (rk `6.00`) | `4,517 ms` (rk `5.50`) |
+
+- **Verdict (Evidence A):** `kaspad v2.3.0` orders transactions strictly by effective feerate (`fee / mass`), independent of script or covenant family. Whenever any subset outbid the `350 sompi/g` backlog wall at `1,500 sompi/g`, it dropped from `1.1–6.1 s` straight to `194–315 ms` (`3–4` DAA) while low-fee peers waited behind the wall.
+- **Guard, sweep & caveat:** Same `kaspad` PID throughout, **`0` crashes**, **`0` Event ID 1000 errors**, peak WS `7,010.4 MB` (`6.85 GB`), peak RAM `61.22%`, min `C:\` free `294.30 GB`. All `26` ephemeral roles swept to **`0` UTXOs / `0.0000 tKAS`** (only `0.2 tKAS` contract-mandated minimum dust retained inside `vault.sil`), and all temp files deleted on both hosts. Round 4 Burst 3 ran with `wallAccepted=0` after filler slots depleted on Burst 2 (uncontested `135 ms` control, excluded from active-wall Round 4 medians above).

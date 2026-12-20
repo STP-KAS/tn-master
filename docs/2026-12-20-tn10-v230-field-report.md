@@ -1,6 +1,6 @@
 # Consolidated TN10 `kaspad v2.3.0` Live Field Report (2026-12-20)
 
-> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–240) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count. All `2026-12-20` test runs logged here were executed with **Grok Bot** (distinct from Grok Build, which operates differently).
+> **Experimental. We are just trying this.** Kaspa Testnet-10 only; tKAS has no value. This report brings together our live `2026-12-20` `v2.3.0` observations (Findings 216–241) in one place. Counter is our local TN10 `v2.3.0` node. Not Pulse's count. All `2026-12-20` test runs logged here were executed with **Grok Bot** (distinct from Grok Build, which operates differently).
 
 ## 1. Setup & Scope
 
@@ -179,6 +179,25 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 - **`kaspad` after (`17:01`):** WS `1,234.5 MB`, PM `1,884.7 MB`, `4,606` handles, system RAM `37.61%`, `294.01 GB` free on `C:\`, synced.
 - **Counter:** Local TN10 `v2.3.0` node. Not Pulse's count.
 
+
+### 3.5 Crash-Isolation Campaign — Pure P2PK Reproduces `0xc0000005` While Pure `64 KB` Payloads & Pure Covenants Stay Crash-Free (Finding 241, Evidence A)
+
+*Runner: **Grok Bot** (distinct from Grok Build, which operates differently).*
+
+- **Fixes verified before running:** Added WebSocket reconnect/sync recovery, live `Get-Process kaspad` PID sampling (fixing the stale-PID bug from Finding 240), right-sized per-worker UTXO pools with auto-refill, and on-disk `AmmPool` state persistence.
+- **Phase-by-phase results (`17:38:03`–`18:20:43` Brussels time):**
+
+| Phase | Workload | Duration | Submitted / Accepted | Avg TPS | Data / Fees | Max `kaspad` WS / Sys RAM | Outcome |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Phase A | Pure P2PK (4 workers) | `390.6 s` | `741,263` / `722,648` | `1,850.1` | `141.28 MB` / `5,975.86 tKAS` | `4,975.5 MB` / `58.83%` | **CRASH at `17:44:13`** (`0xc0000005`, `0x000000000139d9c8`, `0x6b22a683`; 4th today) |
+| Phase A Confirm | Pure P2PK (4 workers, fresh `kaspad`) | `391.2 s` | `904,959` / `728,937` | `1,863.3` | `142.51 MB` / `6,987.43 tKAS` | `3,186.8 MB` / `51.52%` | **Crash-free** (peaked `3,446.4 tx/s`) |
+| Phase B | Pure `64 KB` payloads (`20->40->60->80 tx/s`) | `631.7 s` | `31,174` / `24,397` | `38.6` | `1,529.58 MB` / `7,526.02 tKAS` | `5,134.9 MB` / `58.40%` | **Crash-free** (peak fee `192.85` / `732.39 sompi/g`) |
+| Phase C | Pure SilverScript covenants (no P2PK/64 KB) | `654.9 s` | `4,846` / `1,053` confirmed | `1.6` | `0.73 MB` / `239.02 tKAS` | `5,816.4 MB` / `60.17%` | **Crash-free** (`AmmPool` `997/0`, `peg` `54/0`, `vault` `2/3,739`, `escrow` `0/54`) |
+
+- **Background process & miner impact (read-only check):** Local `sixpack.wtf` / Till HTTP server had zero connections to `kaspad`. Our desk `watch-kvot-pool` supervisor manages `7` stock `kaspa-miner` processes (gRPC) and `2` wRPC `node` processes (`a1`/`a2`); the `17:44:13` crash interrupted them for ~`4 min` until `watch-kvot-pool` automatically restarted all `7` miners and `a1`/`a2` at `17:48:15`–`17:48:16`. Checking `watch-kaspad-down.log` also confirmed **3 crashes at the exact same offset `0x000000000139d9c8` on `2026-12-19`** (`20:43:24`, `20:46:32`, `23:19:59`) prior to today's Grok Bot runs, plus `1` crash at `0x0000000001585f00` at `2026-12-20 03:34:09`.
+- **Sweep & post-run state:** Swept `7,940.96 tKAS` across `38` txs back to our desk wallet; all `23` ephemeral keys verified at `0` UTXOs / `0.0000 tKAS`. One brief failed Phase C init attempt (missing `KCC20FanIn8.compiled.json` before copying it) left a small initial `AmmPool`/`vault`/`peg` genesis (~20 tKAS) on TN10. Post-run `kaspad` synced at WS `5,809.2 MB`, PM `6,447.0 MB`, `3,889` handles, `7` stock miners active, system RAM `58.06%`, `291.78 GB` free on `C:\`.
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+
 ## 4. Live Covenant Suites, Hardening Fixes & Composability (Evidence A)
 
 | Contract / Suite | Verified live `v2.3.0` outcome | Finding |
@@ -214,6 +233,8 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 - [`2f3a8ab`](https://github.com/STP-KAS/tn-master/commit/2f3a8abe11f82a1d41df482f845a370424e2f615) — Finding 239: native `kaspad v2.3.0` crash (`0xc0000005`) under `9,563.5 tx/s` spike
 - *(This commit)* — Finding 240: 3-hour soak stopped at cycle 12 of 18, third `0xc0000005` crash at the same offset
 
+- `207fff8` — Note Grok Bot runner attribution on 2026-12-20 TN10 v2.3.0 logs (Findings 236–240)
+
 ### `STP-KAS/pow-rail`
 - [`48e727b`](https://github.com/STP-KAS/pow-rail/commit/48e727be995121824275d510720031296afa9e7c) — Live TN10 `seal_escrow.sil`, 2-in/1-out exploit, and pruning probe
 - [`1cd3469`](https://github.com/STP-KAS/pow-rail/commit/1cd3469e633dd793606d366bc78d52c2695b1534) — TN10 `v2.3.0` live re-verification report for `seal_escrow.sil`
@@ -240,6 +261,7 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 
 ### `STP-KAS/kaspa-master-file`
 - Receipts: [`0c45dfc`](https://github.com/STP-KAS/kaspa-master-file/commit/0c45dfcfa5bfc3a3bb743517b7976074234e84cd), [`c97bdd6`](https://github.com/STP-KAS/kaspa-master-file/commit/c97bdd6062413941cbda294d53babcaac4fdfcf9), [`f47dad7`](https://github.com/STP-KAS/kaspa-master-file/commit/f47dad7c5bd76aee9a686397ef12ab140df2e5d5), [`4ded34e`](https://github.com/STP-KAS/kaspa-master-file/commit/4ded34e0abca4a6d6a5c879f4085775df8aacd91), [`5306017`](https://github.com/STP-KAS/kaspa-master-file/commit/5306017ff29a28a9b2f287910765bf47965b69c7), [`418e5f7`](https://github.com/STP-KAS/kaspa-master-file/commit/418e5f7bcad6579db914f7c821d6b6ebe20d2abd), [`4e2167f`](https://github.com/STP-KAS/kaspa-master-file/commit/4e2167f7e023746fc4dd7e01ee216e8c0e7a3da7), [`cd57a15`](https://github.com/STP-KAS/kaspa-master-file/commit/cd57a156c68b5ffa4b2ae49e6b887b4e31126e5c), [`2192418`](https://github.com/STP-KAS/kaspa-master-file/commit/2192418eb11a198c6a96cb81de2f7bbd46c0ede5) (plus the Finding 240 receipt appended after this commit)
+- `91e2e05` — Note Grok Bot runner attribution on 2026-12-20 TN10 v2.3.0 receipts (Findings 236–240)
 
 ## 7. Honest Caveats & Open Items
 
@@ -251,3 +273,4 @@ Our detached 3-hour soak on our local synced Windows 11 Pro `kaspad v2.3.0` TN10
 - **Graduated ramp & collision (Findings 237–238):** Our single Node/WASM client process topped out at ~1,000 tx/s, so the P2PK ramp did not find a node limit; rejection reasons in the 1,500 tx/s and "max" steps were not logged. Only 1 of 3 collision spikes ran, with background load too light to move feerates; per-workload pools of 20 x 15 tKAS were too small for squarePlan fees, and `seal_escrow_hardened` settles on resumed escrow UTXOs failed signature checks. The scripted 5-minute cooldown did not run; `kaspad` WS held at ~10.64 GB after ~6.6 min idle. For the 3-hour soak: several client processes, logged rejection reasons, pools sized from measured squarePlan fees with automatic refill, fresh escrows each run, and a scheduled idle window that is not tied to the load script finishing.
 - **Native `kaspad v2.3.0` crash at `9,563.5 tx/s` (Finding 239):** Pushing 4 P2PK workers + 2 `64 KB` payload workers + live dApps simultaneously triggered a native `0xc0000005` (`STATUS_ACCESS_VIOLATION`, fault offset `0x000000000139d9c8`) at `13:59:35` while RAM (`74.02%`) and disk (`278.12 GB` free) were well within headroom. For the 3-hour soak we cap our multi-process spike rate below that cliff and keep the hardware/health watchdog active.
 - **3-hour soak (Finding 240):** `kaspad v2.3.0` hit the same `0xc0000005` at offset `0x000000000139d9c8` three times today, the last at only ~100 tx/s, so the fault is not just a spike cliff; we have minidumps but no symbolized stack yet. Our soak completed only 11 of 18 cycles: it had no RPC reconnect, refilled its pools far too slowly after cycle 1, sampled `kaspad` memory from a stale PID, and truncated `vault`/`peg` rejection messages. AmmPool and other contract-locked test coins remain on TN10, unquantified. We fix those before any re-run.
+- **Crash-isolation campaign (Finding 241):** Pure P2PK reproduced `0xc0000005` at `0x000000000139d9c8` (4th time today, and `watch-kaspad-down.log` shows 3 identical crashes on `2026-12-19` before our `2026-12-20` Grok Bot runs), while pure `64 KB` payloads (`1.53 GB`) and pure SilverScript covenants stayed crash-free. The pure-P2PK confirmation repeat did not crash (1/2 repro), and two background wRPC `node` processes (`a1`/`a2`) plus `7` stock miners were active during the crash window; a symbolized PDB stack trace and an A/B run with `a1`/`a2` paused remain open items. `vault.sil` (`3,739` mempool-orphan rejections) and `seal_escrow_N6` (`54` script-verify failures) also still need runner-side fixes.

@@ -397,7 +397,7 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
 - **Verdict (Evidence A):** Across `208,592` accepted burst transactions peaking at `2,195 tx/s` and `78,756` mempool entries (plus `10.54M mass/s` in the pre-fix pass), `kaspad v2.3.0` on BIOS `1846` / microcode `0x0133` remained rock-solid (`0` crashes, `0` Event ID 1000 errors, `7.175 GB` peak WS, `58.66%` peak RAM, `288.22 GB` min `C:\` free). Priority-pricing covenants at `1,500 sompi/g` (5x the `300 sompi/g` burst floor) kept every active covenant family—from `1.75k g` `seal_escrow` (`0.026 tKAS`) up to `204.5k g` `vault_oracle` (`3.07 tKAS`)—at **`371–466 ms` median confirmation** right through a `2,023 peak tx/s` spike.
 - **Guard, sweep & honest caveats:** All `30` ephemeral roles swept to **`0` UTXOs / `0.0000 tKAS`** (`2,041.0139 tKAS` across `41` txs; `0.4 tKAS` = `2 × 0.2 tKAS` contract floor inside `vault.sil`). Two caveats noted transparently: (1) in the resumed run, `64 KB` flood slots were depleted from the prior aborted pass so `64 KB` payloads ran as timed probes (`63/75`), and (2) `CovTTT` had `0` attempts in Bursts 2–3 after its staged UTXOs were consumed in the prior pass. Temp scripts/keys deleted on the box; Windows temp folder deletion pending desk PC reconnect.
 
-## 14. Mixed-Workload Phase 3A: 1/3 Capacity (~1,000 tx/s) Sustained Mixed Long Haul (Finding 247 — Run with Grok Bot)
+## 14. [FAILED — On-Chain 1,000 tx/s Target Not Met] Mixed-Workload Phase 3A: 1/3 Capacity (~1,000 tx/s) Sustained Mixed Long Haul (Finding 247 — Run with Grok Bot)
 
 - **Runner:** Grok Bot (distinct from Grok Build).
 - **Window:** `2026-12-21 07:04:42`–`07:32:20` Brussels local time (`5 × 5-min` waves = `25 min` active load) on Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`. Overnight pre-flight verified `10.94 h` crash-free uptime since boot (`0` `kaspad` Event ID 1000 faults).
@@ -424,7 +424,9 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
 
 ---
 
-## 15. Mixed-Workload Phase 3A-r2: Clean Re-Run of True Sustained ~1,000 tx/s Across All 7 Live Rails (Finding 248 — Run with Grok Bot)
+> **On-Chain Block-Count Correction (2026-12-21, Evidence A — Local desk `kaspad v2.3.0` `getVirtualChainFromBlock`, Not Pulse's count):** **FAILED — the `1,000 tx/s` on-chain target was NOT met.** Actual mined non-coinbase transactions over `07:04:52`–`07:31:45` Brussels (`1,570 s`, `15,168` blue blocks) totaled **`382,514` (`243.6 tx/s` avg)**: W1 `78,486` (`247.6 tx/s`), W2 `77,611` (`249.6 tx/s`), W3 `74,541` (`234.4 tx/s`), W4 `75,584` (`241.5 tx/s`), W5 `76,292` (`245.3 tx/s`). The `608,104` figure above counted local RPC mempool acceptance, not mined on-chain inclusion.
+
+## 15. [FAILED — On-Chain 1,000 tx/s Target Not Met] Mixed-Workload Phase 3A-r2: Clean Re-Run of True Sustained ~1,000 tx/s Across All 7 Live Rails (Finding 248 — Run with Grok Bot)
 
 - **Runner:** Grok Bot (distinct from Grok Build).
 - **Terminology note:** Per team convention, the `7` simultaneous mixed workloads (`p2pk`, `payload_64k`, `seal_escrow`, `amm_swap`, `tictactoe`, `agenc_escrow`, `vault_oracle`) are referred to as **rails**, reserving **families** strictly for covenant families inside covenants.
@@ -450,3 +452,25 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - `vault_oracle` (`vault.sil`, `~212k g`): `1,294` accepted (`307` / `328` / `326` / `326` / `7`); `750–776 ms` med at `200` -> **`512 ms`** med in W4 at `1,500 sompi/g`.
 - **Mempool cap finding:** Sustaining `~1,000 tx/s` + `~10 × 64 KB/s` (`~3.15M mass/s`) continuously outpaced net TN10 block-inclusion drain, growing the local mempool linearly at `~45k txs/min` across Waves 1–4 until hitting `kaspad`'s exact `1,000,000`-tx cap at minute 22 (`08:51:13`). `kaspad` enforced the cap cleanly with `0` crashes, `6.91 GB` peak WS, and `59.03%` peak RAM, while `getFeeEstimate().priority` spiked to `2,547.0 sompi/g`.
 - **Guard, sweep & cleanup:** Same `kaspad` PID throughout, peak WS `6.91 GB` (`7.07 GB` post-sweep), peak RAM `59.03%`, min `C:\` free `277.49 GB`, `0` Event ID 1000 `kaspad` faults. `AmmPool` closed cleanly; all `27` ephemeral roles were swept (`19,684.6290 tKAS` across `479` txs, using `submitTransactionReplacement` RBF sweeps to clear the draining mempool to `0`) and verified at **`0` UTXOs / `0.0000 tKAS`** (`3.0 tKAS` remained in `vault.sil` after its shutdown `withdraw` hit the `1,000,000` mempool cap). All temporary working directories, scripts, and key files were deleted on both machines.
+
+### On-Chain Block-Count Correction & Verified Root Cause (2026-12-21, Evidence A — Run with Grok Bot)
+
+> **Verdict: FAILED — Phase 3A-r2 did NOT achieve `1,000 tx/s` on-chain.** The `1,395,443` figure above counted local `submitTransaction` mempool acceptance rather than mined on-chain block inclusion. Counter: local desk TN10 `kaspad v2.3.0` (`getVirtualChainFromBlock`). Not Pulse's count.
+
+| Window (Brussels local time) | Duration | Blue Blocks | Local RPC Accepted | Actual Mined On-Chain (Non-Coinbase) | Actual On-Chain Avg tx/s |
+| --- | --- | --- | --- | --- | --- |
+| Pre-run baseline (`08:26:00`–`08:28:52`) | `172 s` | `1,775` | — | `2,194` | `12.8 tx/s` |
+| Wave 1 (`08:28:52`–`08:33:52`) | `300 s` | `2,809` | `300,149` | **`77,403`** | **`258.0 tx/s`** |
+| Wave 2 (`08:33:52`–`08:38:53`) | `301 s` | `2,960` | `300,346` | **`81,306`** | **`270.1 tx/s`** |
+| Wave 3 (`08:38:53`–`08:43:53`) | `300 s` | `2,837` | `300,731` | **`74,717`** | **`249.1 tx/s`** |
+| Wave 4 (`08:43:53`–`08:48:54`) | `301 s` | `2,983` | `300,950` | **`76,006`** | **`252.5 tx/s`** |
+| Wave 5 (`08:48:54`–`08:53:54`) | `300 s` | `2,980` | `193,267` | **`103,548`** | **`345.2 tx/s`** |
+| **W1–W5 Total** | **`1,502 s`** | **`14,569`** | **`1,395,443`** | **`412,980`** | **`275.0 tx/s`** |
+| Post-run drain (`08:53:54`–`08:58:54`) | `300 s` | `3,055` | — | `97,572` | `325.2 tx/s` |
+
+- **Verified root cause:** Block inspection across sampled windows showed **`chainedInSameBlk = 0`** in every block and a per-block non-coinbase ceiling matching the active UTXO slot width (`maxNonCb = 160` in Phase 3A-r2 post-drain vs `223` in Finding 244 Wave 1 with `216` slots, which itself mined `363,546` non-coinbase txs = `596.0 tx/s` on-chain vs `1,196,402` RPC-accepted). `kaspad`'s block-template selector only picks ready frontier transactions (at most 1 tx per UTXO chain per confirmation cycle). Driving `1,000 tx/s` through only `160` self-chaining P2PK slots (`6.25 tx/s`/slot) queued `~75%` of transactions locally as unconfirmed descendants; simultaneous `10 × 64 KB/s` payloads (`132,762 g` each = `1.33M mass/s`) stretched median confirmation latency from `~390 ms` to `~620 ms`, lowering the `160`-slot inclusion ceiling from `~406 tx/s` to `~250–270 tx/s`.
+- **Controlled 30-second A/B/C probes (Evidence A, desk `kaspad v2.3.0` `getVirtualChainFromBlock`, `200 sompi/g`, `0` rejects, Windows 11 Pro `C:\Users\Fermi\...`):**
+  - **Probe P1 (`160` chained P2PK slots @ `1,200 tx/s` RPC, no payloads):** `35,987` RPC-accepted (`1,199.6 tx/s`), mempool climbed to `24,073`, **actual mined on-chain `12,174` (`405.8 tx/s`)**.
+  - **Probe P2 (`600` wide P2PK slots @ `1,200 tx/s` RPC, no payloads):** `35,985` RPC-accepted (`1,199.5 tx/s`), mempool stayed flat (`900` end / `1,523` peak), **actual mined on-chain `34,993` (`1,166.4 tx/s`)**.
+  - **Probe P3 (`600` wide P2PK slots @ `1,100 tx/s` + `20` payload slots @ `10 tx/s` of `64 KB` payloads):** `33,287` RPC-accepted (`1,109.6 tx/s`, `299` × `64 KB` payloads), mempool stayed flat (`956` end / `1,382` peak), **actual mined on-chain `32,285` (`1,076.2 tx/s`)**.
+- **Required fix & standing rule:** Widen P2PK slots from `160` to **`>= 600` independent UTXO slots** across our 7-rail runner so per-slot firing rate stays below `~2 tx/s` (zero deep mempool chaining), and always verify throughput by counting actual mined non-coinbase transactions directly from our desk `kaspad` node via `getVirtualChainFromBlock`. All aborted Phase 3B (`471` UTXOs / `17,098.4314 tKAS`) and probe ephemeral keys were swept back to `0` UTXOs / `0.0000 tKAS` and temp dirs deleted on both machines.

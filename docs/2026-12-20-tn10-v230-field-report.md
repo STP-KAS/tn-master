@@ -396,3 +396,28 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
 
 - **Verdict (Evidence A):** Across `208,592` accepted burst transactions peaking at `2,195 tx/s` and `78,756` mempool entries (plus `10.54M mass/s` in the pre-fix pass), `kaspad v2.3.0` on BIOS `1846` / microcode `0x0133` remained rock-solid (`0` crashes, `0` Event ID 1000 errors, `7.175 GB` peak WS, `58.66%` peak RAM, `288.22 GB` min `C:\` free). Priority-pricing covenants at `1,500 sompi/g` (5x the `300 sompi/g` burst floor) kept every active covenant family—from `1.75k g` `seal_escrow` (`0.026 tKAS`) up to `204.5k g` `vault_oracle` (`3.07 tKAS`)—at **`371–466 ms` median confirmation** right through a `2,023 peak tx/s` spike.
 - **Guard, sweep & honest caveats:** All `30` ephemeral roles swept to **`0` UTXOs / `0.0000 tKAS`** (`2,041.0139 tKAS` across `41` txs; `0.4 tKAS` = `2 × 0.2 tKAS` contract floor inside `vault.sil`). Two caveats noted transparently: (1) in the resumed run, `64 KB` flood slots were depleted from the prior aborted pass so `64 KB` payloads ran as timed probes (`63/75`), and (2) `CovTTT` had `0` attempts in Bursts 2–3 after its staged UTXOs were consumed in the prior pass. Temp scripts/keys deleted on the box; Windows temp folder deletion pending desk PC reconnect.
+
+## 14. Mixed-Workload Phase 3A: 1/3 Capacity (~1,000 tx/s) Sustained Mixed Long Haul (Finding 247 — Run with Grok Bot)
+
+- **Runner:** Grok Bot (distinct from Grok Build).
+- **Window:** `2026-12-21 07:04:42`–`07:32:20` Brussels local time (`5 × 5-min` waves = `25 min` active load) on Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`. Overnight pre-flight verified `10.94 h` crash-free uptime since boot (`0` `kaspad` Event ID 1000 faults).
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+
+| Wave | Fee Schedule (sompi/g) | Accepted | Rejected | Avg / Peak tx/s | Avg / Peak mass/s | Peak Mempool | Peak Prio / Norm Fee |
+| --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| Wave 1 | Equal `200` | `299,221` | `36` | `943.6` / `1,050.1` | `2.97M` / `3.18M` | `228,866` | `491.3` / `187.0` |
+| Wave 2 | Equal `200` (draining wall) | `3,554` | `70,319` | `11.5` / `10.7` | `1.42M` / `1.42M` | `217,211` | `395.2` / `181.8` |
+| Wave 3 | Equal `200` (draining wall) | `3,461` | `70,916` | `10.9` / `10.7` | `1.37M` / `1.42M` | `143,553` | `331.2` / `176.0` |
+| Wave 4 | Priority `1,500` vs `200` | `3,372` | `70,391` | `10.8` / `10.7` | `1.35M` / `1.42M` | `72,841` | `306.8` / `173.0` |
+| Wave 5 | Priority `1,500` vs `200` | `298,496` | `746` | `961.0` / `1,049.0` | `2.92M` / `3.18M` | `230,160` | `156.9` / `133.9` |
+| **Total** | — | **`608,104`** | **`212,408`** | **`1,050.1` peak** | **`3.18M` peak** | **`230,160`** | — |
+
+- **Per-family latency & totals:**
+  - `p2pk`: `590,705` accepted (`624 ms` med / `1,373 ms` p95 in Wave 1; `747 ms` / `1,249 ms` in Wave 5).
+  - `payload_64k`: **`15,290` accepted / `0` rejected** (~`1.00 GB` continuous `64 KB` `KOC2` across all 5 waves; `874–1,012 ms` med, `1,137–2,013 ms` p95).
+  - `amm_swap`: `829` accepted / `0` rejected across all 5 waves (`619–746 ms` med at `200 sompi/g` -> **`500–501 ms` med / `1,012–1,249 ms` p95** at `1,500 sompi/g`).
+  - `vault_oracle`: `755` accepted across Waves 1–4 (`885–1,011 ms` med at `200 sompi/g` -> **`500 ms` med / `1,139 ms` p95** at `1,500 sompi/g`, ~`45–50%` latency drop).
+  - `tictactoe`: `360` accepted in Wave 1 (`499 ms` med / `1,124 ms` p95).
+  - `agenc_escrow`: `165` accepted across Waves 1–3 (`620–625 ms` med).
+  - `seal_escrow`: `0` accepted (`15` `script_or_covenant_verify` in Wave 1, then `popUtxo` exhaustion — flagged for fix before Phase 3B).
+- **Guard, sweep & cleanup:** Same `kaspad` PID throughout, peak WS `14.27 GB` (`14.50 GB` post-drain), peak RAM `85.68%`, min `C:\` free `282.65 GB`, `0` Event ID 1000 `kaspad` faults. All `27` ephemeral roles swept (`1,266.6293 tKAS` in `23` txs) and verified at **`0` UTXOs / `0.0000 tKAS`** (`3.0 tKAS` retained in the `vault.sil` covenant UTXO after initial `withdraw` rejection); all temp files deleted on both machines.

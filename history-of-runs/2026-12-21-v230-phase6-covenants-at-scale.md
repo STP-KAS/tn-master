@@ -104,7 +104,68 @@ Throughput showed **no degradation** (minutes 7–10 averaged `665.9 tx/s`, high
 
 **Takeaway:** Inverting the `sompi/g` tiers produced a **complete priority flip** — High-tier share moved from `81.9%` of mined txs (`87.3%` of mass) in 6B-2 (with Mid taking `17.9%` and Low `0.24%`) to **`99.96%` of mined txs (`99.6%` of mass)** in 6B-3, proving that mass-normalized feerate (`sompi/g`) — not script type, covenant complexity, payload size, or lane count — governs L1 inclusion. Desk `kaspad` kept the same PID throughout (`0` crashes; post-run WS `5,432 MB`, free RAM `9.41 GB`, `C:` free `273.56 GB`).
 
-## Next Steps — Multi-Rail Limit Scaling, 20-Minute Repeatability & Phase 6C *(Upcoming)*
+## Phase 6B-Scale — Multi-Rail Ceiling Probes & 3×20-Minute Repeatability *(Completed)*
 
-1. **Multi-rail ceiling & repeatability (next):** Scale all 6 rails up to close the remaining `~29%` (`~1.45M g/s`) L1 block-mass headroom, find their true simultaneous multi-rail limit, and prove repeatability across **2–3 consecutive 20-minute sustained runs**.
-2. **Phase 6C (after 20-minute runs are stable and repeatable):** Layer **`~800 tx/s` average P2PK congestion** on top of all 6 rails for a **3-hour sustained hold**, followed by a full working-wallet sweep.
+**Windows (Brussels local time):** `6B-probe1` `21:52:14`–`21:54:45` (`150.54 s`), `6B-probe2` `21:56:33`–`21:59:04` (`150.61 s`), `6B-20m-R1` `22:06:57`–`22:26:57` (`1,200.55 s`), `6B-20m-R2` `22:34:42`–`22:54:42` (`1,200.51 s`), `6B-20m-R3` `23:03:38`–`23:23:38` (`1,200.52 s`). **Runner:** Grok Bot. **Counting:** Live per-minute pruning-safe `getVirtualChainFromBlock` (`includeAcceptedTransactionIds: true`) on our desk `kaspad v2.3.0` (Evidence A; not Pulse's count; mini PC not participating). **Safety tripwire:** `RAM_free < 2.0 GB` or `C:_free < 40 GB` (never triggered).
+
+### 1. Multi-Rail Ceiling Probes (Closing the Remaining L1 Block-Mass Headroom)
+
+All runs below used equal `200 sompi/g` across all 6 rails simultaneously (`pipe = 1` on the scaled probes to avoid mempool-chaining latency penalties):
+
+| Run | Workers / Lanes | Duration | Mined total non-CB (tx/s) | Our 6 rails (tx/s) | Est. mined mass/s (% of 5.0M) | Fee-derived mass/s (% of 5.0M) | Peak / End mempool | `argent` / `ksd_swap` p50 | Fees (tKAS/min) | Node rejects |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| `6B-1` (baseline) | 9 / 1,872 | 600.55 s | 643.99 | 630.78 | 3.525M g/s (70.5%) | 3.556M g/s (71.1%) | 3,072 / 6 | 1,622 / 7,336 ms | 428.58 | 0 |
+| `6B-probe1` | 14 / 2,816 | 150.54 s | 556.39 | 543.95 | 3.851M g/s (77.0%) | 4.243M g/s (84.9%) | 2,911 / 7 | 2,270 / 7,112 ms | 522.00 | 0 |
+| **`6B-probe2`** | **18 / 3,744** | **150.61 s** | **598.57** | **586.32** | **3.988M g/s (79.8%)** | **4.316M g/s (86.3%)** | **3,883 / 0** | **2,652 / 8,771 ms** | **534.06** | **0** |
+
+**Saturation knee finding:** Scaling concurrency `+33%` from `14` workers (`2,816` lanes) to `18` workers (`3,744` lanes) lifted mined mass/s by only `+3.6%` (`3.851M -> 3.988M g/s` est; `4.243M -> 4.316M g/s` fee-derived) while raising mempool depth `+33%` (`2,911 -> 3,883`). That confirms the **true simultaneous 6-rail L1 DAG saturation knee at `~3.9–4.0M g/s` consensus mass (`~4.2–4.4M g/s` fee-derived, `~80%–87%` of the `5.0M g/s` 10 BPS ceiling)**. The remaining `~13%–20%` below `5.0M g/s` reflects DAG parallel-block overlap plus heavy-covenant bin-packing fragmentation (`Vault.sil` `212k g`, `AgencKas` `168k g`, `32 KB` bulk `67k g`).
+
+### 2. Three Consecutive 20-Minute Sustained Runs (`6B-20m-R1`, `R2`, `R3`)
+
+Locked-in **18-worker, 3,744-lane** config at equal `200 sompi/g` (`bulk_32kb` 64 slots; `argent` 1,200 lanes; `ksd_swap` 1,200 pools; `tictactoe` 1,200 tables; `ksd_mint` 48 vaults; `agenc` 32 lanes × 160 cycles):
+
+| Metric | `6B-20m-R1` (unperturbed) | `6B-20m-R2` (ext. TN10 burst min 8–11) | `6B-20m-R3` (unperturbed) | `R1` vs `R3` variance |
+|---|---:|---:|---:|---:|
+| Window (Brussels) | `22:06:57`–`22:26:57` | `22:34:42`–`22:54:42` | `23:03:38`–`23:23:38` | — |
+| Duration / Blue blocks / DAA | `1,200.55 s` / `6,005` / `11,234` | `1,200.51 s` / `5,963` / `11,147` | `1,200.52 s` / `6,321` / `11,800` | — |
+| **Mined total non-CB** | **711,904 (`592.98 tx/s`)** | 619,972 (`516.43 tx/s`) | **736,363 (`613.37 tx/s`)** | **`+3.44%`** |
+| **Our 6 rails mined** | **694,972 (`578.88 tx/s`)** | 596,277 (`496.69 tx/s`) | **719,925 (`599.68 tx/s`)** | **`+3.59%`** |
+| **Est. mined mass/s (% of 5.0M)** | **`3.862M g/s` (`77.24%`)** | `3.207M g/s` (`64.14%`) | **`4.024M g/s` (`80.48%`)** | **`+4.19%`** |
+| **Fee-derived mass/s (% of 5.0M)** | **`4.191M g/s` (`83.82%`)** | `3.495M g/s` (`69.90%`) | **`4.364M g/s` (`87.28%`)** | **`+4.12%`** |
+| Peak / End mempool | `3,966` / `0` | `9,100` (ext. spike) / `0` | `4,009` / `0` | `+1.08%` |
+| Miner fees paid | `10,103.29 tKAS` (`504.93/min`) | `8,424.50 tKAS` (`421.05/min`) | `10,517.72 tKAS` (`525.66/min`) | `+4.11%` |
+| Node / consensus rejects | **0** (`8` client 120s timeouts on `ksd_mint`) | **0** (`121` client 120s timeouts during burst) | **0** (`2` client 120s timeouts on `ksd_mint`) | — |
+| End `kaspad` WS / Free RAM / `C:` | `4,910 MB` / `7.74 GB` / `272.37 GB` | `4,919 MB` / `9.73 GB` / `271.59 GB` | `4,493 MB` / `10.86 GB` / `270.63 GB` | `0` crashes |
+
+#### Per-Rail Breakdown Across `R1`, `R2`, and `R3` (1,200 s Each)
+
+| Rail | `R1` Mined (tx/s) | `R1` p50 / p95 (ms) | `R2` Mined (tx/s) | `R2` p50 / p95 (ms) | `R3` Mined (tx/s) | `R3` p50 / p95 (ms) |
+|---|---:|---|---:|---|---:|---|
+| `bulk_32kb` (32 KB) | 19,422 (16.18, 606.9 MB) | 3,097 / 9,893 | 16,491 (13.74, 515.3 MB) | 3,200 / 12,286 | 19,991 (16.65, 624.7 MB) | 2,979 / 9,730 |
+| `argent` (`ArgentTicket`) | 420,916 (350.60) | 2,713 / 8,373 | 365,682 (304.61) | 2,804 / 10,180 | 435,786 (363.00) | 2,637 / 8,088 |
+| `ksd_swap` (`AmmPool`) | 111,749 (93.08) | 9,196 / 36,111 | 96,264 (80.19) | 9,471 / 42,448 | 116,004 (96.63) | 8,842 / 34,995 |
+| `tictactoe` (`CovTTT`) | 121,315 (101.05) | 8,211 / 34,268 | 100,158 (83.43) | 8,580 / 40,480 | 125,536 (104.57) | 7,964 / 33,210 |
+| `ksd_mint` (`Vault.sil`) | 3,897 (3.25) | 7,227 / 46,624 | 2,207 (1.84) | 7,706 / 55,492 | 4,381 (3.65) | 7,006 / 43,747 |
+| `agenc` (`AgencKas`) | 17,673 (14.72) | 1,322 / 7,109 | 15,475 (12.89) | 1,324 / 8,100 | 18,227 (15.18) | 1,251 / 7,027 |
+
+**Key repeatability & resilience takeaways:**
+- **Repeatability proven within `5%`:** Unperturbed 20-minute runs `R1` and `R3` matched within `+3.44%` total tx/s (`592.98` vs `613.37 tx/s`), `+4.19%` est. mined mass/s (`3.862M` vs `4.024M g/s`), and `+1.08%` peak mempool (`3,966` vs `4,009`), with zero per-minute throughput drift across all 20 minutes.
+- **Bonus live-testnet resilience in `R2`:** Minutes 1–7 tracked `R1` (`565–597 tx/s`). During minutes 8–11, an external TN10 traffic burst pushed mempool to `9,100` (`~5,356` external txs above our `3,744`-lane ceiling), temporarily dipping mined throughput to `177–285 tx/s` and causing `121` client-side 120 s confirmation timeouts (`87` `tictactoe`, `34` `ksd_mint`). Once the external burst cleared in minute 12, our node and workers self-recovered without restart to **`564–646 tx/s`** (avg `618.6 tx/s`) across minutes 13–20.
+- **Combined 60-minute cumulative load (`R1 + R2 + R3`):** **`2,068,239` mined non-coinbase txs (`2,011,174` ours)** including `1.747 GB` of `32 KB` payloads, `1,222,384` `ArgentTicket` transfers, `324,017` `AmmPool` swaps, `347,009` `CovTTT` moves/claims, `10,485` `Vault.sil` CDP mints/repays, and `51,375` `AgencKas` escrow steps — same `kaspad` PID throughout, `0` crashes, `0` node/consensus rejects, post-run `kaspad` WS `4,507 MB`, free RAM `11.16 GB`, `C:` free `270.63 GB`.
+
+### 3. Phase 6C — 3-Hour Hold Budget & Readiness Calculation *(Ready to Launch)*
+
+- **Target:** Hold all 6 rails plus **`~800 tx/s` average P2PK congestion** on top for **3 continuous hours (`10,800 s`)**.
+- **L1 physics note:** All 6 rails alone already saturate `~3.86–4.02M g/s` (`77%–80%` est / `84%–87%` fee-derived). Layering `~800 tx/s` P2PK (`~1.6M g/s` at `~2,000 g/tx`) drives total offered load to **`~5.5–5.6M g/s` (`>110%` of the `5.0M g/s` 10 BPS ceiling)**, turning Phase 6C into a genuine 3-hour continuous L1 fee-market & congestion hold.
+- **3-hour tKAS fee budget:**
+  - All 6 rails at `200 sompi/g` (`505–526 tKAS/min`): **`~91,000–95,000 tKAS`**.
+  - `~800 tx/s` P2PK (`~8.64M` txs over 3 hours): **`~17,300 tKAS`** at `100 sompi/g` background tier, **`~34,600 tKAS`** at `200 sompi/g` equal tier, or **`~86,400 tKAS`** at `500 sompi/g` aggressive tier.
+  - **Total 3-hour fee burn:** **`~112,000–181,000 tKAS`** (vs `>2,500,000 tKAS` available in our TN10 desk/treasury wallets — `>13×` margin).
+- **Host RAM, disk & pruning safety:**
+  - Unpruned disk growth across 60 min of saturated load was `273.35 -> 270.63 GB` (**`-2.72 GB/hr`**). Worst-case 3-hour unpruned growth is `~8.2–12 GB`, leaving **`>258 GB` free on `C:`** (`>6×` above our `40 GB` hard safety tripwire), with live pruning already proven to reclaim `+31.8 GB` mid-run.
+  - `kaspad` WS stayed flat/declining (`4.49–5.44 GB`) with `11.16 GB` free RAM (`>5×` above our `2.0 GB` tripwire).
+  - Live per-minute `getVirtualChainFromBlock` counting is already proven across `R1`–`R3` and will stream per-minute counts to disk during the 3-hour hold to keep client RAM bounded and eliminate pruning risk.
+
+## Next Steps — Phase 6C *(Upcoming)*
+
+- **Phase 6C (ready now):** Layer **`~800 tx/s` average P2PK congestion** on top of all 6 rails for a **3-hour sustained hold** with live per-minute pruning-safe counting and automatic RAM/disk tripwires, followed by a full working-wallet sweep.

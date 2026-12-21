@@ -10,6 +10,8 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## 1. `kaspad v2.3.0` desk runs, 20–21 Dec 2026 (run with Grok Bot)
 
+**Start here:** [full synthesis, 14 Sep – 21 Dec 2026](2026-12-21-tn-master-full-synthesis.md) (Finding 255, not a new run).
+
 These were run with Grok Bot, which operates differently from Grok Build. Windows 11 Pro desk host (`i7-13700K`), our own local TN10 `kaspad v2.3.0` node. Times are Brussels local time.
 
 | Date | What | Findings | Page |

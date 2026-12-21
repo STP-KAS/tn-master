@@ -138,4 +138,4 @@ These are bot companions on our desk node, not index rows. Counts are from our o
 |---|---|---|
 | 2026-12-20 | 216–242 | `v2.3.0` mass and script cliffs, congestion and covenant runs, endurance; `0xc0000005` crashes under pure P2PK load traced to the node binary and unpatched microcode (Evidence B). [Page](history-of-runs/2026-12-20-v230-runs.md) |
 | 2026-12-20/21 | 243–254 | BIOS `1846` / microcode `0x0133`: `0` crashes through Phase 5B. 3A and 3A-r2 FAILED on-chain (`243.6` and `275.0 tx/s` mined); 3A-r3 `1,051.2 tx/s`; Phase 4 `3,420,752` mined in 1 hour; Phase 5B hit the `1,000,000` mempool cap, `2,050,417` mined. [Page](history-of-runs/2026-12-21-v230-phases-1-to-5b.md) |
-
+| 2026-12-21 | 255 | Synthesis of Findings 1–254 (not a new run): four eras, established vs open, logging audit, hypothetical outlook. [Page](history-of-runs/2026-12-21-tn-master-full-synthesis.md), [FINDINGS.md](FINDINGS.md#finding-255--full-tn-master-synthesis-14-sep-to-21-dec-2026-findings-1254-not-a-new-run-evidence-a-for-cited-run-numbers-hypothetical-outlook-marked-as-such--grok-bot) |

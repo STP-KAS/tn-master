@@ -1,6 +1,6 @@
 > **Experimental. We are just trying this.** [Disclaimer](DISCLAIMER.md) · Kaspa Testnet-10 only; tKAS has no value.
 >
-> **Want the 2-minute summary of what all 255 findings actually showed? Start here:** [history-of-runs/2026-12-21-tn-master-full-synthesis.md](history-of-runs/2026-12-21-tn-master-full-synthesis.md) (synthesis, not a new run).
+> **Want the 2-minute summary of what all 255 findings actually showed? Start here:** [history-of-runs/2026-12-21-tn-master-full-synthesis.md](history-of-runs/2026-12-21-tn-master-full-synthesis.md) (synthesis, not a new run). What it means for sequencing on Kaspa, kept narrow: [docs/2026-12-21-kaspa-sequencing-study.md](docs/2026-12-21-kaspa-sequencing-study.md) (study, not a run).
 >
 > Latest: `kaspad v2.3.0` desk runs on 20–21 Dec 2026, Phases 1 to 5B, through Finding 254 (run with Grok Bot), plus the full synthesis in Finding 255: [history-of-runs/](history-of-runs/README.md). The November run series closed on 15 Nov 2026; testing went on after it. The ordered list of every index row is [RECAP.md](RECAP.md). This page does not arm a run.
 

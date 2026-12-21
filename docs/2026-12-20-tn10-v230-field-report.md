@@ -421,3 +421,32 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - `agenc_escrow`: `165` accepted across Waves 1–3 (`620–625 ms` med).
   - `seal_escrow`: `0` accepted (`15` `script_or_covenant_verify` in Wave 1, then `popUtxo` exhaustion — flagged for fix before Phase 3B).
 - **Guard, sweep & cleanup:** Same `kaspad` PID throughout, peak WS `14.27 GB` (`14.50 GB` post-drain), peak RAM `85.68%`, min `C:\` free `282.65 GB`, `0` Event ID 1000 `kaspad` faults. All `27` ephemeral roles swept (`1,266.6293 tKAS` in `23` txs) and verified at **`0` UTXOs / `0.0000 tKAS`** (`3.0 tKAS` retained in the `vault.sil` covenant UTXO after initial `withdraw` rejection); all temp files deleted on both machines.
+
+---
+
+## 15. Mixed-Workload Phase 3A-r2: Clean Re-Run of True Sustained ~1,000 tx/s Across All 7 Live Rails (Finding 248 — Run with Grok Bot)
+
+- **Runner:** Grok Bot (distinct from Grok Build).
+- **Terminology note:** Per team convention, the `7` simultaneous mixed workloads (`p2pk`, `payload_64k`, `seal_escrow`, `amm_swap`, `tictactoe`, `agenc_escrow`, `vault_oracle`) are referred to as **rails**, reserving **families** strictly for covenant families inside covenants.
+- **Window:** `2026-12-21 08:28:52`–`08:54:15` Brussels local time (`5 × 5-min` waves = `25 min` active load) on Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`, after a clean pre-run `kaspad v2.3.0` restart (`0.43 GB` post-restart WS, `35.43%` RAM, `280.94 GB` free on `C:\`, `7` stock CPU miners + `2` KVOT vote slots reconnected).
+- **Counter:** Local TN10 `v2.3.0` node and Windows Application Event Log. Not Pulse's count.
+
+| Wave | Fee Schedule (sompi/g) | Accepted | Rejected | Avg / Peak tx/s | Avg / Peak mass/s | Peak Mempool | Peak Prio / Norm Fee |
+| --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| Wave 1 | Equal `200` | `300,149` | `0` | `1,000.5` / `1,028.2` | `3.16M` / `3.26M` | `224,904` | `272.1` / `167.7` |
+| Wave 2 | Equal `200` | `300,346` | `42` | `997.8` / `1,028.2` | `3.15M` / `3.31M` | `447,934` | `367.7` / `179.6` |
+| Wave 3 | Equal `200` | `300,731` | `5` | `999.4` / `1,030.5` | `3.13M` / `3.25M` | `676,996` | `297.8` / `171.7` |
+| Wave 4 | Priority `1,500` vs `200` | `300,950` | `10` | `1,000.8` / `1,028.9` | `3.14M` / `3.33M` | `905,547` | `486.1` / `186.8` |
+| Wave 5 | Priority `1,500` vs `200` | `193,267` | `106,317` | `644.2` / `1,029.7` | `1.91M` / `3.08M` | `1,000,000` | `2,547.0` / `300.5` |
+| **Total** | — | **`1,395,443`** | **`106,374`** | **`1,030.5` peak** | **`3.33M` peak** | **`1,000,000`** | — |
+
+- **Per-rail breakdown across all 5 waves (all 7 rails confirmed in Waves 1–5; `0` script errors):**
+  - `p2pk`: `1,377,153` accepted (`104,813` Wave 5 mempool-cap rejections), `509–769 ms` med / `1,181–1,518 ms` p95.
+  - `payload_64k`: `13,727` accepted (~`0.90 GB` continuous `64 KB` `KOC2`; `1,056` Wave 5 mempool-cap rejections), `872–914 ms` med in Waves 1–2.
+  - `seal_escrow`: `597` accepted (`138` / `92` / `147` / `148` / `72`), `0` script errors; `513–626 ms` med at `200` -> **`511 ms` med** in Wave 4 at `1,500 sompi/g`.
+  - `amm_swap`: `1,208` accepted (`226` / `235` / `236` / `308` / `203`); `823–891 ms` med at `200` -> **`523 ms`** (W4) and **`506 ms`** (W5) at `1,500 sompi/g`.
+  - `tictactoe` (`CovTTT`): `1,048` accepted (`290` / `4` / `270` / `378` / `106`); `795–843 ms` med at `200` -> **`513 ms`** (W4) and **`497 ms`** (W5) at `1,500 sompi/g`.
+  - `agenc_escrow` (`AgencKas`): `416` accepted (`104` / `24` / `95` / `134` / `59`); `531–663 ms` med at `200` -> **`506–508 ms`** med in W4–W5 at `1,500 sompi/g`.
+  - `vault_oracle` (`vault.sil`, `~212k g`): `1,294` accepted (`307` / `328` / `326` / `326` / `7`); `750–776 ms` med at `200` -> **`512 ms`** med in W4 at `1,500 sompi/g`.
+- **Mempool cap finding:** Sustaining `~1,000 tx/s` + `~10 × 64 KB/s` (`~3.15M mass/s`) continuously outpaced net TN10 block-inclusion drain, growing the local mempool linearly at `~45k txs/min` across Waves 1–4 until hitting `kaspad`'s exact `1,000,000`-tx cap at minute 22 (`08:51:13`). `kaspad` enforced the cap cleanly with `0` crashes, `6.91 GB` peak WS, and `59.03%` peak RAM, while `getFeeEstimate().priority` spiked to `2,547.0 sompi/g`.
+- **Guard, sweep & cleanup:** Same `kaspad` PID throughout, peak WS `6.91 GB` (`7.07 GB` post-sweep), peak RAM `59.03%`, min `C:\` free `277.49 GB`, `0` Event ID 1000 `kaspad` faults. `AmmPool` closed cleanly; all `27` ephemeral roles were swept (`19,684.6290 tKAS` across `479` txs, using `submitTransactionReplacement` RBF sweeps to clear the draining mempool to `0`) and verified at **`0` UTXOs / `0.0000 tKAS`** (`3.0 tKAS` remained in `vault.sil` after its shutdown `withdraw` hit the `1,000,000` mempool cap). All temporary working directories, scripts, and key files were deleted on both machines.

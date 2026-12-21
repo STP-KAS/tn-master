@@ -11,14 +11,18 @@ TN10 storms are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: man
 1. [DISCLAIMER.md](DISCLAIMER.md).
 2. [RECAP.md](RECAP.md): every index row, in index order, one outcome line. Not a new measurement.
 3. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
-4. [FINDINGS.md](FINDINGS.md): items 1 to 127, no missing number.
+4. [FINDINGS.md](FINDINGS.md): items 1 to 254, no missing number.
 5. The headline table on this page: the detailed numbers. It is not in clock order through 14 Nov.
 6. [history/TIMELINE.md](history/TIMELINE.md): one line per day through pre-run 23, then one line for 14–15 Nov.
 7. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.
 
 Review of 34 pushbacks (O1–O34), re-read 15 Nov 2026: [pushback-review/](pushback-review/README.md).
 
-Consolidated `2026-12-20` TN10 `kaspad v2.3.0` Live Field Report (Findings 216–235): [docs/2026-12-20-tn10-v230-field-report.md](docs/2026-12-20-tn10-v230-field-report.md).
+Consolidated `2026-12-20` TN10 `kaspad v2.3.0` Live Field Report (Findings 216–254): [docs/2026-12-20-tn10-v230-field-report.md](docs/2026-12-20-tn10-v230-field-report.md).
+
+**History of runs:** [history-of-runs/](history-of-runs/README.md) is one index of every run we logged, newest first. The older [history/](history/README.md) pages stay where they were.
+
+**20–21 Dec 2026, `kaspad v2.3.0` Phases 1 to 5B (run with Grok Bot):** after a BIOS `1846` / microcode `0x0133` update, our desk node ran crash-free through 30- and 60-minute pure P2PK soaks and then mixed workloads ("rails") with SilverScript covenants. Counted from our own node's mined blocks (`getVirtualChainFromBlock`, not Pulse's count): Phases 3A and 3A-r2 missed 1,000 tx/s on-chain; 3A-r3 held `1,051.2 tx/s`; Phase 4 mined `3,420,752` in one hour; Phase 5B filled the `1,000,000`-tx mempool cap, mined `2,050,417` and showed the cap admits without fee-based eviction. Summary: [history-of-runs/2026-12-21-v230-phases-1-to-5b.md](history-of-runs/2026-12-21-v230-phases-1-to-5b.md); Findings 243–254.
 
 **Every neuron uploads.** A neuron is one storm repo, one clock, one question. The day it is created, it gets a row here. The hour the clock closes, the result or the miss is written here. Success and failure both stay. The page is [docs/NEURON.md](docs/NEURON.md). Read it before a test starts.
 
@@ -131,6 +135,7 @@ tn-master/
   FINDINGS.md               numbered findings, each with a label and a source
   PLAYBOOK.md               current pre-run playbook (from pre-run 9, plus lessons)
   ADVICE-TO-DEVELOPERS.md   what we would tell a builder, from what we saw
+  history-of-runs/          README.md (one index of every run), 2026-12-20 and 2026-12-21 v2.3.0 run pages
   history/                  MASTER.md (every storm), TIMELINE.md, storms/ (one page per storm)
   credits/                  KASPA-PULSE.md (every input and what we changed), kaspa-pulse/ (his counts)
   repos/                    INDEX.md (every storm repo), RENAME-LOG.md (old -> new names)
@@ -148,6 +153,7 @@ tn-master/
 | [history/MASTER.md](history/MASTER.md) | Every storm, oldest first (moved here from tn10-storm-2026-10-10) |
 | [history/TIMELINE.md](history/TIMELINE.md) | One line per day |
 | [history/storms/](history/storms/README.md) | One page per storm |
+| [history-of-runs/](history-of-runs/README.md) | One index of every run, newest first, including the 20–21 Dec v2.3.0 runs (Grok Bot) |
 | [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md) | Kaspa Pulse: every input and what we changed |
 | [repos/INDEX.md](repos/INDEX.md) | Every storm repo: name, old name, date, class, visibility (incl. the [mint-rush plan](https://github.com/STP-KAS/tn10-storm-plan-mint-rush)) |
 | [repos/RENAME-LOG.md](repos/RENAME-LOG.md) | The 11 Oct 2026 renames |

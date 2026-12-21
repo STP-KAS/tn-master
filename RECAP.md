@@ -129,3 +129,13 @@ Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](ME
 | 99 | 2026-12-15 | COMPANION | n/a (companion) | [kaspa-ots-note](https://github.com/STP-KAS/kaspa-ots-note) | 24 of 24 SquarePeg converts; PaperHall fills; public Origin BPS fill peg true; HASH transfer 0.182 s; quote 25→31 accepts and 31→40 refuses; OTS is not a drop-in for 1984 |
 
 On 15 Nov 2026 we call it a day until further notice. Pre-run 49 is the last run of that stretch. Rows 97 and 98 were already in the index. Row 99 is a desk companion, not a neuron. This page does not arm a run. This page is not a conclusion about Kaspa, and it is not advice.
+
+## `kaspad v2.3.0` desk runs, 20–21 Dec 2026 (run with Grok Bot)
+
+These are bot companions on our desk node, not index rows. Counts are from our own node. Not Pulse's count. Index: [history-of-runs/](history-of-runs/README.md).
+
+| Date | Findings | Outcome |
+|---|---|---|
+| 2026-12-20 | 216–242 | `v2.3.0` mass and script cliffs, congestion and covenant runs, endurance; `0xc0000005` crashes under pure P2PK load traced to the node binary and unpatched microcode (Evidence B). [Page](history-of-runs/2026-12-20-v230-runs.md) |
+| 2026-12-20/21 | 243–254 | BIOS `1846` / microcode `0x0133`: `0` crashes through Phase 5B. 3A and 3A-r2 FAILED on-chain (`243.6` and `275.0 tx/s` mined); 3A-r3 `1,051.2 tx/s`; Phase 4 `3,420,752` mined in 1 hour; Phase 5B hit the `1,000,000` mempool cap, `2,050,417` mined. [Page](history-of-runs/2026-12-21-v230-phases-1-to-5b.md) |
+

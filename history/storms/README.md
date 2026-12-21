@@ -2,6 +2,8 @@
 
 # One page per storm
 
+> One index of every run, including the 20–21 Dec 2026 v2.3.0 runs: [../../history-of-runs/README.md](../../history-of-runs/README.md). These pages stay here so existing links keep working.
+
 The ordered list of every index row is [RECAP.md](../../RECAP.md).
 
 | Date | Storm |

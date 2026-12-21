@@ -53,3 +53,9 @@ When submitted is above accepted, the excess sits in mempools. Mempools grow, fe
 | 2026-10-11 | the same as 10 Oct, plus **Kaspa Pulse's "accepted in blocks" live per UTC minute** (from 10:48Z) | network | **network unique (headline)**; Kaspa Pulse counter as cross-check |
 
 Source of the counters: [history/MASTER.md, "Counters are not the same"](history/MASTER.md#counters-are-not-the-same). Credit for the counter and the base-load figure: [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md). Independent counts by Kaspa Pulse ([@gokugalax](https://x.com/gokugalax), [kaspapulse.com](https://kaspapulse.com)).
+
+## From 21 Dec 2026: mined count from our own node, rails and families
+
+- **A tx/s target counts as met only from mined transactions.** For the `kaspad v2.3.0` desk runs (Findings 247 on), we read our own node's accepted virtual chain over the run window with `getVirtualChainFromBlock` (`includeAcceptedTransactionIds: true`) and count non-coinbase transactions. Local `submitTransaction` acceptance is reported but not counted as mined. This is our node's count. Not Pulse's count.
+- **Rails** are simultaneous workloads in one run (`p2pk`, `payload_64k`, `seal_escrow`, `amm_swap`, `tictactoe`, `agenc_escrow`, `vault_oracle`, `argent_ticket`). **Families** is used only for the 6 SilverScript covenant families inside covenants.
+

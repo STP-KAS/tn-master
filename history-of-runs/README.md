@@ -1,0 +1,26 @@
+> [tn-master](../README.md) · **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md) · Kaspa Testnet-10 only; tKAS has no value.
+
+# History of runs
+
+One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
+
+## 1. `kaspad v2.3.0` desk runs, 20–21 Dec 2026 (run with Grok Bot)
+
+These were run with Grok Bot, which operates differently from Grok Build. Windows 11 Pro desk host (`i7-13700K`), our own local TN10 `kaspad v2.3.0` node. Times are Brussels local time.
+
+| Date | What | Findings | Page |
+|---|---|---|---|
+| 2026-12-20 (evening) to 2026-12-21 | BIOS `1846` / microcode `0x0133` stability checks, then mixed-workload Phases 1, 2, 3A, 3A-r2, 3A-r3, 3B, 3C, 4, 5 and 5B | 243–254 | [2026-12-21-v230-phases-1-to-5b.md](2026-12-21-v230-phases-1-to-5b.md) |
+| 2026-12-20 | `v2.3.0` protocol limits, congestion and covenant runs, crash isolation and forensic symbolization | 216–242 | [2026-12-20-v230-runs.md](2026-12-20-v230-runs.md) |
+
+Full detail: [consolidated field report, Sections 1–21](../docs/2026-12-20-tn10-v230-field-report.md) and [FINDINGS.md](../FINDINGS.md). Mined counts on these days are from our own desk node. Not Pulse's count.
+
+## 2. Earlier TN10 runs and storms, 18 Sep – 3 Dec 2026
+
+- [../history/MASTER.md](../history/MASTER.md): every storm, oldest first.
+- [../history/storms/](../history/storms/README.md): one page per storm, with previous/next links.
+- [../history/TIMELINE.md](../history/TIMELINE.md): one line per day.
+- [../RECAP.md](../RECAP.md): every index row, in index order.
+- [../repos/INDEX.md](../repos/INDEX.md): every storm repo.
+
+Counters differ between periods; read [../METRICS.md](../METRICS.md) before comparing numbers.

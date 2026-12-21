@@ -16,6 +16,7 @@ These were run with Grok Bot, which operates differently from Grok Build. Window
 
 | Date | What | Findings | Page |
 |---|---|---|---|
+| 2026-12-21 (evening) | Phase 6: Covenants & bulk data at scale — 6A isolated ceilings (`32 KB` `1.501 MB/s`, `ArgentTicket` `1,161.89 tx/s`, `AmmPool` `820.70 tx/s`, `CovTTT` `747.22 tx/s`) | 256 (6B–6C in progress) | [2026-12-21-v230-phase6-covenants-at-scale.md](2026-12-21-v230-phase6-covenants-at-scale.md) |
 | 2026-12-20 (evening) to 2026-12-21 | BIOS `1846` / microcode `0x0133` stability checks, then mixed-workload Phases 1, 2, 3A, 3A-r2, 3A-r3, 3B, 3C, 4, 5 and 5B | 243–254 | [2026-12-21-v230-phases-1-to-5b.md](2026-12-21-v230-phases-1-to-5b.md) |
 | 2026-12-20 | `v2.3.0` protocol limits, congestion and covenant runs, crash isolation and forensic symbolization | 216–242 | [2026-12-20-v230-runs.md](2026-12-20-v230-runs.md) |
 

@@ -13,7 +13,7 @@ TN10 runs (called storms until 3 Dec 2026) are load tests we ran on Kaspa's Test
 1. [DISCLAIMER.md](DISCLAIMER.md).
 2. [RECAP.md](RECAP.md): every index row, in index order, one outcome line. Not a new measurement.
 3. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
-4. [FINDINGS.md](FINDINGS.md): items 1 to 255, no missing number (255 is a synthesis, not a run).
+4. [FINDINGS.md](FINDINGS.md): items 1 to 256, no missing number (255 is a synthesis, not a run).
 5. [history-of-runs/README.md](history-of-runs/README.md): every run, newest first, each linked to its analysis. The Key runs table on this page is the short version.
 6. [history/TIMELINE.md](history/TIMELINE.md): one line per day, each linked to its analysis.
 7. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.
@@ -59,6 +59,7 @@ Every run we logged, newest first, each with a link to its analysis: **[history-
 | 1 Dec | Payment-only test, question 4,000 tx/s for one hour | best minute 2,525.6 included; desk kaspad crashed twice | [storm page](history/storms/2026-12-01.md) |
 | 20 Dec | `kaspad v2.3.0` limits, congestion, covenants, crash isolation (run with Grok Bot) | Findings 216–242 | [run page](history-of-runs/2026-12-20-v230-runs.md) |
 | 20–21 Dec | BIOS `1846` / microcode `0x0133`, then Phases 1 to 5B (run with Grok Bot) | 3A-r3 1,051.2 tx/s mined; Phase 4 3,420,752 mined in 1 h; Phase 5B 2,050,417 mined with the 1,000,000-tx mempool cap reached (our desk node, not Pulse's count) | [run page](history-of-runs/2026-12-21-v230-phases-1-to-5b.md), Findings 243–254 |
+| 21 Dec (evening) | `kaspad v2.3.0` Phase 6A: isolated covenant & bulk-data ceilings (run with Grok Bot) | `32 KB` bulk `1.501 MB/s`; `ArgentTicket` `1,161.89 tx/s`; `AmmPool` `820.70 tx/s`; `CovTTT` `747.22 tx/s`; `AgencKas` `56.88 tx/s`; `Vault` `26.86 tx/s` (our desk node, not Pulse's count) | [run page](history-of-runs/2026-12-21-v230-phase6-covenants-at-scale.md), [Finding 256](FINDINGS.md#finding-256--tn10-v230-phase-6a-individual-rail-ceilings-at-scale-32-kb-bulk-packing-sweet-spot-1501-mbs-covenants-up-to-116189-txs-mined--kip-9-storage-mass-cliff-2026-12-21-evidence-a--run-with-grok-bot) |
 | 14 Sep – 21 Dec | Full synthesis of all runs (not a new run) | Findings 1–254 on one page: eras, conclusions, open questions, logging audit | [synthesis](history-of-runs/2026-12-21-tn-master-full-synthesis.md), [Finding 255](FINDINGS.md#finding-255--full-tn-master-synthesis-14-sep-to-21-dec-2026-findings-1254-not-a-new-run-evidence-a-for-cited-run-numbers-hypothetical-outlook-marked-as-such--grok-bot) |
 
 ## Map

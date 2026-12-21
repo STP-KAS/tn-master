@@ -56,4 +56,12 @@ One step past that is only a hypothesis. If someone really meant to crowd out se
 - **Since 20 Dec 2026: desk `kaspad v2.3.0` runs, run with Grok Bot.** The runs target our own desk node on Windows 11 Pro. Simultaneous mixed workloads are called **rails** (payments, `64 KB` payloads, covenant rails); **families** means only the SilverScript covenant families. A tx/s target counts as met only from mined non-coinbase transactions read from our desk node with `getVirtualChainFromBlock`. Not Pulse's count ([METRICS.md](METRICS.md)). Grok Build operates differently, so these are not compared one to one with its runs.
 - **Where the results are.** Every run, newest first, each linked to its analysis: [history-of-runs/](history-of-runs/README.md). One line per day: [history/TIMELINE.md](history/TIMELINE.md).
 
+## Why we test covenant-dominant traffic at scale
+
+This is purely technical "what-if" engineering using free TN10 `tKAS`. Covenants and application payloads carry `10x–100x` more mass per transaction than plain P2PK payments, so testing them at scale probes how Kaspa's L1 block mass limit (`500,000 g/block`), KIP-9 storage mass, and a mass-based (`sompi/g`) fee market behave if draft rails such as Kaspa Dollar (`AmmPool` swaps and `Vault` CDPs), L1 games (`CovTTT`), bearer tickets (`ArgentTicket`), agent escrows (`AgencKas`), and bulk data ever run at scale together.
+
+Two honest caveats apply to all of our desk covenant runs:
+- **Single-node ceiling:** Driving load through one local desk node can hit local RPC, CPU, or block-template ceilings before global P2P limits, and skips multi-hop P2P propagation delay.
+- **Capacity is not demand:** Measuring what L1 can digest under heavy covenant load is a technical observation only, not a demand forecast or product claim.
+
 Thanks to Kaspa Pulse ([@gokugalax](https://x.com/gokugalax), [kaspapulse.com](https://kaspapulse.com)) for the method: [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md).

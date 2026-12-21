@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Where run reports live
+
+Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
+
 ## 1. `kaspad v2.3.0` desk runs, 20–21 Dec 2026 (run with Grok Bot)
 
 These were run with Grok Bot, which operates differently from Grok Build. Windows 11 Pro desk host (`i7-13700K`), our own local TN10 `kaspad v2.3.0` node. Times are Brussels local time.
@@ -15,13 +19,13 @@ These were run with Grok Bot, which operates differently from Grok Build. Window
 
 Full detail: [consolidated field report, Sections 1–21](../docs/2026-12-20-tn10-v230-field-report.md) and [FINDINGS.md](../FINDINGS.md). Mined counts on these days are from our own desk node. Not Pulse's count.
 
-## 2. Earlier TN10 runs and storms, 18 Sep – 3 Dec 2026
+## 2. Earlier TN10 runs, 18 Sep – 3 Dec 2026
 
-- [storm-headlines-2026-09-18-to-11-15.md](storm-headlines-2026-09-18-to-11-15.md): best number per storm with its counter and repo (moved from the landing page).
-- [../history/MASTER.md](../history/MASTER.md): every storm, oldest first.
+- [storm-headlines-2026-09-18-to-11-15.md](storm-headlines-2026-09-18-to-11-15.md): best number per run with its counter and repo (moved from the landing page).
+- [../history/MASTER.md](../history/MASTER.md): every run, oldest first.
 - [../history/storms/](../history/storms/README.md): one page per storm, with previous/next links.
-- [../history/TIMELINE.md](../history/TIMELINE.md): one line per day, each linked to its storm page, repo or record.
+- [../history/TIMELINE.md](../history/TIMELINE.md): one line per day, each linked to its run page, repo or record.
 - [../RECAP.md](../RECAP.md): every index row, in index order.
-- [../repos/INDEX.md](../repos/INDEX.md): every storm repo.
+- [../repos/INDEX.md](../repos/INDEX.md): every run repo.
 
 Counters differ between periods; read [../METRICS.md](../METRICS.md) before comparing numbers.

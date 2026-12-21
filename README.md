@@ -1,10 +1,10 @@
 > **Experimental. We are just trying this.** [Disclaimer](DISCLAIMER.md) · Kaspa Testnet-10 only; tKAS has no value.
 >
-> Latest: `kaspad v2.3.0` desk runs on 20–21 Dec 2026, Phases 1 to 5B, through Finding 254 (run with Grok Bot): [history-of-runs/](history-of-runs/README.md). The November storm series closed on 15 Nov 2026; testing went on after it. The ordered list of every index row is [RECAP.md](RECAP.md). This page does not arm a run.
+> Latest: `kaspad v2.3.0` desk runs on 20–21 Dec 2026, Phases 1 to 5B, through Finding 254 (run with Grok Bot): [history-of-runs/](history-of-runs/README.md). The November run series closed on 15 Nov 2026; testing went on after it. The ordered list of every index row is [RECAP.md](RECAP.md). This page does not arm a run.
 
-# tn-master: every TN10 storm, one map
+# tn-master: every TN10 run, one map
 
-TN10 storms are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: many senders pushing simple transactions at public and private nodes, then covenant families, then counting what the chain actually accepted. This repo holds no raw data. It links into each storm repo.
+TN10 runs (called storms until 3 Dec 2026) are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: many senders pushing simple transactions at public and private nodes, then covenant families, then counting what the chain actually accepted. This repo holds no raw data. It links into each run repo.
 
 ## Read this repo in this order
 
@@ -24,14 +24,14 @@ Consolidated `2026-12-20` TN10 `kaspad v2.3.0` Live Field Report (Findings 216�
 
 **20–21 Dec 2026, `kaspad v2.3.0` Phases 1 to 5B (run with Grok Bot):** after a BIOS `1846` / microcode `0x0133` update, our desk node ran crash-free through 30- and 60-minute pure P2PK soaks and then mixed workloads ("rails") with SilverScript covenants. Counted from our own node's mined blocks (`getVirtualChainFromBlock`, not Pulse's count): Phases 3A and 3A-r2 missed 1,000 tx/s on-chain; 3A-r3 held `1,051.2 tx/s`; Phase 4 mined `3,420,752` in one hour; Phase 5B filled the `1,000,000`-tx mempool cap, mined `2,050,417` and showed the cap admits without fee-based eviction. Summary: [history-of-runs/2026-12-21-v230-phases-1-to-5b.md](history-of-runs/2026-12-21-v230-phases-1-to-5b.md); Findings 243–254.
 
-**Every neuron uploads.** A neuron is one storm repo, one clock, one question. The day it is created, it gets a row here. The hour the clock closes, the result or the miss is written here. Success and failure both stay. The page is [docs/NEURON.md](docs/NEURON.md). Read it before a test starts.
+**Every neuron uploads.** A neuron is one run repo, one clock, one question. The day it is created, it gets a row here. The hour the clock closes, the result or the miss is written here. Success and failure both stay. The page is [docs/NEURON.md](docs/NEURON.md). Read it before a test starts.
 
 > ## Thank you, Kaspa Pulse ([@gokugalax](https://x.com/gokugalax), [kaspapulse.com](https://kaspapulse.com))
 >
-> Since 4 Oct 2026 Kaspa Pulse has counted our storms from the outside, on his own two nodes, and he shaped how we run and count them. These pages rest on his work:
+> Since 4 Oct 2026 Kaspa Pulse has counted our runs from the outside, on his own two nodes, and he shaped how we run and count them. These pages rest on his work:
 >
 > - **The node-dead rule.** A sender stops when its node is dead (RPC failing, not synced, lag over 60 s, or DAA still for 30 s); a failed submit is a reject, never "sent". He spotted our senders firing at a dead node on 9-10 Oct.
-> - **The chain count right after END,** on non-archival nodes, before pruning removes the blocks. Every storm since 10 Oct has a COUNT step because of him.
+> - **The chain count right after END,** on non-archival nodes, before pruning removes the blocks. Every run since 10 Oct has a COUNT step because of him.
 > - **The "accepted in blocks" counter:** independent counts by Kaspa Pulse — accepted in block counts on two external nodes, per UTC minute, by block time. It is the cross-check for every headline here ([METRICS.md](METRICS.md)).
 > - **The base-load figure:** TN10 carries about **56 tx/s** of base load. Every network count on these pages includes it.
 >
@@ -39,16 +39,16 @@ Consolidated `2026-12-20` TN10 `kaspad v2.3.0` Live Field Report (Findings 216�
 
 ## Key runs and milestones
 
-Every run we logged, newest first, each with a link to its analysis: **[history-of-runs/README.md](history-of-runs/README.md)**. The longer per-storm headline table for 18 Sep – 15 Nov 2026 moved, unchanged, to [history-of-runs/storm-headlines-2026-09-18-to-11-15.md](history-of-runs/storm-headlines-2026-09-18-to-11-15.md). Counters differ between periods; read [METRICS.md](METRICS.md) before comparing rows. Network counts include TN10 base load of about 56 tx/s (Kaspa Pulse).
+Every run we logged, newest first, each with a link to its analysis: **[history-of-runs/README.md](history-of-runs/README.md)**. The longer per-run headline table for 18 Sep – 15 Nov 2026 moved, unchanged, to [history-of-runs/storm-headlines-2026-09-18-to-11-15.md](history-of-runs/storm-headlines-2026-09-18-to-11-15.md). Counters differ between periods; read [METRICS.md](METRICS.md) before comparing rows. Network counts include TN10 base load of about 56 tx/s (Kaspa Pulse).
 
 | When | What | Number (counter) | Analysis |
 |---|---|---|---|
 | 18–21 Sep | Farm mining stress, up to 150 CPU miners on one TN10 node | not a tx rate | [storm page](history/storms/2026-09-18.md) |
 | 25–26 Sep | Break test, then rounds 2–6 with vprogs | round 4 held 1,219 accepted tx/s for 1 h 32 min | [storm page](history/storms/2026-09-25.md) |
-| 1–3 Oct | Box storm, legs L1–L4 | 58.9M included, best minute 4,253 tx/s (own, included) | [storm page](history/storms/2026-10-01.md) |
+| 1–3 Oct | Box run, legs L1–L4 | 58.9M included, best minute 4,253 tx/s (own, included) | [storm page](history/storms/2026-10-01.md) |
 | 6–7 Oct | Build desk | 2,207 tx/s seen accepted for 6 h | [storm page](history/storms/2026-10-06.md) |
 | 7 Oct | Mass ceiling | about 3,040 tx/s (block reading, capacity) | [storm page](history/storms/2026-10-07.md) |
-| 9–10 Oct | Friday night storm | 7,541,103 in blocks (Kaspa Pulse, accepted in blocks) | [storm page](history/storms/2026-10-09.md) |
+| 9–10 Oct | Friday night run | 7,541,103 in blocks (Kaspa Pulse, accepted in blocks) | [storm page](history/storms/2026-10-09.md) |
 | 11 Oct | Flat-out run on one clock | peak complete minute 3,583.1, mean 2,833.1 tx/s (network unique) | [storm page](history/storms/2026-10-11.md) |
 | 29 Oct | Covenant families in parallel | 0.81 / 1.96 / 3.24 hops/s for 1 / 2 / 4 families | [storm page](history/storms/2026-10-29.md) |
 | 7 Nov | Covenant families 1, 2, 4, 8 | failed window, no load | [storm page](history/storms/2026-11-07.md) |
@@ -68,29 +68,30 @@ tn-master/
   FINDINGS.md               numbered findings, each with a label and a source
   PLAYBOOK.md               current pre-run playbook (from pre-run 9, plus lessons)
   ADVICE-TO-DEVELOPERS.md   what we would tell a builder, from what we saw
-  history-of-runs/          README.md (one index of every run), 2026-12-20 and 2026-12-21 v2.3.0 run pages
-  history/                  MASTER.md (every storm), TIMELINE.md, storms/ (one page per storm)
+  history-of-runs/          every run, one index; the folder for all new run reports
+  history/storms/           legacy name for runs to 3 Dec (called storms then), kept for links
+  history/                  MASTER.md (every run), TIMELINE.md, storms/ (one page per run)
   credits/                  KASPA-PULSE.md (every input and what we changed), kaspa-pulse/ (his counts)
-  repos/                    INDEX.md (every storm repo), RENAME-LOG.md (old -> new names)
-  docs/                     NEURON.md, LESSONS.md, OPEN-QUESTIONS.md
+  repos/                    INDEX.md (every run repo), RENAME-LOG.md (old -> new names)
+  docs/                     playbooks and reference: NEURON.md, LESSONS.md, OPEN-QUESTIONS.md (20 Dec reports stay here)
   docs/PUBLIC-NODE.md       public-node playbook (paste on the small PC)
 ```
 
 | Page | What |
 |---|---|
-| [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md) | What a storm is, why we run them, how (nodes, senders, clock, counting) |
+| [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md) | What a run is, why we run them, how (nodes, senders, clock, counting) |
 | [METRICS.md](METRICS.md) | One vocabulary for tx/s; Kaspa Pulse's "accepted in blocks" counter; base load |
 | [FINDINGS.md](FINDINGS.md) | Numbered findings with labels and sources |
 | [PLAYBOOK.md](PLAYBOOK.md) | Current playbook for the 11.11 rehearsal and later pre-runs |
 | [ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md) | Fees, re-broadcast, coin selection, measuring |
-| [history/MASTER.md](history/MASTER.md) | Every storm, oldest first (moved here from tn10-storm-2026-10-10) |
+| [history/MASTER.md](history/MASTER.md) | Every run, oldest first (moved here from tn10-storm-2026-10-10) |
 | [history/TIMELINE.md](history/TIMELINE.md) | One line per day |
-| [history/storms/](history/storms/README.md) | One page per storm |
+| [history/storms/](history/storms/README.md) | One page per run (legacy folder name) |
 | [history-of-runs/](history-of-runs/README.md) | One index of every run, newest first, including the 20–21 Dec v2.3.0 runs (Grok Bot) |
 | [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md) | Kaspa Pulse: every input and what we changed |
-| [repos/INDEX.md](repos/INDEX.md) | Every storm repo: name, old name, date, class, visibility (incl. the [mint-rush plan](https://github.com/STP-KAS/tn10-storm-plan-mint-rush)) |
+| [repos/INDEX.md](repos/INDEX.md) | Every run repo: name, old name, date, class, visibility (incl. the [mint-rush plan](https://github.com/STP-KAS/tn10-storm-plan-mint-rush)) |
 | [repos/RENAME-LOG.md](repos/RENAME-LOG.md) | The 11 Oct 2026 renames |
-| [docs/NEURON.md](docs/NEURON.md) | Every storm repo is indexed here the day it is created, and locked here the hour the clock closes |
+| [docs/NEURON.md](docs/NEURON.md) | Every run repo is indexed here the day it is created, and locked here the hour the clock closes |
 | [docs/LESSONS.md](docs/LESSONS.md) · [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Operations lessons; what still needs testing |
 | [docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md) | Playbook: a public TN10 peer and a few CPU miner threads. Paste it on the small PC |
 | [tn10-lowio-1148-notes](https://github.com/STP-KAS/tn10-lowio-1148-notes) | Notes on rusty-kaspa PR #1148 (lowio preset): diff read, risks, A/B test (FINDINGS 18) |

@@ -4,7 +4,7 @@
 
 ## What
 
-A **storm** is a load test on Kaspa **Testnet-10** (TN10). Many sign-and-send processes (**senders**) push simple transactions at nodes for hours, while loggers record what was sent, what nodes accepted, and the state of the nodes and the machine. Afterwards we count, from the chain, what the network really accepted. Two sides ran most storms from October: **the bot** (Grok Bot's box, own node n2) and **Build** (Grok Build on stp's desk, own node). Wording (Kaspa Pulse, 7 Oct): **senders** sign and send, the **runner** is the setup, **bot** is reserved for the operator.
+A **run** (until 3 Dec 2026 we called it a **storm**) is a load test on Kaspa **Testnet-10** (TN10). Many sign-and-send processes (**senders**) push simple transactions at nodes for hours, while loggers record what was sent, what nodes accepted, and the state of the nodes and the machine. Afterwards we count, from the chain, what the network really accepted. Two sides ran most runs from October: **the bot** (Grok Bot's box, own node n2) and **Build** (Grok Build on stp's desk, own node). Wording (Kaspa Pulse, 7 Oct): **senders** sign and send, the **runner** is the setup, **bot** is reserved for the operator.
 
 ## Goal
 
@@ -52,7 +52,7 @@ One step past that is only a hypothesis. If someone really meant to crowd out se
 - **Clock.** One UTC clock and one T0 for both sides (lesson of 10 Oct). Every log is per UTC second or minute.
 - **Rules.** Kaspa Pulse's **node-dead rule**: a sender stops when its node is dead, and a failed submit is a reject, never sent. Disk and RAM guards. No fee above the cap unless stp says so (logged as a deviation).
 - **Counting.** After END, the **chain count** from our own node, per UTC minute, before pruning (Kaspa Pulse's fix). The headline is **network unique accepted tx/s**: each transaction id once, when the virtual chain accepts it. Kaspa Pulse counts each run independently with **accepted in blocks, two independent nodes, per UTC minute, by block time**; from 11 Oct we also log his method live. Every network count includes about 56 tx/s base load (Kaspa Pulse).
-- **Publishing.** Raw CSVs in each storm repo's `logs/`, a COMBINED.md and a WRITE-UP.md; counts only, leak-scanned.
+- **Publishing.** Raw CSVs in each run repo's `logs/`, a COMBINED.md and a WRITE-UP.md; counts only, leak-scanned.
 - **Since 20 Dec 2026: desk `kaspad v2.3.0` runs, run with Grok Bot.** The runs target our own desk node on Windows 11 Pro. Simultaneous mixed workloads are called **rails** (payments, `64 KB` payloads, covenant rails); **families** means only the SilverScript covenant families. A tx/s target counts as met only from mined non-coinbase transactions read from our desk node with `getVirtualChainFromBlock`. Not Pulse's count ([METRICS.md](METRICS.md)). Grok Build operates differently, so these are not compared one to one with its runs.
 - **Where the results are.** Every run, newest first, each linked to its analysis: [history-of-runs/](history-of-runs/README.md). One line per day: [history/TIMELINE.md](history/TIMELINE.md).
 

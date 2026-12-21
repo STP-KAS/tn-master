@@ -533,3 +533,29 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - `agenc_escrow` (`AgencKas`, `5,876 B`, `3` disjoint instances): `574` accepted (`41`/`37`/`164`/`332`, `0` rejects); `623–783 ms` med @ `200` -> **`475 ms`** (W3) / **`564 ms`** (W4, `3×` parallel contracts).
   - `vault_oracle` (`vault.sil`, `12,493 B`): `588` accepted (`42`/`24`/`294`/`228`, `0` rejects); `3,252–4,395 ms` med @ `200` -> **`476 ms`** (W3) / **`530 ms`** (W4) (**`~9.2×` faster**).
 - **Guard, teardown, sweep & takeaways:** Same `kaspad` PID throughout, WS `4.43 -> 5.82 GB` peak (`5.91 GB` post-sweep), RAM `52.39% -> 60.93%` (`57.27%` post-sweep), min `C:\` free `266.12 GB`, `7` miners running, `0` Event ID 1000 `kaspad` faults. `AmmPool` closed (`10.1268 tKAS`), `vault.sil` withdrew in `324 ms` (`2.8000 tKAS`, `0.2000 tKAS` dust floor), and all `37` ephemeral roles swept (`6,352.0224 tKAS` across `2,174` txs including RBF) to **`0` UTXOs / `0.0000 tKAS`** (`mempool = 0`); all temp directories, scripts, and key files deleted on both machines. Takeaway: under heavy `10–15 × 64 KB/s` payloads + `5` covenant rails, TN10's actual mined on-chain ceiling peaked at **`1,270.0 tx/s`** (W1) and dropped to **`1,037.5 tx/s`** (W2) when pushed above block-mass saturation — proving that `1,800–2,000 tx/s` mined was not met under this heavy payload mix — while priority covenants (`1,500–2,000 sompi/g`) and `3×` concurrent covenant verification cut cleanly through `187k` mempool saturation in `470–632 ms` median with `0` script errors.
+
+
+---
+
+## 18. Mixed-Workload Phase 3C: No-Ceiling Max-Push, Payload-vs-Mined Curve & 1,000,000-Tx Mempool Survival (Finding 251 — Run with Grok Bot)
+
+- **Runner:** Grok Bot (distinct from Grok Build).
+- **Window:** `2026-12-21 11:50:51`–`12:10:42` Brussels local time (`30 s` Smoke Gate + `4 × 3-min` escalating no-ceiling waves) on Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`.
+- **Evidence & Counter (Evidence A):** Local desk TN10 `kaspad v2.3.0` `getVirtualChainFromBlock` (`includeAcceptedTransactionIds: true`, actual mined non-coinbase transactions) and Windows Application Event Log. **Not Pulse's count.**
+- **Architecture:** `3,000` independent wide P2PK slots (`15` workers × `200` slots) + `35` `64 KB` `KOC2` payload slots (`2` workers) + `3×` disjoint instances of all `5` covenant rails (`seal_escrow`, `amm_swap`, `tictactoe`, `agenc_escrow`, `vault_oracle`) with automatic inter-wave payout recycling across `50` ephemeral roles persisted to disk before funding.
+
+| Wave (Brussels local time) | Target Load (P2PK / `64 KB`) | Feerate (Flood / Cov) | Cov Conc | Offered P2PK / Payloads | **Actual Mined Non-Coinbase** | **Mined tx/s (Blk Window / Nominal)** | Est. Mined Mass/s | Avg Bytes/Blk | Peak / End Mempool |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Smoke (`11:50:51`–`11:51:25`) | `1,800` / `5/s` | `200 / 200` | `1×` | `60,780` / `168` | **`61,431`** | **`1,412.2`** / `1,819.1` | `~3.20M g/s` | `87,282 B` | `4,377` / `0` |
+| Wave 1 (`11:51:41`–`11:54:44`) | `3,000` / **`0/s`** | `200 / 200` | `1×` | `549,292` (`3,000/s`) / `0` | **`317,303`** | **`1,650.0`** / `1,732.9` | `~3.36M g/s` | `58,980 B` | `245,916` / `5` |
+| Wave 2 (`11:57:56`–`12:01:01`) | `4,000` / **`5/s`** | `200 / 200` | `1×` | `740,768` (`4,000/s`) / `925` | **`252,673`** | **`1,311.2`** / `1,364.4` | `~3.00M g/s` | `87,825 B` | `499,427` / `248,082` |
+| Wave 3 (`12:04:12`–`12:07:15`) | `5,000`* / **`10/s`** | `200 / 2,000` | `1×` | `0`* / `1,838` | **`242,862`** | **`1,249.9`** / `1,320.7` | `~3.20M g/s` | `104,349 B` | `235,127` / `0` |
+| Wave 4 (`12:07:41`–`12:10:42`) | **UNCAPPED** / **`15/s`** | `200 / 2,000` | **`3×`** | **`1,043,077` (`5,761.5/s`)** / `2,642` | **`114,320`** | **`600.4`** / `631.5` | `~2.18M g/s` | `108,307 B` | **`1,000,000`** / `793,908` |
+
+**Wave 3 P2PK workers hit `12,000` stale-UTXO rejects after W2's `180 s` drain cap left `248,082` unconfirmed txs when P2PK refreshed; W3 drained cleanly to `0` in `10 s`, giving Wave 4 a clean `0`-tx start.*
+
+- **Key finding — payload-vs-mined ceiling & `1M`-tx mempool resilience:**
+  - Removing `64 KB` payloads completely (W1) pinned TN10's pure P2PK + 5-covenant mined ceiling at **`1,650.0 tx/s`** (`1,732.9 tx/s` nominal, `~3.36M g/s`).
+  - Adding `5 × 64 KB/s` payloads (W2) dropped mined throughput to **`1,311.2 tx/s`** (`-20.5%`); `10 × 64 KB/s` (W3) held **`1,249.9 tx/s`** (`~3.20M g/s`); and slamming **`5,761.5 tx/s`** uncapped + `15 × 64 KB/s` into the hard **`1,000,000`-tx mempool cap** (W4) pulled mined output down to **`600.4 tx/s`** without crashing or desyncing `kaspad v2.3.0`.
+- **Priority covenants under `1,000,000`-tx mempool saturation (W4 `3×` @ `2,000 sompi/g`):** `1,149` confirmed covenant transitions right through the `1M`-tx ceiling: `seal_escrow` `145` (`647 ms` med / `2,208 ms` p95), `amm_swap` `512` (`648 ms` med / `2,082 ms` p95), `tictactoe` `388` (`645 ms` med / `2,157 ms` p95), `agenc_escrow` `36` (`509 ms` med / `1,290 ms` p95), `vault_oracle` `68` (`1,150 ms` med / `15,796 ms` p95; `vault1`/`vault2` after `vault0` stalled on a W1 timeout).
+- **Hardware, teardown & sweep:** Same `kaspad` PID throughout, WS `6.06 -> 11.82 GB` peak, RAM `56.83% -> 78.58%` peak, min `C:\` free `256.13 GB`, `7` miners running, **`0` Event ID 1000 crashes**. Post-W4 mempool drained cleanly to `0`, all `3` `AmmPool` instances closed (`21.5728 tKAS`), `vault.sil` withdrew (`2.8000 tKAS`), and all `50` ephemeral roles swept (`4,649.0460 tKAS` across `63` txs) to verified **`0` UTXOs / `0.0000 tKAS`**; temp files and keys deleted on both machines.

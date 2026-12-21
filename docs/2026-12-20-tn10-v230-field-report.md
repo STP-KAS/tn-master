@@ -474,3 +474,32 @@ To determine what code sits behind `0x000000000139d9c8` (and `0x0000000001585f00
   - **Probe P2 (`600` wide P2PK slots @ `1,200 tx/s` RPC, no payloads):** `35,985` RPC-accepted (`1,199.5 tx/s`), mempool stayed flat (`900` end / `1,523` peak), **actual mined on-chain `34,993` (`1,166.4 tx/s`)**.
   - **Probe P3 (`600` wide P2PK slots @ `1,100 tx/s` + `20` payload slots @ `10 tx/s` of `64 KB` payloads):** `33,287` RPC-accepted (`1,109.6 tx/s`, `299` × `64 KB` payloads), mempool stayed flat (`956` end / `1,382` peak), **actual mined on-chain `32,285` (`1,076.2 tx/s`)**.
 - **Required fix & standing rule:** Widen P2PK slots from `160` to **`>= 600` independent UTXO slots** across our 7-rail runner so per-slot firing rate stays below `~2 tx/s` (zero deep mempool chaining), and always verify throughput by counting actual mined non-coinbase transactions directly from our desk `kaspad` node via `getVirtualChainFromBlock`. All aborted Phase 3B (`471` UTXOs / `17,098.4314 tKAS`) and probe ephemeral keys were swept back to `0` UTXOs / `0.0000 tKAS` and temp dirs deleted on both machines.
+
+---
+
+## 16. Mixed-Workload Phase 3A-r3: True On-Chain >= 1,000 tx/s Sustained Mixed Long Haul Across All 7 Live Rails (Finding 249 — Run with Grok Bot)
+
+- **Runner:** Grok Bot (distinct from Grok Build).
+- **Window:** `2026-12-21 10:09:39`–`10:35:20` Brussels local time (`5 × 5-min` waves = `25 min` active load; `1,533.7 s` continuous W1–W5 span) on Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, Intel microcode `0x0133`.
+- **Evidence & Counter (Evidence A):** Local desk TN10 `kaspad v2.3.0` `getVirtualChainFromBlock` (`includeAcceptedTransactionIds: true`, actual mined non-coinbase transactions) and Windows Application Event Log. **Not Pulse's count.**
+- **Architecture fix applied:** Widened P2PK from `160` chained slots to **`1,056` independent wide slots** (`6` workers × `176` slots @ `~1.02 tx/s`/slot) + **`25` `64 KB` `KOC2` payload slots** (`10 tx/s` = `~0.65 MB/s`) + `5` dedicated covenant fee-sponsor roles across `29` ephemeral roles (keys persisted to disk before funding).
+
+| Wave (Brussels local time) | Feerate (Flood / Cov) | Blue Blocks | Local RPC Accepted | **Actual Mined On-Chain (Non-Coinbase)** | **Actual On-Chain Avg tx/s** | Peak / End Mempool | Peak Prio Fee |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Wave 1 (`10:09:39`–`10:14:39`) | `200 / 200 sompi/g` | `2,741` | `327,759` (`1,092.2`) | **`319,436`** | **`1,064.4 tx/s`** | `11,249` / `953` | `396.7` |
+| Wave 2 (`10:14:47`–`10:19:47`) | `200 / 200 sompi/g` | `2,746` | `309,655` (`1,031.7`) | **`309,204`** | **`1,030.2 tx/s`** | `6,381` / `0` | `384.0` |
+| Wave 3 (`10:19:54`–`10:24:54`) | `200 / 200 sompi/g` | `2,766` | `327,711` (`1,091.8`) | **`321,653`** | **`1,071.6 tx/s`** | `16,998` / `115` | `392.9` |
+| Wave 4 (`10:25:04`–`10:30:04`) | `200 / 1,500 sompi/g` | `2,862` | `322,504` (`1,074.4`) | **`322,261`** | **`1,073.6 tx/s`** | `14,198` / `7` | `456.2` |
+| Wave 5 (`10:30:12`–`10:35:12`) | `200 / 1,500 sompi/g` | `2,802` | `327,450` (`1,091.0`) | **`313,500`** | **`1,044.5 tx/s`** | `13,793` / `11,480` | `484.1` |
+| **5-Wave Active Sum (`1,500.6 s`)** | — | **`13,917`** | **`1,615,079`** | **`1,586,054`** | **`1,056.9 tx/s`** | — | — |
+| **Continuous W1–W5 (`1,533.7 s`)** | — | **`14,269`** | — | **`1,612,202`** | **`1,051.2 tx/s`** | — | — |
+
+- **Per-rail results & priority fee-market separation (`0` script/covenant errors):**
+  - `p2pk`: `1,595,633` accepted (`2,128–5,959 ms` med).
+  - `payload_64k` (`64 KB` `KOC2`): `14,995` accepted (`~0.98 GB`, `0` rejects; `1,404–2,160 ms` med).
+  - `seal_escrow` (`264 B`): `261` accepted (`47`/`52`/`42`/`47`/`73`, `0` rejects); `465–528 ms` med at `200` -> `483–546 ms` med at `1,500 sompi/g`.
+  - `amm_swap` (`281 B`): `2,632` accepted (`526`/`519`/`523`/`527`/`537`, `0` rejects); `528–531 ms` med at `200` -> `464–529 ms` med at `1,500 sompi/g`.
+  - `tictactoe` (`CovTTT`, `1,806 B`): `694` accepted (`58`/`66`/`54`/`408`/`108`); `3,462–4,009 ms` med at `200` -> **`536 ms` (W4) / `461 ms` (W5)** at `1,500 sompi/g` (**`~7.5×` faster**).
+  - `agenc_escrow` (`AgencKas`, `6,190 B`): `54` accepted (`24`/`6`/`0`/`6`/`18`); `547–887 ms` med.
+  - `vault_oracle` (`vault.sil`, `12,493 B`): `810` accepted (`117`/`126`/`99`/`360`/`108`); `1,870–2,271 ms` med at `200` -> **`534 ms` (W4) / `531 ms` (W5)** at `1,500 sompi/g` (**`~4.0×` faster**).
+- **Guard, teardown, sweep & caveats:** Same `kaspad` PID throughout, WS `3.15 -> 3.83 GB`, RAM `46.94% -> 50.44%` (`49.65%` post-sweep), min `C:\` free `269.86 GB`, `7` miners running, `0` Event ID 1000 `kaspad` faults. `AmmPool` closed (`11.1384 tKAS`), `vault.sil` withdrew in `839 ms` (`2.8000 tKAS`, `0.2000 tKAS` dust floor), and all `29` ephemeral roles swept (`2,807.2179 tKAS` across `32` txs) to **`0` UTXOs / `0.0000 tKAS`**; all temporary working directories, scripts, and key files deleted on both machines. Honest caveats: `agenc_escrow` had `0` in W3 (`fee_agenc` `popUtxo` timeout before payout recycling), `vault_oracle` hit its initial `1,000 tKAS` fee budget at minute 3.5 of W4 before recycled ephemeral payouts (`+270.89 tKAS`, zero new treasury funds) restored it in W5, and inter-wave slot transitions produced `24,314` client-side `already accepted`/`orphan` P2PK rejects in W2/W4/W5 (`0` script/covenant errors).

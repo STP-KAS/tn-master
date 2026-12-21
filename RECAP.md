@@ -15,7 +15,7 @@ Submit-OK is not inclusion. Counters differ between storms. Read [METRICS.md](ME
 - Finding 83 is pre-run 24 retry 1. Finding 84 is pre-run 25. Finding 84 also mentions the retry.
 - Row 75's What still says pre-run 28 was not run. Row 77 records that the first attempt was not run and that retry 1 later met. The What cell was left as written.
 - Row 77's status is `done`. Its What says the first attempt was not run. The status was left as published.
-- The headline table bundles pre-runs 1–9 in one row. Pre-runs 3 through 9 still have their own index rows and their own history lines.
+- The [headline table](history-of-runs/storm-headlines-2026-09-18-to-11-15.md) bundles pre-runs 1–9 in one row. Pre-runs 3 through 9 still have their own index rows and their own history lines.
 - On 14 Nov the headline table lists pre-run 28, then 29, then 30, then 26, then 25, then 24 retry 1, then 24. The index lists 24, 24 retry 1, 25, 26, 30, 29, 28.
 - Headline links for the older pre-runs still use the `tn10-storm-2026-11-11-prerun` names. GitHub redirects those names. Pre-runs 47, 48 and 49 are linked by `tn10-storm-2026-run-N`. The Wednesday neuron stays `tn10-storm-2026-11-11`. Local clone folders were not renamed.
 - The headline for pre-run 14 says 96–99 percent of BASE at twice the lane rate. The index What for that row says 96–104. The headline for pre-run 15 says 95–98. The index What says 95–99. Those headline cells were left as written.

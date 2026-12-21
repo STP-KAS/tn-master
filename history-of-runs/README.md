@@ -17,9 +17,10 @@ Full detail: [consolidated field report, Sections 1–21](../docs/2026-12-20-tn1
 
 ## 2. Earlier TN10 runs and storms, 18 Sep – 3 Dec 2026
 
+- [storm-headlines-2026-09-18-to-11-15.md](storm-headlines-2026-09-18-to-11-15.md): best number per storm with its counter and repo (moved from the landing page).
 - [../history/MASTER.md](../history/MASTER.md): every storm, oldest first.
 - [../history/storms/](../history/storms/README.md): one page per storm, with previous/next links.
-- [../history/TIMELINE.md](../history/TIMELINE.md): one line per day.
+- [../history/TIMELINE.md](../history/TIMELINE.md): one line per day, each linked to its storm page, repo or record.
 - [../RECAP.md](../RECAP.md): every index row, in index order.
 - [../repos/INDEX.md](../repos/INDEX.md): every storm repo.
 

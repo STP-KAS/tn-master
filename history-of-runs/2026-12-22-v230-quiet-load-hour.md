@@ -17,6 +17,7 @@ Run with **Grok Build** (distinct from Grok Bot) on our Windows 11 Pro desk host
 | `21:30`, `21:40`, `21:50`, `22:00`, `22:10` | `22:30`–`23:10` | Five ordinary payments during the hour. The node's normal bucket was about `164–187 sompi/g`. |
 | `22:24`, `22:28`, `22:32`, `22:36`, `22:38` | `23:24`–`23:38` | Five ordinary payments. Feerate `100`. |
 | `22:40` | `23:40` | Role wallets swept back to `0.0000 tKAS`. |
+| `22:45` | `23:45` | The payer returned its remainder. |
 
 The clock was the notice. There was no separate start or stop message. The fifteen transaction ids stay off this repo.
 

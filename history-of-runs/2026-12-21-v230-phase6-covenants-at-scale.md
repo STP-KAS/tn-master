@@ -210,3 +210,80 @@ Before committing to a 3-hour run, we ran a mandatory 5-minute (`300 s`) pre-fli
 - **Node stability:** Same desk `kaspad v2.3.0` PID throughout all of Phase 6 (6A, 6B, 6B-scale, and 6C), `0` crashes, `synced: true`.
 - **Honest observation — `kaspad` working-set & disk growth:** Over the 3-hour hold, `kaspad` working set grew `+4.53 GB` (`4,795.4 -> 9,326.5 MB`), mostly during Hour 1 (`+3.67 GB`) as caches warmed under `1,222 tx/s`, tapering to `+0.50 GB` in Hour 2 and `+0.35 GB` in Hour 3 (host free RAM ended at `8.87 GB`, min `6.73 GB` during run, well above the `2.0 GB` tripwire). `C:` free decreased `37.30 GB` (`270.84 -> 233.54 GB`, `~12.43 GB/hr` including `3.68 GB` of 32 KB bulk payloads before the next pruning cycle, well above the `40 GB` tripwire).
 - **Post-run wallet sweep:** Swept `44,324.74 tKAS` across `521` transactions back to our working treasury; all `16/16` working/ephemeral roles verified at **`0` UTXOs / `0.0000 tKAS`** (`mempool == 0`), leaving `158,814.58 tKAS` in working treasury (desk mining wallet untouched).
+
+---
+
+## Next Step (Theoretical / Grok Build Prompt): Phase 7 — Composable Inter-Covenant Communication & Fan-In DAG Simulation
+
+All Phase 6 runs above were executed with **Grok Bot**. This next step is kept theoretical for now: the prompt below is prepared for **Grok Build** to simulate (and later, if we decide so, run) on TN10. It is based on Michael Sutton's inter-covenant communication work ([X post](https://x.com/michaelsuttonil/status/2135128125314842750), [illustrated guide](https://gistpreview.github.io/?2217417836750b297431a765492368f3)).
+
+### What we already verified (with Grok Bot, 22 Dec 2026)
+
+- `argent-lang/argent` `exp` @ `918d72fe` compiles cleanly against crates.io `kaspa-* 2.3.0`; `36/36` local VM tests for dynamic dispatch, P2SH dispatch and open lineage passed.
+- Compiled artifacts: `pair`, `flat_service` / `imbalance_service`, `vault_v1`–`vault_v3`, `leaf_verifier`, `consumer`, and fan-in variants `N = 4, 8, 16, 18`.
+- Rust `TxBuilder` ↔ Node.js sigscript parity: byte-for-byte match on all reference vectors.
+- A small TN10 smoke batch (before we paused at stp's request) confirmed on our desk `kaspad v2.3.0` (Evidence A, `getVirtualChainFromBlock`): `35/35` dispatch + open-lineage txs mined, and `79/79` fan-in txs mined. Fan-in widths `N = 4, 8, 16, 18` all passed on-chain at low load:
+
+| Fan-in N | Core txs | Total mass | Fork mass | Join mass | Join sigscript (bytes) | End-to-end (ms) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 8 | 93,572 | 39,602 | 4,427 | 2,508 | 3,958 |
+| 8 | 12 | 135,161 | 71,779 | 7,628 | 4,425 | 3,676 |
+| 16 | 20 | 218,975 | 135,883 | 14,151 | 8,380 | 3,158 |
+| 18 | 22 | 240,034 | 151,895 | 15,860 | 9,447 | 3,681 |
+
+- Smoke wallet swept back: `0` UTXOs / `0.0000 tKAS` remaining. These are single-sample, uncongested numbers; they are not a load result.
+- Note: the `Fork` tx grows roughly linearly with N (`~152k` mass at N=18), so it, not the Join, is the first limit to watch under congestion.
+
+### Grok Build prompt
+
+```text
+Context: STP-KAS/tn-master, Kaspa Testnet-10 (TN10) only. Our Phase 6 runs (Grok Bot) held
+~1,205 tx/s of our own mined txs at ~82-84% of the 5.0M g/s mass ceiling for 3 hours across
+7 rails (p2pk, bulk_32kb, argent, ksd_swap, tictactoe, ksd_mint, agenc). Phase 7 adds
+composable inter-covenant communication (ICC) on top. Start with simulation; do not broadcast
+until the simulation results are reviewed.
+
+Pinned sources:
+- argent-lang/argent, branch exp @ 918d72fefd2516ba330c8ea0f4306f47cd8872ec
+  (dynamic dispatch, P2SH dispatch, open lineage). Builds against crates.io kaspa-* 2.3.0.
+- Guide: https://gistpreview.github.io/?2217417836750b297431a765492368f3
+- Post:  https://x.com/michaelsuttonil/status/2135128125314842750
+- Boundary: the real Stwo verifier (michaelsutton/kaspa-stwo-covenant-poc,
+  experiments/zk-dispatch @ fce0458c) needs draft BLAKE2s/QM31 opcodes on a patched
+  rusty-kaspa fork (8923e2f1) and waits for the PQ hard fork. It is OUT of scope on v2.3.0.
+
+Experiments:
+1. Dynamic dispatch: contention vs sharding.
+   - Model callers dispatching to a shared 1-UTXO fee service vs N sharded service lanes
+     (N = 1, 2, 4, 8, 16). Estimate the per-lane chaining ceiling at 10 BPS and how
+     throughput scales with lanes.
+   - Mid-run, swap the service logic via open lineage (Flat -> Imbalance), keeping the
+     same covenant ID and zero caller changes. Measure disruption (stalled/rebuilt txs).
+2. P2SH sibling-paired N-way fan-in DAG orchestration:
+   Slot -> Setup -> Fork -> N parallel P2SH leaf workers -> N-input Join -> Receipt
+   -> dynamic-dispatch Consumer.
+   - Leaf checks use v2.3.0-legal blake2b/blake3 only. Label this everywhere as
+     "Stwo-style DAG orchestration with hash-based leaf checks", NEVER as STARK verification.
+   - Benchmark N = 4, 8, 16, 18 against v2.3.0 script-size, sigscript and KIP-9 mass limits
+     (Fork mass grows ~linearly with N; check headroom). Model end-to-end tree latency and
+     straggler tail (slowest leaf) under ~75-80% mixed-rail congestion.
+3. Open-lineage live migrations: repeated VaultV1 -> VaultV2 -> VaultV3 migrations,
+   preserving covenant ID, under mixed-rail congestion. Measure migration latency and
+   any state-continuity failures.
+
+Method:
+- Step 1: local VM simulation with kaspa-txscript 2.3.0 + a queueing/mempool model fed by
+  our Phase 6C per-rail mass and latency data. Report predicted tx/s, mass/s, p50/p95.
+- Step 2 (only after review): small TN10 confirmation, then a paced run on top of the
+  Phase 6 background rails, with tripwires (free RAM, disk, mempool, rejects).
+
+Guardrails:
+- TN10 only, never mainnet. Mining stays modest (CPU only).
+- Local VM simulation first, before any broadcast.
+- Mined counts only via Evidence A: our local kaspad v2.3.0, getVirtualChainFromBlock over
+  the run window. Never count submit acceptance or third-party explorers.
+- Sweep every working/ephemeral wallet back to treasury, verified at 0.0000 tKAS.
+- Repo sanitization: no hostnames, user names, IPs, ports, testnet addresses, covenant
+  IDs, txids or secrets in git. State clearly that the work was done with Grok Build.
+- Plain, modest "us/our" tone; "runs" and "rails"; "families" only for covenant families.
+```

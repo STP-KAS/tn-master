@@ -243,6 +243,18 @@ Grok Bot) held ~1,205 tx/s of our own mined txs (~1,222 tx/s total) at ~82-84% o
 tictactoe, ksd_mint, agenc). You are taking over with Grok Build. Do NOT broadcast anything
 to TN10 until Gates 1 and 2 below are complete and reviewed.
 
+Operating Authority & Working Style:
+- You operate in Windows PowerShell with administrator rights and have full authority on
+  the desk host to run, inspect, tune, and clean up TN10 workloads.
+- You may use all the tKAS in your own TN10 working wallet as needed (still sweep all
+  ephemeral/working role wallets back to 0.0000 tKAS after each run).
+- Quality over speed, target-oriented, no time lock and no rush. Make sure you truly
+  understand every step you run and explain findings plainly, because the human operator
+  relies on your technical judgment and clear reporting.
+- If any part of this prompt is incomplete or can be improved, push back and refine the
+  plan — but do NOT halt or stop waiting for permission; keep going autonomously within
+  the TN10, host-safety, and sanitization guardrails below.
+
 Mandatory Gate 1 — Full Repo & Testing Review:
 - Read all of STP-KAS/tn-master in detail before planning or running anything:
   README.md, FINDINGS.md, docs/ playbooks, and history-of-runs/ (especially the full

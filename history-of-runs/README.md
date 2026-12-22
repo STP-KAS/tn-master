@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Quiet / one-fee hour, 22 Dec 2026 (run with Grok Build)
+
+Six rails at `200 sompi/g` for `3,600.63 s`. Mined non-coinbase `2,816,840` (`782.32 tx/s`); ours `766.29 tx/s`, all six-rail. Estimated mass `2.980M g/s` (`59.60%`). Agenc submitted `0`: the buyer output was `10 tKAS` and the lane stops under `15 tKAS` before the first covenant transaction. Fifteen ordinary payments, five in each part. Not a new ceiling. Findings 256–262 stay as published. [Result](2026-12-22-v230-quiet-load-hour.md). Finding 263.
+
 ## Plan for 23 Dec 2026, 03:00–06:00 UTC (not a result)
 
 The same six rails as the 22 Dec hour (bulk, argent, ksd_swap, tictactoe, ksd_mint, agenc) at one fee (`200` sompi/g). On top of those rails, about `100,000` payments at five fee rates (`100`, `200`, `500`, `1,000`, `2,000` sompi/g), in short rounds with a quiet break between them. The five ordinary payments stay on the 22 Dec test. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-23-fee-competition.md).

@@ -8,6 +8,14 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Phase 7 scale, 22 Dec 2026 (run with Grok Build)
+
+Grok Build is distinct from Grok Bot. Same Windows 11 Pro desk host and the same local TN10 node. Published Phase 6 benchmarks, and the single-lane Phase 7 record below, are unchanged.
+
+| Date | What | Findings | Page |
+|---|---|---|---|
+| 2026-12-22 | Phase 7 scale: one settle wave at `S = 1, 2, 4, 8, 16`, four open-lineage rounds, two hash fan-in rounds (`N = 4, 8, 16, 18`), on the saturated minutes of a 20-minute mixed rail. `373/373` covenant txs mined. Rail `1,423,795` non-coinbase (`1,185.94 tx/s`). Phase 6 ceilings left as published | 262 | [2026-12-22-v230-phase7-scale.md](2026-12-22-v230-phase7-scale.md) |
+
 ## 0. `kaspad v2.3.0` Phase 7, 22 Dec 2026 (run with Grok Build)
 
 Grok Build is distinct from Grok Bot. Same Windows 11 Pro desk host and the same local TN10 node. Published Phase 6 benchmarks are unchanged.

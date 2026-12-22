@@ -16,7 +16,7 @@ These were run with Grok Bot, which operates differently from Grok Build. Window
 
 | Date | What | Findings | Page |
 |---|---|---|---|
-| 2026-12-21 (evening) | Phase 6: Covenants & bulk data at scale — 6A isolated ceilings (`32 KB` `1.501 MB/s`, `ArgentTicket` `1,161.89 tx/s`, `AmmPool` `820.70 tx/s`, `CovTTT` `747.22 tx/s`), 6B 10-min all-6-rails & fee wars (`99.96%` flip), and 6B-scale saturation probes + 3×20-min repeatability (`3.86–4.36M g/s` = `77–87%` of `5.0M g/s`, `R1` vs `R3` within `3.4–4.2%`, `2.07M` mined in 60 min, `0` crashes) | 256–258 (6C 3-hr hold next) | [2026-12-21-v230-phase6-covenants-at-scale.md](2026-12-21-v230-phase6-covenants-at-scale.md) |
+| 2026-12-21 to 2026-12-22 | Phase 6: Covenants & bulk data at scale — 6A isolated ceilings, 6B 10-min & fee wars (`99.96%` flip), 6B-scale 3×20-min repeatability (`2.07M` mined), and **6C 3-hour sustained hold** of all 6 rails + `805.65 tx/s` P2PK (**`13.20M` mined = `1,222.23 tx/s`**, `4.11–4.22M g/s` = `82.2–84.3%`, `0` rejects, `0` crashes) | 256–259 | [2026-12-21-v230-phase6-covenants-at-scale.md](2026-12-21-v230-phase6-covenants-at-scale.md) |
 | 2026-12-20 (evening) to 2026-12-21 | BIOS `1846` / microcode `0x0133` stability checks, then mixed-workload Phases 1, 2, 3A, 3A-r2, 3A-r3, 3B, 3C, 4, 5 and 5B | 243–254 | [2026-12-21-v230-phases-1-to-5b.md](2026-12-21-v230-phases-1-to-5b.md) |
 | 2026-12-20 | `v2.3.0` protocol limits, congestion and covenant runs, crash isolation and forensic symbolization | 216–242 | [2026-12-20-v230-runs.md](2026-12-20-v230-runs.md) |
 

@@ -166,6 +166,47 @@ Locked-in **18-worker, 3,744-lane** config at equal `200 sompi/g` (`bulk_32kb` 6
   - `kaspad` WS stayed flat/declining (`4.49–5.44 GB`) with `11.16 GB` free RAM (`>5×` above our `2.0 GB` tripwire).
   - Live per-minute `getVirtualChainFromBlock` counting is already proven across `R1`–`R3` and will stream per-minute counts to disk during the 3-hour hold to keep client RAM bounded and eliminate pruning risk.
 
-## Next Steps — Phase 6C *(Upcoming)*
+## Phase 6C — 3-Hour Sustained All-6-Rails + `~800 tx/s` P2PK Congestion Hold *(Completed)*
 
-- **Phase 6C (ready now):** Layer **`~800 tx/s` average P2PK congestion** on top of all 6 rails for a **3-hour sustained hold** with live per-minute pruning-safe counting and automatic RAM/disk tripwires, followed by a full working-wallet sweep.
+**Windows (Brussels local time):** Pre-flight calibration `2026-12-21 23:39:45`–`23:44:46` (`300.56 s`); 3-hour sustained hold `2026-12-21 23:46:29`–`2026-12-22 02:46:29` (`10,800.55 s`, `180/180` min). **Runner:** Grok Bot (distinct from Grok Build). **Setup:** Windows 11 Pro desk host (24-thread Intel i7, 31.7 GB RAM), local TN10 `kaspad v2.3.0` node (mini PC online but not participating), 13 parallel Node.js workers (4× paced `p2pk` @ `220 sompi/g` targeting `~800 tx/s` + 9 workers across all 6 covenant/bulk rails @ `200 sompi/g`, `pipe = 1`, infinite self-recycling `agenc` batches, O(1) streaming txid attribution, live per-minute JSON checkpointing). **Evidence A:** Live per-minute pruning-safe `getVirtualChainFromBlock` (`includeAcceptedTransactionIds: true`) on our own desk `kaspad v2.3.0` (not Pulse's count). **Safety tripwires:** `RAM_free < 2.0 GB`, `C:_free < 40 GB`, or loss of sync (never triggered).
+
+### 1. Mandatory 5-Minute Pre-Flight Calibration (`phase6c-preflight`)
+
+Before committing to a 3-hour run, we ran a mandatory 5-minute (`300 s`) pre-flight. A first dry attempt caught two client-side bugs immediately: (a) a recursive `pushLat` wrapper bug in the new worker script that threw a call-stack error on synchronous latency recording, and (b) KIP-9 storage-mass overflow on 10-cycle `agenc` chip-refill transactions (fixed by switching dynamic refills to 1-cycle batches with self-recycling outputs). After both fixes, the clean 5-minute pre-flight (`23:39:45`–`23:44:46`, `300.56 s`, `1,566` blue blocks) passed all 5 criteria with **`0` rejects across all 7 rails**:
+
+- **Mined total non-CB:** `361,796` txs (**`1,203.73 tx/s`**); **P2PK:** `241,908` (**`804.85 tx/s`**, p50 `1,391 ms`, p95 `3,219 ms`); **all 6 rails:** `114,205` (**`379.97 tx/s`**).
+- **Mined mass/s:** `4.015M g/s` est (`80.31%`) / `4.124M g/s` fee-derived (`82.47%`), flat mempool (`2,661–2,926`, peak `3,349`, end `0`), `518.70 tKAS/min` (`93,366 tKAS` extrapolated over 3 hours).
+
+### 2. 3-Hour Sustained Hold (`phase6c-3h`, `10,800.55 s`, `180/180` min)
+
+- **Total mined non-coinbase (Evidence A, our desk node, not Pulse's count):** **`13,200,761` txs (`1,222.23 tx/s`)** across `55,700` virtual-chain blue blocks (`106,970` DAA span).
+- **Our 7 rails mined:** **`13,019,344` txs (`1,205.43 tx/s`)** with **`0` rejects across every single rail**:
+  - **P2PK congestion rail (`220 sompi/g`):** **`8,701,484` mined (`805.65 tx/s`)** — hitting the `~800 tx/s` target dead-on over 3 continuous hours.
+  - **All 6 covenant & bulk rails (`200 sompi/g`):** **`4,317,860` mined (`399.78 tx/s`)** continuously alongside the `805.65 tx/s` P2PK load.
+- **Total mined mass/s:** **`4.109M g/s` est (`82.18%` of `5.0M g/s`) / `4.216M g/s` fee-derived (`84.31%` of `5.0M g/s`)**.
+- **Miner fee revenue:** **`94,632.83 tKAS`** total (**`525.71 tKAS/min`**). Mempool stayed flat and bounded all 3 hours (`1,734–3,364` per-minute samples, peak `3,563`, drained to `14` at stop and `0` post-sweep).
+
+| Rail | Fee (`sompi/g`) | Mined txs | Mined tx/s | Est. mass/s | Rejects | p50 (ms) | p95 (ms) | Max (ms) | Fees paid (tKAS) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `p2pk` (1-in/1-out) | 220 | 8,701,484 | **805.65** | 1.640M g/s | 0 | 1,362 | 3,171 | 20,828 | 38,980.65 |
+| `bulk_32kb` (32 KB) | 200 | 120,559 | 11.16 (`3.68 GB`) | 0.750M g/s | 0 | 2,269 | 6,893 | 31,452 | 16,213.84 |
+| `argent` (`ArgentTicket`) | 200 | 2,553,247 | 236.40 | 0.711M g/s | 0 | 2,087 | 5,944 | 27,999 | 15,359.44 |
+| `ksd_swap` (`AmmPool`) | 200 | 741,899 | 68.69 | 0.204M g/s | 0 | 6,266 | 24,228 | 119,265 | 4,411.76 |
+| `tictactoe` (`CovTTT`) | 200 | 819,196 | 75.85 | 0.228M g/s | 0 | 5,382 | 23,324 | 107,650 | 4,689.56 |
+| `ksd_mint` (`Vault.sil`) | 200 | 28,971 | 2.68 | 0.320M g/s | 0 | 5,023 | 30,859 | 135,167 | 6,930.36 |
+| `agenc` (`AgencKas`) | 200 | 53,988 | 5.00 | 0.256M g/s | 0 | 1,093 | 4,918 | 25,980 | 8,047.22 |
+| **Total (our 7 rails)** | **200–220** | **13,019,344** | **1,205.43** | **4.109–4.216M g/s (82.2–84.3%)** | **0** | — | — | — | **94,632.83** |
+
+#### Hourly Stability Breakdown (Zero Throughput Degradation Across 3 Hours)
+
+| Hour | Mined total (tx/s) | P2PK (tx/s) | 6 rails (tx/s) | Est. mass (% of 5.0M) | End mempool | End `kaspad` WS (MB) | End free RAM (GB) | End `C:` free (GB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hour 1 (min 1–60) | 1,192.65 | 797.66 | 378.27 | 79.18% | 2,839 | 8,466.2 | 7.76 | 253.81 |
+| Hour 2 (min 61–120) | 1,238.88 | 811.02 | 411.30 | 83.79% | 2,505 | 8,966.0 | 7.09 | 242.71 |
+| Hour 3 (min 121–180) | 1,235.14 | 808.27 | 409.76 | 83.57% | 2,709 | 9,316.3 | 6.78 | 233.55 |
+
+### 3. Host Health, Honest Observations & Post-Run Wallet Sweep
+
+- **Node stability:** Same desk `kaspad v2.3.0` PID throughout all of Phase 6 (6A, 6B, 6B-scale, and 6C), `0` crashes, `synced: true`.
+- **Honest observation — `kaspad` working-set & disk growth:** Over the 3-hour hold, `kaspad` working set grew `+4.53 GB` (`4,795.4 -> 9,326.5 MB`), mostly during Hour 1 (`+3.67 GB`) as caches warmed under `1,222 tx/s`, tapering to `+0.50 GB` in Hour 2 and `+0.35 GB` in Hour 3 (host free RAM ended at `8.87 GB`, min `6.73 GB` during run, well above the `2.0 GB` tripwire). `C:` free decreased `37.30 GB` (`270.84 -> 233.54 GB`, `~12.43 GB/hr` including `3.68 GB` of 32 KB bulk payloads before the next pruning cycle, well above the `40 GB` tripwire).
+- **Post-run wallet sweep:** Swept `44,324.74 tKAS` across `521` transactions back to our working treasury; all `16/16` working/ephemeral roles verified at **`0` UTXOs / `0.0000 tKAS`** (`mempool == 0`), leaving `158,814.58 tKAS` in working treasury (desk mining wallet untouched).

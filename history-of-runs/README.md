@@ -8,6 +8,14 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## 0. `kaspad v2.3.0` Phase 7, 22 Dec 2026 (run with Grok Build)
+
+Grok Build is distinct from Grok Bot. Same Windows 11 Pro desk host and the same local TN10 node. Published Phase 6 benchmarks are unchanged.
+
+| Date | What | Findings | Page |
+|---|---|---|---|
+| 2026-12-22 | Phase 7: single-lane open lineage (Flat → Imbalance, Vault V1–V3) and Stwo-style hash fan-in (`N = 4, 8, 16, 18`) during a live mixed rail. `92/92` covenant txs mined. 15-minute rail `1,056,157` non-coinbase (`1,172.89 tx/s`). Phase 6 ceilings left as published | 260–261 | [2026-12-22-v230-phase7-under-load.md](2026-12-22-v230-phase7-under-load.md) |
+
 ## 1. `kaspad v2.3.0` desk runs, 20–21 Dec 2026 (run with Grok Bot)
 
 **Start here:** [full synthesis, 14 Sep – 21 Dec 2026](2026-12-21-tn-master-full-synthesis.md) (Finding 255, not a new run).

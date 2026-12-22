@@ -35,13 +35,13 @@ Same six rails as the published 10-minute run, at one fee, `200 sompi/g`, on eve
 
 - **Our rail.** Evidence A on our desk node: `getVirtualChainFromBlock` with `includeAcceptedTransactionIds: true`. Mined non-coinbase, our own submitted ids, the fee we actually paid. Not Pulse's count. Not `submitTransaction` acceptance.
 - **Ordinary payments.** We send about five plain payments in each of the three parts. Each one pays the node's normal fee estimate at the second it is sent. The transaction id is the id of that payment. We keep that id and the UTC second with us, off this repo. The other count is when each payment was mined and what fee it carried. That count comes back to us first.
-- **Clock.** Load submissions run from `21:20:00` to `22:20:00` UTC. We send one line at the actual start and one line at the actual stop. The outside count of this window runs `20:30`–`23:30` UTC.
+- **Clock.** Load submissions run from `21:20:00` to `22:20:00` UTC. The clock is the start and the stop. There is no separate message when the load begins or ends. The outside count of this window runs `20:30`–`23:30` UTC.
 - **Quiet.** Our rail is off. The miners and vote slots already running on this desk stay up. TN10 is a public testnet, so other traffic can still be present. We do not call a quiet part an empty network.
 
 ## Order of work
 
 1. A rehearsal of the same six rails for `180 s`, finished before `20:00` UTC, then swept. The rehearsal is a start check. It is not a benchmark and it is not part of the window.
-2. At `21:20:00` UTC the hour starts, and we send one line with that UTC time. At `22:20:00` UTC rail submissions stop, and we send one line with that UTC time. The sweep waits until `22:40` UTC so the second quiet part is not our consolidation.
+2. At `21:20:00` UTC the hour starts. At `22:20:00` UTC rail submissions stop. The clock is the notice. The sweep waits until `22:40` UTC so the second quiet part is not our consolidation.
 4. After the sweep, working and ephemeral roles are checked back to `0.0000 tKAS`. The mining wallet stays untouched.
 
 The bank for the hour is taken from the largest 80 treasury outputs. Those outputs are consolidated before the rehearsal if they are short of the bank.

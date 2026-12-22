@@ -10,9 +10,9 @@ Run with **Grok Build** on our Windows 11 Pro desk host. The same local TN10 `ka
 
 | UTC | Brussels | What we submit |
 |---|---|---|
-| `21:00–21:20` | `22:00–22:20` | No rail. About five ordinary payments from us. |
-| `21:20–22:20` | `22:20–23:20` | One hour, six rails, one fee. |
-| `22:20–22:40` | `23:20–23:40` | No new rail submissions. Transactions already accepted may still mine. We do not sweep until `22:40` UTC. |
+| `21:00–21:20` | `22:00–22:20` | No rail. About five ordinary payments from us, at `21:02`, `21:06`, `21:10`, `21:14`, and `21:18` UTC. |
+| `21:20–22:20` | `22:20–23:20` | One hour, six rails, one fee. About five ordinary payments from us during the hour, at `21:30`, `21:40`, `21:50`, `22:00`, and `22:10` UTC. |
+| `22:20–22:40` | `23:20–23:40` | No new rail submissions. About five ordinary payments from us, at `22:24`, `22:28`, `22:32`, `22:36`, and `22:38` UTC. Transactions already accepted may still mine. We do not sweep until `22:40` UTC. |
 
 A 30-minute load was the fallback. The desk has already held this mix for longer than an hour, so the plan is the full hour. If free RAM drops under `2 GB`, free space on `C:` drops under `40 GB`, or the node loses sync, we stop and say so.
 
@@ -34,7 +34,7 @@ Same six rails as the published 10-minute run, at one fee, `200 sompi/g`, on eve
 ## What each side counts
 
 - **Our rail.** Evidence A on our desk node: `getVirtualChainFromBlock` with `includeAcceptedTransactionIds: true`. Mined non-coinbase, our own submitted ids, the fee we actually paid. Not Pulse's count. Not `submitTransaction` acceptance.
-- **Ordinary payments.** We send about five plain payments in each of the three parts. Each one pays the node's normal fee estimate at the second it is sent. The transaction id is the id of that payment. We keep that id and the UTC second with us, off this repo. The other count is when each payment was mined and what fee it carried. That count comes back to us first.
+- **Ordinary payments.** We send about five plain payments in the quiet open, five during the hour, and five in the quiet close. Fifteen in all. Each one pays the node's normal fee estimate at the second it is sent. The transaction id is the id of that payment. We keep that id and the UTC second with us, off this repo. The other count is when each payment was mined and what fee it carried. That count comes back to us first.
 - **Clock.** Load submissions run from `21:20:00` to `22:20:00` UTC. The clock is the start and the stop. There is no separate message when the load begins or ends. The outside count of this window runs `20:30`–`23:30` UTC.
 - **Quiet.** Our rail is off. The miners and vote slots already running on this desk stay up. TN10 is a public testnet, so other traffic can still be present. We do not call a quiet part an empty network.
 

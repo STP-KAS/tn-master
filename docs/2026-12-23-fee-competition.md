@@ -10,10 +10,10 @@ Run with **Grok Build** on our Windows 11 Pro desk host. The same local TN10 `ka
 
 | UTC | Brussels | What we submit |
 |---|---|---|
-| `03:00–03:20` | `04:00–04:20` | Quiet. A small slice of the fee ladder, spread across the five rates. |
-| `03:25–04:25` | `04:25–05:25` | Congesting rail, when the treasury left after the 22 Dec hour can fund it. |
+| `03:00–03:20` | `04:00–04:20` | Quiet. A small slice of the fee ladder. About five ordinary payments from us, at `03:02`, `03:06`, `03:10`, `03:14`, and `03:18` UTC. |
+| `03:25–04:25` | `04:25–05:25` | Congesting rail, when the treasury left after the 22 Dec hour can fund it. About five ordinary payments from us during that hour, at `03:35`, `03:50`, `04:05`, `04:15`, and `04:22` UTC. |
 | `03:25–05:40` | `04:25–06:40` | The rest of the ladder, into that rail when the rail is up. |
-| `05:40–06:00` | `06:40–07:00` | No new rail. A last slice of the ladder. |
+| `05:40–06:00` | `06:40–07:00` | No new rail. A last slice of the ladder. About five ordinary payments from us, at `05:42`, `05:46`, `05:50`, `05:54`, and `05:58` UTC. |
 | `06:00` | `07:00` | Ladder submissions stop. |
 
 Submissions run from `03:00:00` to `06:00:00` UTC. The clock is the start and the stop. There is no separate message when the ladder or the rail begins or ends.
@@ -23,6 +23,8 @@ If free RAM drops under `2 GB`, free space on `C:` drops under `40 GB`, or the n
 ## The ladder
 
 About `100,000` plain payments. Five rates, equal counts: `100`, `200`, `500`, `1,000`, and `2,000` sompi/g. Each payment pays `max(1,000, ceil(2,500 × rate))` sompi. These are the fee-competition payments. They are not a throughput run, and a 20-minute average from this window is not a new ceiling.
+
+On top of that ladder, the same ordinary payments as on 22 Dec: about five in the quiet open, five during the rail hour, and five in the last quiet part. Fifteen in all. Each one pays the node's normal fee estimate at the second it is sent. Those fifteen are not part of the `100,000`, and their transaction ids stay off this repo.
 
 The same payment is repeated from each funded output, up to five spends, so a slow rate does not have to wait on a long chain before its neighbours can enter. How many of the `100,000` we actually submit depends on how many outputs are funded after the 22 Dec hour. Fewer than `100,000` is a smaller ladder, and the page will say the count we reached.
 

@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Plan for 22 Dec 2026, 21:00–22:40 UTC (not a result)
+
+A quiet / one-fee load / quiet window. Six rails at `200 sompi/g` for one hour, with ordinary payments from a wallet that is not ours. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-22-quiet-load-quiet.md).
+
 ## Phase 7 scale, 22 Dec 2026 (run with Grok Build)
 
 Grok Build is distinct from Grok Bot. Same Windows 11 Pro desk host and the same local TN10 node. Published Phase 6 benchmarks, and the single-lane Phase 7 record below, are unchanged.

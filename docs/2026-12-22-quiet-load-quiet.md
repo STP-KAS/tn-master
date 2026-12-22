@@ -1,0 +1,47 @@
+> **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md) · [tn-master](../README.md)
+
+# Plan: quiet, one-fee load, quiet (22 Dec 2026)
+
+This is a plan. It is not a result, and it does not move any published benchmark. Findings 256–262 stay as published. The 3-hour hold at `1,222.23 tx/s` stays the long benchmark. The 10-minute all-six record at `643.99 tx/s` and `3.525–3.556M g/s` stays the record of that shape. If this window completes, its count goes in a new history page and Finding 263.
+
+Run with **Grok Build** on our Windows 11 Pro desk host. The same local TN10 `kaspad v2.3.0` process that has been up since 21 Dec 2026 09:07. The existing one-thread miners and the existing vote slots stay up. No extra miner. Mini PC not participating. Desk times below are Brussels local time. The window itself is agreed in UTC.
+
+## The window (22 Dec 2026)
+
+| UTC | Brussels | What we submit |
+|---|---|---|
+| `21:00–21:20` | `22:00–22:20` | Nothing from the rail. Ordinary payments only, from a wallet that is not ours. |
+| `21:20–22:20` | `22:20–23:20` | One hour, six rails, one fee. |
+| `22:20–22:40` | `23:20–23:40` | No new rail submissions. Transactions already accepted may still mine. We do not sweep until `22:40` UTC. |
+
+A 30-minute load was the fallback. The desk has already held this mix for longer than an hour, so the plan is the full hour. If free RAM drops under `2 GB`, free space on `C:` drops under `40 GB`, or the node loses sync, we stop and say so.
+
+## The load
+
+Same six rails as the published 10-minute run, at one fee, `200 sompi/g`, on every rail. No second fee and no fee-war tiers.
+
+| Rail | Lanes | Fee | Pipe |
+|---|---:|---:|---:|
+| bulk 32 KB | 32 | 200 | 1 |
+| argent | 600 | 200 | 1 |
+| ksd_swap | 600 | 200 | 1 |
+| tictactoe | 600 | 200 | 1 |
+| ksd_mint | 24 | 200 | 1 |
+| agenc | 16 | 200 | 1 |
+
+`pipe = 1` is the sustained shape from the later holds. The published 10-minute run used `pipe = 2` on two of the rails. This hour does not repeat that. Lane counts match that 10-minute run. The hour is there so an ordinary payment can be timed against a full rail, not so we can replace the 10-minute number.
+
+## What each side counts
+
+- **Our rail.** Evidence A on our desk node: `getVirtualChainFromBlock` with `includeAcceptedTransactionIds: true`. Mined non-coinbase, our own submitted ids, the fee we actually paid. Not Pulse's count. Not `submitTransaction` acceptance.
+- **Ordinary payments.** About five in each of the three parts, from a TN10 wallet that is not ours. The sender keeps the transaction id and the UTC second it was sent. The sender counts when it landed and what fee it paid. Those ids are not written into this repo. The sender sees that count first.
+- **Quiet.** Our rail is off. The miners and vote slots already running on this desk stay up. TN10 is a public testnet, so other traffic can still be present. We do not call a quiet part an empty network.
+
+## Order of work
+
+1. A rehearsal of the same six rails for `180 s`, finished before `20:00` UTC, then swept. The rehearsal is a start check. It is not a benchmark and it is not part of the window.
+2. At `21:20:00` UTC the hour starts. We send a one-line start time in UTC once the workers are in the hour.
+3. At `22:20` UTC submissions stop. We send a one-line stop time in UTC. The sweep waits until `22:40` UTC so the second quiet part is not our consolidation.
+4. After the sweep, working and ephemeral roles are checked back to `0.0000 tKAS`. The mining wallet stays untouched.
+
+The bank for the hour is taken from the largest 80 treasury outputs. Those outputs are consolidated before the rehearsal if they are short of the bank.

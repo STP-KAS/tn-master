@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## Plan for 22 Dec 2026, 21:00–22:40 UTC (not a result)
 
-A quiet / one-fee load / quiet window. Six rails at `200 sompi/g` for one hour, with ordinary payments from a wallet that is not ours. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-22-quiet-load-quiet.md).
+A quiet / one-fee load / quiet window. Six rails at `200 sompi/g` for one hour. We send about five ordinary payments in each part. The clock times are the start and the stop. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-22-quiet-load-quiet.md).
 
 ## Phase 7 scale, 22 Dec 2026 (run with Grok Build)
 

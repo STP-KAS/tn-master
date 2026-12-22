@@ -237,13 +237,31 @@ All Phase 6 runs above were executed with **Grok Bot**. This next step is kept t
 ### Grok Build prompt
 
 ```text
-Context: STP-KAS/tn-master, Kaspa Testnet-10 (TN10) only. Our Phase 6 runs (Grok Bot) held
-~1,205 tx/s of our own mined txs at ~82-84% of the 5.0M g/s mass ceiling for 3 hours across
-7 rails (p2pk, bulk_32kb, argent, ksd_swap, tictactoe, ksd_mint, agenc). Phase 7 adds
-composable inter-covenant communication (ICC) on top. Start with simulation; do not broadcast
-until the simulation results are reviewed.
+Context: STP-KAS/tn-master, Kaspa Testnet-10 (TN10) only. Our Phase 6 runs (executed with
+Grok Bot) held ~1,205 tx/s of our own mined txs (~1,222 tx/s total) at ~82-84% of the
+5.0M g/s mass ceiling for 3 hours across 7 rails (p2pk, bulk_32kb, argent, ksd_swap,
+tictactoe, ksd_mint, agenc). You are taking over with Grok Build. Do NOT broadcast anything
+to TN10 until Gates 1 and 2 below are complete and reviewed.
 
-Pinned sources:
+Mandatory Gate 1 — Full Repo & Testing Review:
+- Read all of STP-KAS/tn-master in detail before planning or running anything:
+  README.md, FINDINGS.md, docs/ playbooks, and history-of-runs/ (especially the full
+  Phase 6A/6B/6C report and the Phase 7A low-load ICC smoke baselines above).
+- Audit our methodology, mass/fee math, latency sampling, and host health findings
+  (including the Phase 6C kaspad working-set growth curve: 4.8 -> 9.3 GB, tapering
+  +3.67 / +0.50 / +0.35 GB across hours 1-3).
+- Volunteer honest pushback on any gap, assumption, or measurement weakness you find.
+
+Mandatory Gate 2 — Re-simulate Everything We Have Done First:
+- Before starting Phase 7, re-simulate our Phase 6A-6C workloads (per-rail mass/s,
+  estimated vs fee-derived mass, mempool/queueing behavior, R2 external burst recovery,
+  and 3-hour hold stability) and our Phase 7A low-load ICC baselines (N = 4, 8, 16, 18)
+  locally using kaspa-txscript 2.3.0 and a queueing/mempool model.
+- Compare your simulated numbers against our recorded Evidence A numbers and report any
+  discrepancy clearly.
+- Proceed to Phase 7 ONLY after Gate 1 and Gate 2 check out and are reviewed.
+
+Pinned sources for Phase 7:
 - argent-lang/argent, branch exp @ 918d72fefd2516ba330c8ea0f4306f47cd8872ec
   (dynamic dispatch, P2SH dispatch, open lineage). Builds against crates.io kaspa-* 2.3.0.
 - Guide: https://gistpreview.github.io/?2217417836750b297431a765492368f3
@@ -252,7 +270,7 @@ Pinned sources:
   experiments/zk-dispatch @ fce0458c) needs draft BLAKE2s/QM31 opcodes on a patched
   rusty-kaspa fork (8923e2f1) and waits for the PQ hard fork. It is OUT of scope on v2.3.0.
 
-Experiments:
+Phase 7 Experiments (after Gates 1 and 2):
 1. Dynamic dispatch: contention vs sharding.
    - Model callers dispatching to a shared 1-UTXO fee service vs N sharded service lanes
      (N = 1, 2, 4, 8, 16). Estimate the per-lane chaining ceiling at 10 BPS and how
@@ -265,25 +283,33 @@ Experiments:
    - Leaf checks use v2.3.0-legal blake2b/blake3 only. Label this everywhere as
      "Stwo-style DAG orchestration with hash-based leaf checks", NEVER as STARK verification.
    - Benchmark N = 4, 8, 16, 18 against v2.3.0 script-size, sigscript and KIP-9 mass limits
-     (Fork mass grows ~linearly with N; check headroom). Model end-to-end tree latency and
-     straggler tail (slowest leaf) under ~75-80% mixed-rail congestion.
+     (Fork mass grows ~linearly with N, ~152k at N=18; Join sigscript is 9,447 B at N=18;
+     check headroom). Model end-to-end tree latency and straggler tail (slowest leaf)
+     under ~75-80% mixed-rail congestion.
 3. Open-lineage live migrations: repeated VaultV1 -> VaultV2 -> VaultV3 migrations,
    preserving covenant ID, under mixed-rail congestion. Measure migration latency and
    any state-continuity failures.
 
-Method:
-- Step 1: local VM simulation with kaspa-txscript 2.3.0 + a queueing/mempool model fed by
-  our Phase 6C per-rail mass and latency data. Report predicted tx/s, mass/s, p50/p95.
-- Step 2 (only after review): small TN10 confirmation, then a paced run on top of the
-  Phase 6 background rails, with tripwires (free RAM, disk, mempool, rejects).
-
-Guardrails:
-- TN10 only, never mainnet. Mining stays modest (CPU only).
-- Local VM simulation first, before any broadcast.
-- Mined counts only via Evidence A: our local kaspad v2.3.0, getVirtualChainFromBlock over
-  the run window. Never count submit acceptance or third-party explorers.
-- Sweep every working/ephemeral wallet back to treasury, verified at 0.0000 tKAS.
-- Repo sanitization: no hostnames, user names, IPs, ports, testnet addresses, covenant
-  IDs, txids or secrets in git. State clearly that the work was done with Grok Build.
-- Plain, modest "us/our" tone; "runs" and "rails"; "families" only for covenant families.
+Execution & Standardized Logging Rules (match our existing conventions):
+- Attribution: state clearly in every report and log that the work was run with Grok Build
+  (distinct from earlier Grok Bot runs).
+- Repo layout: place new run reports in history-of-runs/ (keep history/storms/ untouched
+  for link stability), playbooks in docs/, add the next finding (Finding 260+) in
+  FINDINGS.md, update history-of-runs/README.md and README.md, and append a single
+  receipt line to STP-KAS/kaspa-master-file/RECEIPTS.md only (never the Now board).
+- Wording & time: plain, modest "us/our" tone (never "you/your"); use "runs" (never
+  "storms") and "rails" for simultaneous workloads ("families" only for covenant families);
+  report times in local Brussels time without a CET label; state host OS and note the
+  mini PC as "online, not participating" when applicable.
+- Evidence A: TN10 only, never mainnet; modest CPU mining only. Never claim a live tx/s
+  target from local submitTransaction acceptance or third-party explorers — count actual
+  mined non-coinbase txs from our own local kaspad v2.3.0 via getVirtualChainFromBlock
+  over the run window.
+- Safety & sweep: enforce host tripwires (free RAM, disk headroom, kaspad working set,
+  mempool, rejects) before and during any live run. Sweep every working/ephemeral wallet
+  back to working treasury, verified at 0.0000 tKAS, and leave the desk mining wallet
+  untouched.
+- Git hygiene: always git pull --rebase (never force-push). Never touch
+  ADVICE-TO-DEVELOPERS.md, DISCLAIMER.md, credits/, or pushback-review/, and never add review-closure markers. Keep git completely sanitized: zero hostnames, user names, IPs, ports,
+  testnet addresses, covenant IDs, 64-hex txids, or secrets.
 ```

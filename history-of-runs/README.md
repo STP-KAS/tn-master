@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## Plan for 23 Dec 2026, 03:00–06:00 UTC (not a result)
 
-The same six rails as the 22 Dec hour (bulk, argent, ksd_swap, tictactoe, ksd_mint, agenc), about `100,000` of those transactions at five fee rates (`100`, `200`, `500`, `1,000`, `2,000` sompi/g), in short rounds with a quiet break between them, and more than that when the treasury left after the 22 Dec window allows it. The five ordinary payments stay on the 22 Dec test. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-23-fee-competition.md).
+The same six rails as the 22 Dec hour (bulk, argent, ksd_swap, tictactoe, ksd_mint, agenc) at one fee (`200` sompi/g). On top of those rails, about `100,000` payments at five fee rates (`100`, `200`, `500`, `1,000`, `2,000` sompi/g), in short rounds with a quiet break between them. The five ordinary payments stay on the 22 Dec test. No new ceiling. Findings 256–262 stay as published. [Plan](../docs/2026-12-23-fee-competition.md).
 
 ## Plan for 22 Dec 2026, 21:00–22:40 UTC (not a result)
 

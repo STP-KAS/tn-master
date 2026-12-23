@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## Fee rounds on the six rails, 23 Dec 2026 (run with Grok Build)
 
-Five short rounds of the same six rails as the 22 Dec hour, at `200 sompi/g`. On top, `108,023` payments at five fee rates. The five rail clocks mined `794,002` non-coinbase. That sum is not a rate, and it is not a new ceiling. Findings 256–263 stay as published. [Result](2026-12-23-v230-fee-rounds.md). Finding 264.
+Five short rounds of the same six rails as the 22 Dec hour, at `200 sompi/g`. On top, `108,023` payments at five fee rates. The five rail clocks mined `794,002` non-coinbase. That sum is not a rate, and it is not a new ceiling. The window closed at `06:00` UTC. The payer returned at `06:22` UTC. Findings 256–263 stay as published. [Result](2026-12-23-v230-fee-rounds.md). Finding 264.
 
 ## Quiet / one-fee hour, 22 Dec 2026 (run with Grok Build)
 

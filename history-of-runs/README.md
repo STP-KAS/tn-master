@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Scale rails plus a thin sender, 23 Dec 2026 (run with Grok Build)
+
+Ninety minutes of the Finding 265 rail set (`48 / 800 / 800 / 800 / 36 / 24` at `200 sompi/g`) plus a thin ordinary sender (`500` lanes, fee rate `82`). Mined non-coinbase `5,029,320` (`931.36 tx/s`); ours `824.08 tx/s` (`755.76` six rails + `68.32` sender). Estimated mass `3.497M g/s` (`69.94%`). A `2,000 tx/s` cheap sender does not fit beside that rail mass. Not a new ceiling. Findings 256–265 stay as published. [Result](2026-12-23-v230-flood-hold.md). Finding 266.
+
 ## Six-rail scale hold, 23 Dec 2026 (run with Grok Build)
 
 Ninety minutes of the same six rails as the 22 Dec hour, at a higher lane count, `200 sompi/g`, and no payments on top. Mined non-coinbase `4,354,688` (`806.30 tx/s`); ours `790.66 tx/s`. Estimated mass `3.462M g/s` (`69.24%`). Agenc, mint, and bulk stopped as their slots ran out. Swap and tictactoe were still mining at minute 90. Not a new ceiling. Findings 256–264 stay as published. [Result](2026-12-23-v230-scale-hold.md). Finding 265.

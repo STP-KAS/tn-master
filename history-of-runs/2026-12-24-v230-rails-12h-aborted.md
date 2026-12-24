@@ -21,7 +21,7 @@ Rails only, at 80 percent of the Finding 265 lane counts. No ordinary sender. `p
 | ksd_mint | `29` | `4200` | `200 sompi/g` |
 | agenc | `19` | `14000` | `200 sompi/g` |
 
-Start `2026-12-23 23:57:55` Brussels. Last completed minute `2026-12-24 06:53:55` Brussels (minute `416` of `720`, `24,960 s`). The desk process aborted at `06:54:52` Brussels.
+Start `2026-12-23 23:57:55` Brussels. Last completed minute `2026-12-24 06:53:55` Brussels (minute `416` of `720`, `24,960 s`). The desk process aborted at `06:54:52.340` Brussels.
 
 At that last minute the desk node had mined `14,183,020` non-coinbase. The six rails had mined bulk `407,881`, argent `7,786,466`, ksd_swap `2,477,151`, tictactoe `2,726,003`, ksd_mint `107,933`, agenc `236,223`. All six were still mining. `0` P2PK from this clock. Peak mempool on the checkpoint `6,255`. Minute `416` mempool `6,041`, synced, estimated mass `60.84%` of `5.0M`, free RAM `4.59 GB`, `C:` `250.35 GB`, working set `13,401 MB`. The host tripwire did not fire.
 
@@ -31,13 +31,13 @@ For about seven hours the mempool sat near `2,000`. Minute `413` (`06:50`) was s
 
 We wanted one long rails-only clock at that lane count, to see whether the shape would hold for twelve hours. It did not finish.
 
-Both of our `v2.3.0` processes stopped on the same software check, about one minute apart. The link was checked from our side. It was up. This was not an internet outage.
+Both of our `v2.3.0` processes stopped on the same software check. The desk log is `06:54:52.340` Brussels. The Mini reports `06:55:11.586` Brussels, `19.2` seconds later, so the Mini was still up after our process had stopped. The link was checked from our side. It was up. This was not an internet outage.
 
 We do not know why the byte counter was still over the cap after the node had evicted transactions to make room. That is the open part. We are not calling it a hardware fault. The same rails were started again later the same morning so we can see whether the stop returns. That repeat is not in these numbers.
 
 ## How
 
-The desk log line, `06:54:52` Brussels:
+The desk log line, `06:54:52.340` Brussels:
 
 `Transactions in mempool: 5974, max: 1000000, mempool bytes size: 1000056112, max: 1000000000`
 
@@ -45,7 +45,7 @@ The count was about `6,000`. The count limit is `1,000,000`. The byte estimate w
 
 From `06:52:35` the desk log shows lower-fee transactions being evicted for higher-fee ones, every 10 seconds, through `06:54:45`. One of those intervals evicted `915`, the next `700`. The assert was seven seconds after the last of those lines. Peer inflow had risen to about `100 tx/s` on top of our submits while inclusion slowed, then inclusion came back while the evictions continued. The estimate stayed on the `1 GB` line. That `1 GB` is the mempool's own memory estimate (the transaction, its scripts, its payload, and the UTXO entries it holds). It is a separate number from the `13.4 GB` working set.
 
-The Mini's own session reported the second abort. We did not read that machine's log file ourselves. It reported `kaspad v2.3.0` aborting at `06:55` in the same file. The estimate was `400,083,566` bytes against a cap of `400,000,000`, over by `83,566` bytes. A burst of about `530` higher-fee transactions per second was arriving, and that node was evicting cheaper ones. The process stopped. The miner then lost its socket. The report says the database was left intact, and that this was not a Windows shutdown. The reported cap is exactly `0.4` times the default `1 GB`. In this source the mempool byte cap is that default times `ram-scale`, and a scale above `1` does not raise the cap. We did not read the Mini's command line.
+The Mini's own session reported the second abort. Asked for the exact stop, it reports `06:55:11.586` Brussels. We did not read that machine's log file ourselves. It reported `kaspad v2.3.0` aborting in the same file. The estimate was `400,083,566` bytes against a cap of `400,000,000`, over by `83,566` bytes. A burst of about `530` higher-fee transactions per second was arriving, and that node was evicting cheaper ones. The process stopped. The miner then lost its socket. The report says the database was left intact, and that this was not a Windows shutdown. The reported cap is exactly `0.4` times the default `1 GB`. In this source the mempool byte cap is that default times `ram-scale`, and a scale above `1` does not raise the cap. We did not read the Mini's command line.
 
 The same assert and the same default cap are in the `v2.1.0` source. Four public TN10 nodes were on `v2.1.0` through our sampler, which itself stopped at `02:37` Brussels, about four hours before the abort. We do not have their mempools at `06:54`. Asked again after the abort, all four answered, still on `v2.1.0`, synced, with mempools between `0` and `23`. That does not show whether one of them restarted inside the gap.
 

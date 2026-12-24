@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## 12-hour rails restarted, with a low extra rail, 24 Dec 2026 (run with Grok Build)
 
-The same 80 percent rails as the aborted clock (`38 / 640 / 640 / 640 / 29 / 19`, `200 sompi/g`, `pipe = 1`, `43,200 s`). Start `08:29:54` Brussels. End `20:29:54` Brussels. The clock is the stop. At `09:28` a low extra rail was added beside them: `2` flood, `1` swap, `1` mint analog, also `200 sompi/g` and `pipe = 1`. That is a small slice of the kaspa-ots-note load, not a replay of it. The clock was still open at minute `336`. Not a result and not a new ceiling. Findings 256–268 stay as published. [Start](2026-12-24-v230-rails-12h-restart.md). Finding 269.
+The same 80 percent rails as the aborted clock (`38 / 640 / 640 / 640 / 29 / 19`, `200 sompi/g`, `pipe = 1`, `43,200 s`). Start `08:29:54` Brussels. End `20:29:54` Brussels. The clock is the stop. At `09:28` a low extra rail was added beside them: `2` flood, `1` swap, `1` mint analog, also `200 sompi/g` and `pipe = 1`. That is a small slice of the kaspa-ots-note load, not a replay of it. The clock was still open at minute `336`. An estimate at minute `346`, not a count: if that pace held to `20:29:54`, about `24,510,000` non-coinbase, about `23,760,000` on the six rails. The byte assert can still stop the clock. Not a rate we keep. Not a result and not a new ceiling. Findings 256–268 stay as published. [Start](2026-12-24-v230-rails-12h-restart.md). Finding 269.
 
 ## Mini node watch, 24 Dec 2026
 

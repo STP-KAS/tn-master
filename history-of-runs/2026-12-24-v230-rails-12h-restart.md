@@ -56,3 +56,15 @@ Logged at `14:06` Brussels, minute `336` of `720`. The clock was still running. 
 The extra rail was still submitting: flood `15,680` accepts, swap `7,780`, mint `1,134`, `70` folds, `0` rejects on that sender. Those are submits, not a mined rate, and they are not part of the six-rail count.
 
 No sweep yet. The mining wallet stays untouched. Covenant outputs are not mass-closed. Transaction ids stay off this repo. When the clock finishes, the finish is a later page. This one is the start.
+
+## Estimate
+
+Read at minute `346` of `720` (`20,760 s` in). The clock is still open. This section is a stretch of that open count. It is not the finish, not Evidence A, and not a rate we keep.
+
+If the desk stays up, the clock stops at `20:29:54` Brussels. The low extra rail uses that same stop.
+
+The mined count at minute `346`, stretched across the full `43,200 s`, rounds to about `24,510,000` non-coinbase on our desk node. About `23,760,000` of that is the six rails. The stretch assumes this pace holds and nothing else changes. The real count is written after the clock, from `getVirtualChainFromBlock`. The 3-hour hold at `1,222.23 tx/s` stays.
+
+The stretch holds only if the clock reaches the timer. The morning clock stopped at minute `416` on the mempool byte assert. The same check can stop this process before `20:29:54`. The Mini's smaller cap can trip sooner. At minute `346` the pool was still near `2,000`, the peak on this clock was still `2,160`, the tripwire had not fired, and all six rails were still mining. That is the shape carried forward. It is not a promise the assert stays quiet.
+
+The extra rail's mint analog had already stopped for lack of an output. Flood and swap were still submitting. Those submits are not in the six-rail figure, and this estimate does not project them.

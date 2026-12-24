@@ -251,7 +251,7 @@ cat "$TMPD/stock.log"
 
 STOCK_OK=0
 if [ "$STOCK_RC" -ne 0 ] \
-   && grep -q 'panicked at mining/src/mempool/validate_and_insert_transaction.rs:123:13' "$TMPD/stock.log" \
+   && grep -q 'validate_and_insert_transaction.rs:123:13' "$TMPD/stock.log" \
    && grep -q 'mempool bytes size: 1028, max: 514' "$TMPD/stock.log"; then
   STOCK_OK=1
 fi

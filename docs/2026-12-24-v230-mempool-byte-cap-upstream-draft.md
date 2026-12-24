@@ -6,9 +6,19 @@
 
 ---
 
+## Existing upstream PR (`kaspanet/rusty-kaspa#1150`)
+
+After drafting this note, an independent read-only audit pointed out that **`kaspanet/rusty-kaspa` PR [#1150](https://github.com/kaspanet/rusty-kaspa/pull/1150)** (*"mempool: remove orphan copy on tx pool insert"*, by `atharaldsen`, opened 14 Oct 2026, updated 19 Dec 2026, still open and unmerged) already addresses this exact dual-membership mechanism with a smaller, cleaner upstream fix:
+
+- 4 lines in `mining/src/mempool/validate_and_insert_transaction.rs` (unconditionally calling `self.orphan_pool.remove_orphan(&transaction_id, false, TxRemovalReason::Unorphaned, "")?` before `add_transaction`, without changing `remove_transaction.rs` or `TxRemovalReason`), plus
+- an owner check in `mining/src/mempool/model/utxo_set.rs` (`MempoolOutpointSpenders::remove_transaction`) so removing a stale spender cannot unindex a current owner, plus
+- three regression tests in `mining/src/manager_tests.rs`.
+
+**How this TN10 note adds to PR #1150:** PR #1150's test and earlier reference focus on the transaction-**count** side of the assert (`maximum_transaction_count`). Our 24 Dec 2026 TN10 runs hit the exact same assert (`validate_and_insert_transaction.rs:123:13`) on the **byte-cap** side (`mempool_size_limit`) on both our desk node (`1,000,000,000 B` cap, twice) and our P2P-only Mini PC node (`400,000,000 B` cap, `0` RPC inflow). Maintainers should prefer PR #1150 over the 3-file patch sketch below; the value here is field evidence on `v2.3.0` (`2607c46`) under byte-cap pressure.
+
 ## Summary and scope
 
-Under sustained mempool byte-cap pressure, `kaspad` can hit the fatal `assert!` in `mining/src/mempool/validate_and_insert_transaction.rs:123` and stop. The cause we found is that one transaction can sit in **both** `orphan_pool` and `transaction_pool` at the same time. When byte-cap eviction (`MakingRoom`) picks that transaction, `remove_transaction` removes only the orphan copy and returns early, so the transaction pool stays over `mempool_size_limit`.
+Under sustained mempool byte-cap pressure, `kaspad` can hit the fatal `assert!` in `mining/src/mempool/validate_and_insert_transaction.rs:123` and stop — not on every byte-cap burst (eviction succeeded for 1–2 minutes before each abort), but when `MakingRoom` eviction picks a ready transaction that still has a stale copy in `orphan_pool`. Because `remove_transaction` removes only the orphan copy and returns early, the transaction pool stays over `mempool_size_limit`. For the live TN10 aborts, the logs do not name the individual evicted txid, so our claim is **same assert, same magnitude, mechanism reproduced**.
 
 - **Scope:** node availability only. We make no consensus claim and no vulnerability claim.
 - **Observed on 24 Dec 2026 (TN10, Windows 11 Pro hosts):** our desk node on `kaspad v2.3.0` (default `--ram-scale=1.0`, `1,000,000,000` B cap) at `06:54:52` and again at `18:27:54`; our Mini PC node, also `kaspad v2.3.0` (`--ram-scale=0.4`, `400,000,000` B cap), at `06:55:11`, `19.2 s` after the desk. The Mini PC received **no** transactions via RPC (`in: 0 via RPC`), so ordinary P2P relay is enough to reach it.

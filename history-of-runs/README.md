@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Root-cause investigation: `kaspad v2.3.0` mempool byte-cap panic, 24 Dec 2026 (run with Grok Bot)
+
+Root-cause analysis, deterministic reproduction, and sandbox fix verification for the `validate_and_insert_transaction.rs:123` panic that stopped Findings 267–270. Two interacting defects in `kaspa-mining` (also still on upstream `master`) allow a transaction to exist in both `orphan_pool` and `transaction_pool` at once, causing `remove_transaction` during `MakingRoom` eviction to return early on the `orphan_pool` branch without freeing `transaction_pool` bytes. Reproduced deterministically on unmodified `v2.3.0` and verified a 3-file candidate patch (`53 / 53` `kaspa-mining` tests passing in our Linux sandbox). No changes applied to desk or Mini nodes yet. [Investigation](2026-12-24-v230-mempool-byte-cap-investigation.md).
+
 ## Repeat 12-hour rails aborted at minute 597, 24 Dec 2026 (run with Grok Build)
 
 The Finding 269 clock stopped at `18:27:54.969` Brussels, minute `597` of `720`. Same desk mempool byte check as the morning. The printed line includes the transaction being added: count `6,057` against `1,000,000`, estimate `1,000,143,961` against `1,000,000,000` (over by `143,961` bytes). The make-room-or-reject step did neither. The operator checked: the Mini had no outage. Partial count is not a rate. Not a new ceiling. [Abort](2026-12-24-v230-rails-12h-repeat-abort.md). Finding 270.

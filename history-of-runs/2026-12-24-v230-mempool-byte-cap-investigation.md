@@ -6,6 +6,8 @@ This page records our root-cause investigation, deterministic reproduction, and 
 
 Run with **Grok Bot** (distinct from Grok Build, which ran Findings 267–270) across our Linux sandbox, our Windows 11 Pro desk host (24-thread Intel i7, 31.7 GB RAM, read-only inspection only), and our Windows 11 Pro Mini PC (AMD Ryzen 5 5500U, 11.89 GB RAM, read-only inspection only). No node binaries, configs, scripts, or data directories were modified on either Windows host, and no transactions were broadcast.
 
+Upstream issue and patch draft (prepared with Grok Bot, draft only, not opened on `kaspanet/rusty-kaspa`): [docs/2026-12-24-v230-mempool-byte-cap-upstream-draft.md](../docs/2026-12-24-v230-mempool-byte-cap-upstream-draft.md).
+
 ---
 
 ## Summary of findings

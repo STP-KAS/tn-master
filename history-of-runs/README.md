@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## 12-hour rails restarted, with a low extra rail, 24 Dec 2026 (run with Grok Build)
+
+The same 80 percent rails as the aborted clock (`38 / 640 / 640 / 640 / 29 / 19`, `200 sompi/g`, `pipe = 1`, `43,200 s`). Start `08:29:54` Brussels. At `09:28` a low extra rail was added beside them: `2` flood, `1` swap, `1` mint analog, also `200 sompi/g` and `pipe = 1`. That is a small slice of the kaspa-ots-note load, not a replay of it. The clock was still open at minute `336`. Not a result and not a new ceiling. Findings 256–268 stay as published. [Start](2026-12-24-v230-rails-12h-restart.md). Finding 269.
+
 ## Mini node watch, 24 Dec 2026
 
 The Mini `v2.3.0` node and its 7-thread miner, watched after the 06:55:11.586 abort. If either process is gone, the same private pruned node is started again on the existing datadir and the miner is started again. Each move is a row. Not a new result. [Log](2026-12-24-mini-watch.md).

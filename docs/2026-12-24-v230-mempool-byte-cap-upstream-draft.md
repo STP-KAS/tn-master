@@ -228,6 +228,13 @@ test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 This is only one possible approach. If maintainers would rather reject the second arrival in `validate_transaction_not_duplicate` when the transaction is already in `orphan_pool` (for example with `RejectDuplicateOrphan`, which `manager.rs` already has a match arm for), instead of or in addition to this, that is of course fine. We are happy to adjust the test to whatever approach is preferred. No reply needed; we are sharing this in case it is useful.
 
+## Follow-up validation
+
+- **Standalone repro script** (available now): [2026-12-24-v230-mempool-byte-cap-repro.sh](2026-12-24-v230-mempool-byte-cap-repro.sh). Needs only `git` and Rust `1.95+`; it clones `v2.3.0`, adds the unit test, shows the panic on stock `v2.3.0`, and with `--apply-patch` applies the 3-file patch and runs the full `kaspa-mining` library suite.
+- **Patched `v2.3.0` mixed-workload validation run, live log** (in progress, targeting within a few hours): [2026-12-24-v230-patched-mempool-validation-run.md](../history-of-runs/2026-12-24-v230-patched-mempool-validation-run.md). A separate patched binary on our Windows 11 Pro desk host, with stock `kaspad v2.3.0` left untouched. No results yet.
+
+Maintainers are welcome to follow along live if they want. No reply needed.
+
 ---
 
 Full investigation log with the timeline, node details and other options we considered: [history-of-runs/2026-12-24-v230-mempool-byte-cap-investigation.md](../history-of-runs/2026-12-24-v230-mempool-byte-cap-investigation.md).

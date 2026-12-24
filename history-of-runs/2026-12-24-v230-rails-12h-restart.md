@@ -21,7 +21,7 @@ The same rails as the aborted clock, at 80 percent of the Finding 265 lane count
 | ksd_mint | `29` | `4200` | `200 sompi/g` |
 | agenc | `19` | `14000` | `200 sompi/g` |
 
-Start `2026-12-24 08:29:54` Brussels. The desk node was already up. We did not start it for this clock.
+Start `2026-12-24 08:29:54` Brussels. End `2026-12-24 20:29:54` Brussels. That is this clock's own `43,200 s`. The clock is the stop. There is no separate message when it ends. The low extra rail uses the same stop. This end time is a timer, not a result. The desk node was already up. We did not start it for this clock.
 
 At `09:28` Brussels a low extra rail was added beside those six. It is the small shape from the kaspa-ots-note load we already held for 30 minutes on this node: a 1-in-1-out flood, a 2-in-2-out swap, and a 1-in-2-out mint analog. The classroom till stays off. This rail is not one of the six, and its submits are not in the six-rail count.
 

@@ -68,3 +68,7 @@ The mined count at minute `346`, stretched across the full `43,200 s`, rounds to
 The stretch holds only if the clock reaches the timer. The morning clock stopped at minute `416` on the mempool byte assert. The same check can stop this process before `20:29:54`. The Mini's smaller cap can trip sooner. At minute `346` the pool was still near `2,000`, the peak on this clock was still `2,160`, the tripwire had not fired, and all six rails were still mining. That is the shape carried forward. It is not a promise the assert stays quiet.
 
 The extra rail's mint analog had already stopped for lack of an output. Flood and swap were still submitting. Those submits are not in the six-rail figure, and this estimate does not project them.
+
+## Stopped
+
+The desk process aborted at `18:27:54.969` Brussels, minute `597`. The record of that stop is Finding 270. This page stays the start. The estimate above is not the finish.

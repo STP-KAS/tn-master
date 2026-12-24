@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Aborted 12-hour rails, and two node aborts, 24 Dec 2026 (run with Grok Build)
+
+One rails-only clock at 80 percent of the Finding 265 lanes (`38 / 640 / 640 / 640 / 29 / 19`, `200 sompi/g`, `pipe = 1`), set for 12 hours. It stopped at minute `416` of `720`. The desk `v2.3.0` process aborted at `06:54:52` Brussels on the mempool byte check (`1,000,056,112` against `1,000,000,000`). The Mini's `v2.3.0` node aborted at `06:55` on the same check (`400,083,566` against `400,000,000`). The link was checked and was up. We do not know why the byte counter stayed over after eviction. Not a result and not a new ceiling. Findings 256–266 stay as published. [Record](2026-12-24-v230-rails-12h-aborted.md). Findings 267 and 268.
+
 ## Scale rails plus a thin sender, 23 Dec 2026 (run with Grok Build)
 
 Ninety minutes of the Finding 265 rail set (`48 / 800 / 800 / 800 / 36 / 24` at `200 sompi/g`) plus a thin ordinary sender (`500` lanes, fee rate `82`). Mined non-coinbase `5,029,320` (`931.36 tx/s`); ours `824.08 tx/s` (`755.76` six rails + `68.32` sender). Estimated mass `3.497M g/s` (`69.94%`). A `2,000 tx/s` cheap sender does not fit beside that rail mass. Not a new ceiling. Findings 256–265 stay as published. [Result](2026-12-23-v230-flood-hold.md). Finding 266.

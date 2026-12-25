@@ -16,6 +16,7 @@ Commits in `kaspa-ots-note`:
 | 2 | 5–8 | 33–36 | [`cf5c618`](https://github.com/STP-KAS/kaspa-ots-note/commit/cf5c61813bd507653a17a16062dbe25f78a6dec9) |
 | 3 | 9–10 | 37–38 | [`f579f30`](https://github.com/STP-KAS/kaspa-ots-note/commit/f579f3020809edc3c58f6091d622f29b0361f3b4) |
 | 4 | 11–12 | 39–40 | [`e1e7832`](https://github.com/STP-KAS/kaspa-ots-note/commit/e1e783292a4eeb22dd9bf782ac532dade44060f0) |
+| 5 | 13–14 | 41–42 | [`a1c5d9b`](https://github.com/STP-KAS/kaspa-ots-note/commit/a1c5d9b86a36b1da97f8ecba9519c865420d3374) (repricing patch proof-of-fix + 94 B hybrid vault) |
 | archive | harness + raw logs | — | [`bd1f71c`](https://github.com/STP-KAS/kaspa-ots-note/commit/bd1f71cf0627518fe0c9fd6980159d1705932229) ([harness](https://github.com/STP-KAS/kaspa-ots-note/tree/main/sim/wots-c-study), [logs](https://github.com/STP-KAS/kaspa-ots-note/tree/main/attempts/2026-12-25/logs)) |
 
 ## Reasoning, in the order it was built
@@ -31,6 +32,9 @@ Commits in `kaspa-ots-note`:
 9. **Mempool to template.** Live TN14 admitted 400 honest `OpWotsC` transactions at 2,740.9 tx/s and packed 126 per block; `Sha2_128s` packed 30 per block and `Shake128f` 14 per block.
 
 These are measurements on one 8-core Linux host and one isolated node. They are not a TN10 result and not an upstream report. No issue, pull request or comment was opened on `kaspanet/rusty-kaspa`.
+
+10. **Local per-set `OpSphincs` repricing proof-of-fix (Pass 13, Finding 41).** Replacing flat `200,000` units with per-set `script_units()` (`420k` `Sha2_128s` to `6.24M` `Shake256f`; 161/161 `kaspa-txscript` tests) in an isolated worktree caused live patched TN14 `kaspad` to reject the old 196-check `Shake192f` block (`Reject(BlockInvalid)`), dropped worst-case 1-input latency from **750.00 ms to 31.91 ms (23.5×)**, restored the 25-block `Shake192f` burst from **1.33 BPS to 31.37 BPS (+0.00 s lag, 153.6 MB RSS)**, and kept **8 of 12** sets at zero honest-capacity loss. Saved as a local research prototype only.
+11. **94-byte Hybrid PQ Covenant Vault on stock TN14 (Pass 14, Finding 42).** On unmodified `e5fdb3e5`, an `OP_IF` (`OpWotsC` fast-path, 118 txs/block) / `OP_ELSE` (stateless `OpSphincs` `Sha2_128s` recovery, 30 txs/block) P2SH vault fits in **94 bytes** (+40 B over Pass 4's pure-`OpWotsC` vault, 75.2× smaller than KOC2). Confirmed live across 3 fast hops (`20 -> 14.98 -> 9.96 -> 4.94 tKAS`), 4 live mempool rejections, and a Branch-2 recovery sweep (`4.89 tKAS`), removing the WOTS+C key-reuse cliff after crashes or 10-BPS DAG races.
 
 ## Checklist and gotchas for future TN10/TN14 PQ tests
 

@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## TN14 `pq` study of `OpWotsC` and `OpSphincs`, 25 Dec 2026 (cross-log, not a TN10 run)
 
-An isolated local Testnet-14 (`pq`, `e5fdb3e5`) study logged in `kaspa-ots-note` (Passes 1–12, Findings 29–40). `OpWotsC` stayed inside the 100 ms budget; flat-priced 1-input `OpSphincs` blocks reached 750.00 ms on live `kaspad`, and a 25-block `Shake192f` burst sustained 1.33 BPS. No TN10 node took part. Not a TN10 result and not a new ceiling. [Note](2026-12-25-tn14-pq-wots-sphincs-study.md).
+An isolated local Testnet-14 (`pq`, `e5fdb3e5`) study logged in `kaspa-ots-note` (Passes 1–14, Findings 29–42). `OpWotsC` stayed inside the 100 ms budget; flat-priced 1-input `OpSphincs` blocks reached 750.00 ms (1.33 BPS burst), a local per-set repricing prototype brought `Shake192f` to 31.91 ms (31.37 BPS, 0.00 s lag), and a 94-byte Hybrid PQ Covenant Vault (`OpWotsC` fast-path + stateless `OpSphincs` `Sha2_128s` recovery) confirmed live on stock TN14. No TN10 node took part. Not a TN10 result and not a new ceiling. [Note](2026-12-25-tn14-pq-wots-sphincs-study.md).
 
 ## Root-cause investigation: `kaspad v2.3.0` mempool byte-cap panic, 24 Dec 2026 (run with Grok Bot)
 

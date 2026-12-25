@@ -10,3 +10,4 @@ The Mini TN10 `kaspad v2.3.0` and its 7-thread miner. If either process is gone,
 | 2026-12-24 19:19:45 | The 10-hour watch loop reached its time limit. The node and the 7-thread miner had stayed up since 08:10:25, so neither was restarted. The watch loop was started again. |
 | 2026-12-25 05:19:50 | The 10-hour watch loop reached its time limit again. The node and the 7-thread miner had stayed up since 08:10:25 on 24 Dec, so neither was restarted. The watch loop was started again. |
 | 2026-12-25 15:20:10 | The 10-hour watch loop reached its time limit again. The node and the 7-thread miner had stayed up since 08:10:25 on 24 Dec, so neither was restarted. The watch loop was started again. |
+| 2026-12-25 16:07:00 | Stopped the Mini v2.3.0 node and its 7-thread miner on request. Disabled scheduled tasks stp-mini-counter-f1106, tn10-mini-prerun-2026-11-11, and tn10-mini-runner-2026-11-10. Stopped the watch so it would not start them again. |

@@ -113,3 +113,7 @@ These runs were executed with **Grok Bot** (distinct from Grok Build). All times
 2. **All 5 SilverScript covenant families work cleanly on TN14 `v2.3.0-tn14.1`:** `argent`, `ksd_swap`, `tictactoe`, `ksd_mint`, and `agenc` confirmed `17,333` covenant transactions across Stages 3A and 3B with `0` errors alongside `193.438 MB` of 32 KB / 64 KB payloads and a `2.9x` live fee-auction surge.
 3. **Pure zero-ECDSA PQ `OpBlake2s` chaining works at scale on TN14:** `9,404` pure PQ-to-PQ spends (including `1,948` x 32 KB PQ bulk payloads = `60.875 MB`) confirmed in `63.13 s` with `0` rejections and `0` red blocks.
 4. **No external TN10 dApp backends required:** All workloads ran as pure on-chain L1 rails directly against our TN14 nodes; TN10-only external web indexers/dApp backends are not yet live on TN14 and were not used.
+
+## Campaign Halt Note
+
+- **2026-12-25 17:56** — Halted further TN14 stress runs: *"People are syncing, let's not interrupt that."* All stress generators are stopped; our Desk and Mini TN14 nodes remain online and synced.

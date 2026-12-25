@@ -70,3 +70,20 @@ These are measurements on one 8-core Linux host and one isolated node. They are 
   - `OpSigHash` (`0xdc`): Sole remaining live 10-BPS consensus CPU DoS on `045eb46a` (`347.39 ms` / `2.87 BPS` burst); local 86-line cache+pricing patch closes it completely (`9.69 ms` / `100.62 BPS`, `0.00 s` lag).
   - Remaining covenant, hash, and stack-memory opcodes (`OpBlake3`, `OpSHA256`, `OpCat`, `OpDup`, `OpTx*Substr`): All safe (`3.57–15.96 ms` live p50, bounded RSS).
   - Mempool hardening recommendation: Add a short-TTL invalid-txid rejection cache / per-peer invalid-PQ CPU limiter for `22.8 ms` unbilled invalid-`OpSphincs` submissions, and align `p2sh_sig_scanner` for `OpSigHash`.
+
+---
+
+## Waves 9–11 — QuHash audit on `pq` `2833a3d` (Passes 21–26, Findings 49–54)
+
+Isolated loopback TN14 only. No TN10 node, miner or wallet took part.
+
+Commits after `045eb46a`: `ecc77c8b` #1208, `b8461100` #1209, `09e0976b` #1210, `08c68625` #1211, `2833a3dd` #1207. HEAD `2833a3ddf6eae9031b932ecfd3f51c5a0765f375`.
+
+- **Pass 21:** 111,500 in-process QuHash cases, 0 panics. Upstream QuHash tests passed.
+- **Pass 22:** Unseeded identity hashing of `Hash384` is 4.83 ms on 100,000 honest keys, matching a seeded mix at 4.82 ms, but 2.74 ms vs 0.07 ms on 4,096 offline-ground colliding UTXO digests (41.1×). Current QuHash maps use SipHash or FoldHash and stayed at 0.27 ms and 0.09 ms on that set.
+- **Pass 23:** 10,000-UTXO build p50 2.80 ms; 60-block churn p50 6.51 ms, 152.04 BPS, +0.00 s lag; sibling conflicts p50 1.79 ms; 25-block combined PQ burst p50 5.52 ms, 178.04 BPS. Second node matched the commitment. 0 disqualified blocks.
+- **Pass 24:** 3 clean restarts and 3 mid-ingestion `SIGKILL` cycles reopened cleanly. Fresh replay matched commitment `18da0096…80f5` at DAA 1148.
+- **Pass 25:** With test `pruning_depth = 200`, Node A passed two pruning-point moves. Normal sync and one IBD interrupted after headers-proof start both matched pruning-point QuHash `9aead7b7…02bb` and tip QuHash `009fd1b4…8138`.
+- **Pass 26:** `OpSigHash` remains uncached on `2833a3d`. Local negative cache cut an exact invalid `Shake192f` repeat from 22.33 ms to 3.18 ms. A flood that changes `lock_time` stayed about 22.6–22.9 ms/tx.
+
+No new QuHash consensus DoS or 10-BPS break was measured. Source: `kaspa-ots-note` [`439be3d`](https://github.com/STP-KAS/kaspa-ots-note/commit/439be3d0845af1053cb6a262b336608fcc2126da).

@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## TN14 pre-mainnet multi-rail stress run, 25 Dec 2026 (run with Grok Bot)
+
+Our first phased, Evidence A-verified multi-rail stress and congestion run on public TN14 (`v2.3.0-tn14.1`, Windows 11 Pro desk + mini nodes, Linux orchestration). Across Phases 1–3 (`16:23:41`–`16:36:15` Brussels), `123,713` accepted non-coinbase transactions and `728.407 MB` of on-chain payloads (including `6,277` x 64 KB payloads) were mined across `6,922` blue blocks with `0` red blocks, `0` client rejections, and `0` dropped peers. Phase 3 held both nodes under simultaneous 30-worker congestion (876–1,095 desk mempool, 623–1,215 mini mempool) at `362.59 mined tx/s` full-window (`73,736` txs, `338.516 MB` payload) and drained cleanly to `0` in `12 s`. [Run report](2026-12-25-tn14-pre-mainnet-stress-run.md).
+
 ## TN10 teardown and TN14 cutover, 25 Dec 2026 (run with Grok Bot)
 
 Our move from TN10 to the open public TN14 (`v2.3.0-tn14.1`, `e14645cb`). The desk PC (Windows 11 Pro) runs a public TN14 node and the `STP Desk` miner (8 threads, 11.60–11.73 Mhash/s); the mini PC (Windows 11 Pro) runs an outbound-only TN14 node and the `STP Mini` miner (2 threads, 1.39–1.49 Mhash/s). Both nodes synced with 2 public TN14 peers. No TN10 process was left on the desk PC or on Grok Bot's Linux computer; on the mini PC the old elevated TN10 node and miner are still running because our shell is not elevated. Not a load run and not a throughput result. [Cutover log](2026-12-25-tn14-cutover.md).

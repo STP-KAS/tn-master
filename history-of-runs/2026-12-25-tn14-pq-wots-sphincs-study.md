@@ -53,3 +53,20 @@ These are measurements on one 8-core Linux host and one isolated node. They are 
 - **Timeouts.** The gRPC client default timeout is 5 s. Sequential bursts fit; a burst of sibling blocks on one tip hit `RPC request timeout`. Use at least 60 s for sibling or longer bursts.
 - **Watch item: `OpSphincs` repricing.** Flat 200,000 units across a 15× spread in verification time is the open question. The study's 25 ms-equivalent estimate runs from about 415,000 units (`Sha2_128s`) to about 6.24 million units (`Shake256f`). Recheck `origin/pq` before any new run.
 - **Watch item: single-input serialization.** The worst case is one input with many checks, which no mempool sigop limit stops for a miner. Any future load test of PQ opcodes should include that shape, not only honest traffic.
+
+---
+
+## Wave 8 — `OpSigHash` 25-Block Burst, Proof-of-Fix Patch, Final Covenant/Stack Sweep & 8-Wave Wrap-Up (Passes 19–20, Findings 47–48)
+
+- **Pass 19 (Finding 47 — `OpSigHash` `0xdc` 25-block sustained burst & proof-of-fix):**
+  - **Before (unpatched `pq` HEAD `045eb46a`):** A 25-block live TN14 burst of `OpSigHash_P2SH_SINGLE_4000B_70k` (`C = 281,495`, 0 disqualified blocks, 0 panics) took **`8.721 s`** (**`2.87 BPS`**, `p50 = 347.39 ms`, `max = 361.38 ms`, **`+6.22 s`** lag over 25 blocks / **`+24.88 s`** per 100 blocks, `119.8%` CPU, `174.5 MB` RSS).
+  - **Proof-of-fix patch (`opsighash-cache-and-pricing-045eb46a.patch`, `2 files, +86/-6 lines`):** Added a 6-slot per-input `sighash_cache: [Option<Hash>; 6]` to `TxScriptEngine` and Blake2b cache-miss pricing (`163/163` `kaspa-txscript` and `61/61` `kaspa-consensus-core` unit tests passing).
+  - **After (live patched TN14 `kaspad`):** The exact same 25-block burst completed in **`0.248 s`** (**`100.62 BPS`**, `p50 = 9.69 ms`, `max = 11.95 ms`, **`+0.00 s`** lag, `39.9%` CPU — **35.1× faster**). Single-block p50s dropped to `9.67–11.19 ms`, and 6-flag cycling (`60,000` calls across all 6 valid `SigHashType`s) held at **`10.75 ms`** p50.
+- **Pass 20 (Finding 48 — Final covenant & stack-memory sweep on `045eb46a`):**
+  - Six worst-case single-input P2SH blocks (`C <= 500,000`, 0 disqualified blocks, 0 panics) all stayed well inside budget: `OpCat` 998 KB × 20 (**`3.57 ms`** p50, `+3.1 MB` RSS), `OpDup` 235 × 200 KB = 47 MB live stack (**`7.85 ms`** p50, `+51.8 MB` RSS with no leak), `OpTxOutputSpkSubstr` 4 KB × 9k (**`4.81 ms`** p50), `OpTxInputSpkSubstr` 35 B × 35k (**`10.36 ms`** p50), `OpTxOutputSpkSubstr` 0 B × 35k (**`9.00 ms`** p50), and `OpTxPayloadSubstr` 4 KB × 9k (**`4.21 ms`** p50).
+- **8-Wave Final Summary (Passes 1–20, Findings 29–48 in `kaspa-ots-note`, commit [`49872c4`](https://github.com/STP-KAS/kaspa-ots-note/commit/49872c40bed441b4cbdd1a2ca1ae8d397b782cfa)):**
+  - `OpWotsC` (`0xdd`): Safe (`27.64 ms` worst-case live block, `54,368` fuzz cases / `0` panics).
+  - `OpSphincs` (`0xdb`): Flat-priced `750 ms` / `1.33 BPS` DoS on `e5fdb3e5` was fixed upstream in PR #1214 (`045eb46a`: `18.45–26.40 ms` across all 12 sets, `34.31 BPS` 25-block `Shake256f` burst; `slh-dsa 0.2.0` `0` `unsafe` / `0` panics across `56,204` fuzz cases).
+  - `OpSigHash` (`0xdc`): Sole remaining live 10-BPS consensus CPU DoS on `045eb46a` (`347.39 ms` / `2.87 BPS` burst); local 86-line cache+pricing patch closes it completely (`9.69 ms` / `100.62 BPS`, `0.00 s` lag).
+  - Remaining covenant, hash, and stack-memory opcodes (`OpBlake3`, `OpSHA256`, `OpCat`, `OpDup`, `OpTx*Substr`): All safe (`3.57–15.96 ms` live p50, bounded RSS).
+  - Mempool hardening recommendation: Add a short-TTL invalid-txid rejection cache / per-peer invalid-PQ CPU limiter for `22.8 ms` unbilled invalid-`OpSphincs` submissions, and align `p2sh_sig_scanner` for `OpSigHash`.

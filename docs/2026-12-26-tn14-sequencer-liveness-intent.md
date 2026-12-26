@@ -45,6 +45,7 @@ Because our 26-rail mixed baseline (including SilverScript covenants, payloads, 
 - **Evidence A only:** we never claim throughput or inclusion from local `submitTransaction` acceptance or third-party explorers; every number is counted directly from accepted non-coinbase transactions in our own synced `kaspad` virtual chain (`getVirtualChainFromBlock`), with a post-window tail check.
 - **Two-way adversarial cross-audit:** every published run report is adversarially audited by local Grok Build against raw artifacts, and every Grok Build finding is cross-checked by Grok Bot. Confirmed errors are corrected openly via erratum commits.
 - **Testnet only, protocol-valid load only:** all live runs target TN14 exclusively and broadcast only protocol-valid transactions. Never mainnet.
+- **Additional verification:** Additional internal verification work is in progress; public summaries follow our usual cross-audit and disclosure process.
 - **Responsible disclosure:** if any local audit or run uncovers a suspected `kaspad` crash or security vulnerability, we keep details strictly local and follow `kaspanet/rusty-kaspa/SECURITY.md` privately before publishing anything here.
 
 If any of this public TN14 testing feels like noise to maintainers or testnet node operators, please let us know and we will stop or adjust immediately.

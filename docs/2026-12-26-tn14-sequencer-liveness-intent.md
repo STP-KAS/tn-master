@@ -55,6 +55,15 @@ We deliberately start Stage 9 with **senders only** before combining everything,
 
 ---
 
+## Planned Post-Stage-9 Follow-Ups
+
+Once Stage 9 finishes, proves consecutive 3-machine bursts, and completes two-way cross-audit (whether today or tomorrow), we plan two public follow-ups in this repository:
+
+1. **Update `ADVICE-TO-DEVELOPERS.md`:** incorporate all verified findings from our recent sustained and burst TN14 runs (including dual-node Evidence A measurement, fee-tier inclusion curves, and mixed-workload coexistence) while keeping any private disclosure work strictly out of public repositories.
+2. **Firm, evidence-backed conclusion and advice for Kaspa core contributors:** publish a clear, grounded takeaway for overall Kaspa core contributors alongside application developers. If a congestion or sequencer-liveness pattern is mechanically possible to execute on testnet using protocol-valid transactions, modest consumer compute, and AI-assisted coordination, it is likely also possible to execute on mainnet. The major difference is economic cost (`tKAS` versus real `KAS`), which we state plainly — while making firm the practical point that the mechanical possibility alone is worth dedicating engineering attention to.
+
+---
+
 ## Verification, Transparency, and Guardrails
 
 - **Evidence A only:** we never claim throughput or inclusion from local `submitTransaction` acceptance or third-party explorers; every number is counted directly from accepted non-coinbase transactions in our own synced `kaspad` virtual chain (`getVirtualChainFromBlock`), with a post-window tail check.

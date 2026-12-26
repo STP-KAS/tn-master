@@ -1,8 +1,10 @@
+> [tn-master](../README.md) · **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md) · Kaspa testnets only (`TN10`, `TN13`, `TN14`, closed environments); tKAS has no value.
+
 # TN14 Pre-Test Tuning Wave 2 — Version-1 Compute Budget Probe & Mempool Collision Reduction (Tune-4A through Tune-6)
 
 - **Date:** 2026-12-26 (Europe/Brussels, CET / UTC+1)
 - **Network:** Kaspa Testnet-14 (TN14) only (`kaspad v2.3.0-tn14.1` on all three synced nodes)
-- **Fleet:** 3-host synchronized sender fleet — Desktop workstation (`220` isolated workers, `20` shards), Mini PC (`40` isolated workers, `6` shards), Linux host (`48` isolated workers, `8` shards), plus `48` isolated canary lanes (`16` per fee tier: `1x`, `5x`, `25x`). Total `356` isolated addresses, `0` address overlaps, `22,459` confirmed depth-1 UTXOs pre-verified at wave start.
+- **Fleet:** 3-host synchronized sender fleet — 3-year-old desktop gaming PC (`220` isolated workers, `20` shards), Mini PC (`40` isolated workers, `6` shards), Linux host (`48` isolated workers, `8` shards), plus `48` isolated canary lanes (`16` per fee tier: `1x`, `5x`, `25x`). Total `356` isolated addresses, `0` address overlaps, `22,459` confirmed depth-1 UTXOs pre-verified at wave start.
 - **Verification:** Deterministic dual-node Evidence A v3 (`deterministic_tail_timestamp_bound`, GB8-10 single-block pagination bug fixed, per-blue-block packing & duplicate-copy instrumentation built in), exact 5-way `txid` attribution excluding external ambient TN14 traffic per Standing Rule 22.
 
 ---
@@ -88,7 +90,7 @@ All runs used `feeMode = all-25x` (uniform `1,200,000` sompi priority fee across
 
 | Sender / Category | Submitted | Mined In-Window | Mined In-Tail (`60 s`) | Unmined | In-Window `tx/s` | Share of Own-Fleet |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop workstation (`220` workers) | `227,346` | `210,111` | `17,235` | `0` | `1,750.93` | `70.26%` |
+| 3-year-old desktop gaming PC (`220` workers) | `227,346` | `210,111` | `17,235` | `0` | `1,750.93` | `70.26%` |
 | Linux host (`48` workers) | `50,312` | `45,516` | `4,796` | `0` | `379.30` | `15.22%` |
 | Mini PC (`40` workers) | `47,658` | `43,335` | `4,323` | `0` | `361.13` | `14.49%` |
 | Canary lanes (`48` lanes) | `229` | `104` | `125` | `0` | `0.87` | `0.03%` |
@@ -99,7 +101,7 @@ All runs used `feeMode = all-25x` (uniform `1,200,000` sompi priority fee across
 
 | Sender / Category | Submitted | Mined In-Window | Mined In-Tail (`60 s`) | Unmined | In-Window `tx/s` | Share of Own-Fleet |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop workstation (`220` workers) | `568,661` | `551,600` | `17,061` | `0` | `1,838.67` | `71.10%` |
+| 3-year-old desktop gaming PC (`220` workers) | `568,661` | `551,600` | `17,061` | `0` | `1,838.67` | `71.10%` |
 | Linux host (`48` workers) | `121,560` | `116,244` | `5,316` | `0` | `387.48` | `14.98%` |
 | Mini PC (`40` workers) | `111,556` | `107,634` | `3,922` | `0` | `358.78` | `13.87%` |
 | Canary lanes (`48` lanes) | `570` | `329` | `241` | `0` | `1.10` | `0.04%` |
@@ -140,7 +142,7 @@ All runs used `feeMode = all-25x` (uniform `1,200,000` sompi priority fee across
 
 | Node | `kaspad` Crashes | Peak Mempool | Post-Drain Mempool (`45 s`) | Peak `kaspad` RAM | Min Free Disk | Lockstep Start Skew |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop workstation | `0` | `33,790` | `0` | `5,331 MB` | `198.91 GB` | `+8 ms` |
+| 3-year-old desktop gaming PC | `0` | `33,790` | `0` | `5,331 MB` | `198.91 GB` | `+8 ms` |
 | Mini PC | `0` | `28,060` | `37` | `4,307 MB` | `116.00 GB` | `+2 ms` |
 | Linux host | `0` | `30,070` | `49` | `4,611 MB` | `77.34 GB` | `0 ms` |
 

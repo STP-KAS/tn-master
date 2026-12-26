@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## TN14 Track A Stage 2 endurance, 26 Dec 2026 (run with Grok Bot)
+
+Two 15-minute public TN14 endurance windows on the Windows 11 Pro desk PC, with the Mini PC observer-only, logged with Grok Bot. The first window, `11:17:46` to `11:33:11`, counted `354,350` mined accepted non-coinbase transactions, `383.04` tx/s, and `0` red blocks. Plain `OpBlake2s` spends mined from `11:17:47` through `11:32:47`, but the payload32k PQ lane stopped at `11:28:41`. A follow-up window, `11:38:14` to `11:53:42`, counted `132,253` mined accepted non-coinbase transactions, `142.55` tx/s, and `0` red blocks, with all three PQ spend lanes mined in every minute from 11:38 through 11:53. That follow-up did not keep p2pk or the priority rails continuous. Not a new ceiling. [Run report](2026-12-26-tn14-track-a-stage2-endurance.md).
+
 ## TN14 Track A Stage 1 multi-rail burst, 26 Dec 2026 (run with Grok Bot)
 
 A modest verification burst on public TN14 (`v2.3.0-tn14.1`, Windows 11 Pro desk PC, Mini PC observer-only, Linux orchestration), from `10:43:01` to `10:49:07` Brussels. Evidence A from our desk node counted `120,213` mined accepted non-coinbase transactions, `328.75` tx/s, `2,971` blue blocks and `0` red blocks, across the 10 rails, the 5 SilverScript covenant families, and pure `OpBlake2s` locks and spends. `priority_25x` mined `9,834`. The 32 PQ spends were mined, but only at `10:49:02` to `10:49:03`, at the end of the window. Not a new ceiling. [Run report](2026-12-26-tn14-track-a-stage1-burst.md).

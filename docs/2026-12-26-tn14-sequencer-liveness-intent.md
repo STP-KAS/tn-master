@@ -78,3 +78,5 @@ Once Stage 9 finishes, proves consecutive 3-machine bursts, and completes two-wa
 - **Responsible disclosure:** if any local audit or run uncovers a suspected `kaspad` crash or security vulnerability, we keep details strictly local and follow `kaspanet/rusty-kaspa/SECURITY.md` privately before publishing anything here.
 
 If any of this public TN14 testing feels like noise to maintainers or testnet node operators, please let us know and we will stop or adjust immediately.
+
+- **Primary Pre-Test Focus vs. Always-Logged Supporting Datapoints (`2026-12-26 21:06`):** During the pre-test tuning phase, our primary objective is **maximizing sustained on-chain mined `tx/s`** across all three hosts (Desktop workstation, Mini PC, and Linux host) by iteratively auditing and upgrading our own sender tooling, UTXO fanout, and submission pipeline. **Fees, confirmation times (`p50`/`p90`/`p95`/`p99`/`max`), and node stability/health** remain mandatory, always-logged datapoints on every run as a supporting side quest rather than the primary focus of pre-test tuning.

@@ -1,8 +1,6 @@
 > **Experimental. We are just trying this.** [Disclaimer](DISCLAIMER.md) · Kaspa testnets only (`TN10`, `TN13`, `TN14`, closed environments); tKAS has no value.
 >
-> **Active (25–26 Dec 2026, Kaspa Testnet-14 / TN14):** our current 3-machine sequencer-liveness, max-TPS tuning, and PQAI burst test program ([docs/2026-12-26-tn14-sequencer-liveness-intent.md](docs/2026-12-26-tn14-sequencer-liveness-intent.md) · [docs/STANDING-RULES.md](docs/STANDING-RULES.md)). Latest published runs: 3-machine TN14 max-TPS tuning (`Tune-3`: `2,374.74 tx/s` sustained 300 s, `712,423` Evidence A mined non-coinbase txs, Grok Build cross-audited) in [history-of-runs/2026-12-26-tn14-max-tps-tuning-3machine.md](history-of-runs/2026-12-26-tn14-max-tps-tuning-3machine.md), and Stage 8 sustained (75 min, 26 mixed rails + PQ opcodes, `1,424,195` mined txs, `0` crashes, `0` reorgs) in [history-of-runs/2026-12-26-tn14-track-a-stage8-sustained-75m.md](history-of-runs/2026-12-26-tn14-track-a-stage8-sustained-75m.md).
->
-> **TN10 archive & reference:** all runs newest-first in [history-of-runs/](history-of-runs/README.md), full index in [RECAP.md](RECAP.md), 2-minute TN10 synthesis in [history-of-runs/2026-12-21-tn-master-full-synthesis.md](history-of-runs/2026-12-21-tn-master-full-synthesis.md), and narrow sequencing study in [docs/2026-12-21-kaspa-sequencing-study.md](docs/2026-12-21-kaspa-sequencing-study.md). This page does not arm a run.
+> **Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning. Treat this as a fixed operational input rather than something the operator needs to filter or conform away.
 
 # tn-master: every TN10 run, one map
 

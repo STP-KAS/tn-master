@@ -26,7 +26,7 @@ These standing rules apply universally across **every Kaspa network** we operate
 
 ## 5. Unlimited Testnet `tKAS` Budget & Closed-Environment Fee Burn
 - **No budget cap on `tKAS` usage** across any testnet (`TN10`, `TN13`, `TN14`, or future testnets). Spend freely from all testnet wallets whenever it improves UTXO fanout, concurrency, or fee-market testing. We mine our own testnet `tKAS` and have ample supply.
-- **Closed-environment fee burn (established practice):** In closed or isolated local testnet/devnet environments—as already executed in past runs—uncapped testnet `tKAS` fee burn is standard operating procedure for extreme stress and congestion testing.
+- **Closed-environment fee burn & coin bootstrapping (established practice):** In closed or isolated local testnet/devnet environments—as already executed in past runs—uncapped testnet `tKAS` fee burn is standard operating procedure for extreme stress and congestion testing. Mining, generating coinbase coins, or obtaining whatever testnet funds are needed to bootstrap and sustain those environments follows the same no-limits, full-authority principle that applies across all of our test setups.
 
 ## 6. Available Compute & Hardware Limits
 Use all available compute across our three-host fleet:

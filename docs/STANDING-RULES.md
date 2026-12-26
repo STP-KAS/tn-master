@@ -37,7 +37,7 @@ Use all available compute across our three-host fleet:
 | **Linux host (Grok Bot box)** | Linux 6.12 (`x86_64`) | Intel Xeon (8 vCPU) | None | 15 GB | 128 GB `/` + 125 GB `/workspace` |
 
 - Be mindful of each machine's real hardware limits, **and push them to the limit when worthwhile**.
-- If `kaspad` crashes, snapshot crash logs first, auto-restart it, and log to the second. If a PC itself crashes, alert stp immediately so he can reboot it (hardware wear/replacement is accepted). Our working assumption is that our own compute and tooling will break long before Kaspa does, and pushing our hardware hard to find out is the point.
+- If `kaspad` crashes, snapshot crash logs first, auto-restart it, and log to the second. If a PC itself crashes, alert stp immediately so he can reboot it (hardware wear/replacement is accepted). To date, we have seen no signs that Kaspa itself is breakable under our load; even so, pushing our own hardware and tooling hard is worthwhile to explore real-world limits, surface potential edge cases or vulnerabilities early, and verify behavior under sustained pressure.
 
 ## 7. Self-Audit, Two-Way Cross-Audit & Team Pushback
 - **Frequent self-audit:** Audit our own scripts, math, and assumptions continuously while running tests — never accept a bottleneck or result at face value.

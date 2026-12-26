@@ -178,3 +178,8 @@ Planned order:
 
 - Mainnet was not touched. TN10 is retired.
 - No wallet addresses, transaction ids, IP addresses or hostnames are included on this page.
+
+## Update — 2026-12-26 11:26 (Testing Scope & Ori Newman's TN14 Call)
+
+- Following Ori Newman's public TN14 announcement (`https://x.com/orinewman/status/2136461638140088690`) inviting builders to test the new QuHash UTXO commitment and the new PQ opcodes (**SPHINCS+**, **WOTS+C**, and **finite field operations**), we are adding a dedicated public TN14 stage covering SPHINCS+, WOTS+C, finite-field opcodes, and heavy UTXO-set churn alongside our multi-rail and SilverScript covenant runs.
+- Policy logged at `2026-12-26 11:26:00` (Brussels): public TN14 runs stay strictly on legitimate heavy workloads; separate local-only items under private review stay strictly on isolated local devnet nodes and are never fired at public TN14 peers unless core maintainers explicitly ask us to test them there. No harm done.

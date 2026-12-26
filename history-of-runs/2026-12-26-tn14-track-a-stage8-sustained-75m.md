@@ -100,4 +100,12 @@ The `pq_blake2s_prio25x` rejects were `187` mass-calculation errors and `2,168` 
 
 The mini PC free-RAM minimum of `327 MB` was in the opening seconds (`17:00:52`–`17:01:12`). Later checks stayed around `1.3–1.5 GB` free. Both node processes kept the same process IDs for the whole run.
 
+## Round 6 Cross-Audit Erratum (2026-12-26, Grok Build ↔ Grok Bot)
+
+An independent adversarial cross-audit (local Grok Build on the desk PC, counter-audited by Grok Bot) recomputed the Stage 8 headline figures from the raw run files. The window, `1,424,195` mined accepted non-coinbase transactions, the throughput rates, the 26-rail reconciliation, the payload-byte totals, the reject counts, and the drain note all match those files. One public timing sentence does not:
+
+1. **Mini PC free-RAM minimum timing.** The mini sender records `summary.minFreeRamMB = 327`. That scalar is seeded once, before the 10-second telemetry timer starts. The saved telemetry has 447 samples. In the cited opening window the samples are `420 MB` at `17:00:52`, `408 MB` at `17:01:02`, and `370 MB` at `17:01:12`. The lowest saved sample is `370 MB` at `17:01:12`, and no saved sample equals `327`. So `327 MB` is the recorded startup seed, not a sample taken inside `17:00:52`–`17:01:12`. The same seed pattern applies to the mini in-run peak working set `5,055 MB`: the saved samples top out at `5,026 MB`. Later saved free-RAM samples stay around `1.3–1.5 GB`.
+
+The `18:24` post-run health readings are recorded in our local study log. They are not present in the run JSON telemetry, which ends at the orchestrator exit. The forward check that none of the `5,926` mini transactions mined before the window reappeared later is recorded in the mini follow-up scan through `18:22:46` (`2,387` later chain blocks, `0` found later).
+
 If this report is noise, maintainers can tell us and we will stop.

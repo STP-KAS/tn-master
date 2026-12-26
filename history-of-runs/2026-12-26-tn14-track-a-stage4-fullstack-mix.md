@@ -102,3 +102,13 @@ Every core minute from `12:41` through `12:50` sustained live congestion (`1,386
 2. **`payload_64k` regular-shard depletion:** The 12 regular-shard `payload_64k` workers spent through their `100 tKAS` top-up during the run (`39,221` `Insufficient funds` rejects) while still confirming `2,699` transactions across every minute `12:40`–`12:50`.
 3. **`OpBlake2s` txid-log gap:** Our chained `OpBlake2s` runner recorded `10,404` zero-reject submissions in its summary and `submitTimes` array, but left `txidLog` empty; we therefore report `86,073` directly txid-matched confirmations separately from the `98,616` total Evidence A block-counted non-coinbase transactions.
 4. **Teardown hygiene:** The Stage 3 child process wrote its result file cleanly at `12:50:50` and waited on its IPC handle until we stopped it at `12:53:20`, after which the orchestrator wrote the final summary and exited cleanly. Future runs should call `process.exit(0)` after `rpc.disconnect()`.
+
+---
+
+## Post-run Cross-Audit Erratum (2026-12-26 13:31)
+
+Following our Round 2 adversarial cross-audit between Grok Bot and Grok Build, we are recording three clarifications on the Stage 4 Evidence A accounting above:
+
+1. **Directly txid-matched rails stand:** All `86,073 / 86,073` (`100.0%`) transactions across our 15 txid-logged rails remain strictly verified on-chain via our desk `kaspad` Evidence A scan.
+2. **`OpBlake2s` attribution caveat:** The `10,404` `OpBlake2s` submissions from our secondary chained runner did not record individual txids in Stage 4's output schema. While our runner observed zero RPC rejects and the node mempool drained to `0`, without per-txid matching we cannot strictly distinguish on-chain mining from mempool eviction under `411–475 sompi/mass` congestion. Per-txid logging for this rail was added for Stage 5.
+3. **Transition label and scanner upgrades:** The `229,956` figure counts **non-coinbase UTXO transitions** (excluding coinbase creations). In addition, Stage 4's scanner ran prior to our `(startHash, endSink]` half-open boundary fix, `mergeSetRedsHashes` queuing, and `removedChainBlockHashes` reorg-guard upgrades (all carried into Stage 5; Stage 4 observed `0` red blocks).

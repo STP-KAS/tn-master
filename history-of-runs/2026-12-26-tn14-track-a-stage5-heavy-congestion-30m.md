@@ -126,3 +126,18 @@ All throughput numbers below are counted directly from accepted transactions in 
 | `2026-12-26 13:37` | 572 | 0 | 15,459 | 257.65 |
 | `2026-12-26 13:38` | 585 | 0 | 17,212 | 286.87 |
 | `2026-12-26 13:39` | 465 | 0 | 14,324 | 238.73 |
+
+---
+
+## Post-run Cross-Audit Erratum (2026-12-26 14:17)
+
+Following our Round 3 adversarial cross-audit between Grok Bot and Grok Build, we re-checked the Stage 5 window boundaries and the mini PC tail with read-only `getBlock` / `getVirtualChainFromBlock` queries on our primary desktop node (`2026-12-26 14:14:48`–`14:16:06`). We are recording these clarifications:
+
+1. **Headline counts stand:** `447,768` accepted non-coinbase transactions, `244.59 tx/s` full-window, `432,887` txs / `240.49 tx/s` core window, and the per-rail table are unchanged. Both boundary blocks (`startSink`, `endSink`) contained only a coinbase transaction (`0` non-coinbase each), so the boundary nuance in point 2 did not move any non-coinbase number in this run.
+2. **Window boundary nuance:** A chain block's own transactions are accepted by the next chain block. Our Stage 5 scanner counts acceptances by chain blocks in `(startSink, endSink]`, so it includes the `startSink` block's own transactions and excludes the `endSink` block's own transactions. The accurate description is therefore "transactions accepted by chain blocks in `(startSink, endSink]`", not exactly the bodies of blocks in `(startSink, endSink]`. Future scanners will add the acceptances of the chain block right after `endSink` and remove the `startSink` block's own transactions.
+3. **Mini PC tail re-verified:** All `402` mini PC transactions not mined inside the window (`199` + `125` + `14` + `64`) were accepted by chain blocks after `endSink`, with `0` overlap and `0` never accepted anywhere up to the current chain tip. The last of them was accepted `15` chain blocks after `endSink`, at `13:39:49`. The tail-check script's console output was not saved at the time; this re-check is the saved verification. The `8 s` column label refers to the post-cutoff drain period, not a measured tail duration.
+4. **Coinbase accounting corrected:** In Kaspa only the selected parent's coinbase is accepted, once per chain block. A read-only recount found `8,005` accepted coinbase transactions creating `17,150` coinbase outputs, matching the `8,005` chain blocks in the window. The `8,296` accepted coinbase transactions and `17,766` coinbase outputs reported above are scanner output we could not reconcile, and should not be relied on. Non-coinbase UTXO transitions (`1,066,449`) are unaffected.
+5. **Payload size unit:** The `25,648` mined 64 KB payload transactions carried `1,680,867,328` payload bytes, which is `1.681 GB` (decimal) or `1,603 MiB`. The `1.60 GB` above is `1,603 MiB` with a decimal label.
+6. **Primary node working set:** The `7,769 MB` `kaspad` working set is the post-run reading at `13:42:36`. The highest value recorded by the run telemetry during the run was `7,729 MB`.
+7. **WOTS+C key reuse wording:** The persisted counter advanced monotonically from `2765` to `6293`. That shows no index was handed out twice, but it does not by itself prove that no WOTS key signed twice, so we soften "zero key reuse" to "monotonic counter, no repeated index observed".
+8. **Dynamic fee detail:** The dynamic-fee senders clamped the live priority feerate they bid against to `2,000 sompi/mass`, and the `5x` / `25x` tiers paid flat `50,000` / `250,000` sompi priority fees rather than multiples of the live feerate.

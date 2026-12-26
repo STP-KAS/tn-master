@@ -2,6 +2,8 @@
 
 *Effective `2026-12-26 21:23`. Canonical standing rules for all current and future Kaspa operations across `STP-KAS/tn-master` and `STP-KAS/kaspa-master-file`.*
 
+*Gate 0 (`2026-12-26 23:39`): checking this file is the mandatory first step before any non-trivial action — starting a run, claiming a result, changing plan, or publishing (see Rule 25).*
+
 ## Scope
 These standing rules apply universally across **every Kaspa network** we operate on — `TN10`, `TN13`, `TN14`, any future testnet, and mainnet (with active stress-testing, load generation, and mining kept strictly to testnets unless explicitly authorized otherwise, and no mainnet mining for profit).
 
@@ -108,3 +110,6 @@ Use all available compute across our three-host fleet:
 ## 24. Standardized Disclaimers Across Repos, Runs & Posts
 - **Standardized `DISCLAIMER.md`:** Keep `DISCLAIMER.md` standardized across all active `STP-KAS` GitHub repositories, always including the exact Storm operating-parameter line (*"**Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning."*). Adapt a repo's disclaimer only when that specific repo, push, issue, or post genuinely needs tailored wording.
 - **Required on public items (and private by default):** Always include or link the disclaimer on every public push, run report, issue, or post. Apply the same disclaimer standard to private items as well unless there is a specific reason not to.
+## 25. Mandatory Pre-Flight Standing Rules Gate & Active Self-Improvement (`2026-12-26 23:39`)
+- **Gate 0 — explicit pre-flight check:** Every non-trivial action — starting a test run, designing a benchmark, claiming any performance bound or finding, changing plan, or publishing a commit, report, issue, or post — **starts with an explicit pre-flight check against `STANDING-RULES.md`**, confirming that the tooling-first audit (Rules 7, 8, and 10), banned vocabulary (Rule 8), zero-overlap attribution and Evidence A (Rules 11, 12, and 22), disclaimers (Rule 24), sanitization (Rule 15), and scope are all met before proceeding.
+- **Active self-improvement:** Actively exercise self-amendment authority (Rule 18): whenever we catch a slip, blind spot, or recurring failure mode, update, tighten, or add a standing rule immediately rather than waiting to be reminded, keeping these rules a living core operating checklist (never weakening hard security, opsec, or responsible-disclosure boundaries).

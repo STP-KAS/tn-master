@@ -1,8 +1,8 @@
-# TN14 Sequencer-Liveness Program — Intent, Rationale, and Two-Phase Plan
+# TN14 Sequencer-Liveness Program — Intent, Threat Model, and Two-Phase Plan
 
-- **Logged at:** `2026-12-26 19:09:30` (Europe/Brussels)
+- **Logged at:** `2026-12-26 19:14:00` (Europe/Brussels)
 - **Network:** Kaspa Testnet-14 (`TN14`, `kaspad v2.3.0-tn14.1`) — strictly testnet only, never mainnet
-- **Tooling & Environment:** Orchestrated with **Grok Bot** across two **Windows 11 Pro** machines (Desk PC and Mini PC, each running one synced TN14 `kaspad` node) plus one **Linux** host acting as a third burst sender, with two-way adversarial cross-audits performed by local **Grok Build**
+- **Tooling & Environment:** Orchestrated with **Grok Bot** across two **Windows 11 Pro** machines (Desk PC and Mini PC, each running one synced TN14 `kaspad` node) plus one **Linux** host running a third synced TN14 `kaspad` node and burst sender, with two-way adversarial cross-audits performed by local **Grok Build**
 
 ---
 
@@ -10,46 +10,33 @@
 
 We are not sending heavy traffic to TN14 for fun or to chase vanity transaction-per-second numbers.
 
-The practical engineering question behind `tn-master` is straightforward: if Kaspa is used as a permissionless base-layer sequencer for critical infrastructure or high-stakes applications — where real users, covenants, data payloads, and post-quantum transactions depend on timely inclusion — **how does the network behave when a well-funded adversary attempts a short, intense, protocol-valid disruption?**
+The engineering question behind `tn-master` is concrete: if Kaspa serves as a permissionless base-layer sequencer for critical infrastructure or high-stakes applications — where real users, covenants, data payloads, and post-quantum transactions depend on timely inclusion — **how does the network hold up when a well-funded adversary attempts a short, intense, protocol-valid disruption?**
 
-Sustained steady-state runs (such as our 60-minute Stage 7 and 75-minute Stage 8 runs at ~`314 tx/s` across 26 mixed rails with 0 node crashes and 0 reorgs) answer whether `kaspad` survives prolonged mixed load. They do **not** yet answer the sharper adversarial question:
+### Realistic Attacker Incentives (Threat Model)
+We frame our burst tests around three concrete, realistic incentives that could motivate a short, high-spend disruption attempt on a production network:
+1. **Direct network disruption:** degrading liveness, spiking confirmation latency, or stalling block/mempool processing while critical applications rely on Kaspa as a sequencer.
+2. **Financial shorting around the attack window:** spending heavily for a concentrated 5-to-10-minute window to create visible congestion or panic while holding a short position on the asset.
+3. **Targeted settlement-window censorship / griefing:** temporarily pricing out or delaying time-sensitive transactions (such as oracle updates, bridge settlements, or covenant state transitions) past a deadline.
 
-> When the network is already busy carrying diverse mixed traffic, what happens to legitimate sequencing transactions if an attacker suddenly floods the mempool for 5 to 10 minutes with protocol-valid fee spikes, 64 KB payload stuffing, and eviction pressure? Are normal and moderate-fee sequencing transactions merely delayed by a few seconds, or can they be starved or evicted?
-
-That short, concentrated burst reflects a realistic attacker cost curve far better than a uniform multi-hour trickle.
-
----
-
-## What We Are Testing
-
-We measure **sequencer liveness under protocol-valid adversarial load** by combining two layers on live TN14:
-
-1. **Critical-Infrastructure Baseline (all 26 mixed rails from our prior TN14 stages):**
-   - Standard P2PK transfers and P2SH transactions
-   - 32 KB and 64 KB data payload rails
-   - All 6 SilverScript covenant rails (`argent`, `ksd_swap`, `tictactoe`, `ksd_mint`, `agenc`, `bulk_32kb`)
-   - Active TN14 post-quantum and math opcode rails (`OpSphincs`, `OpWotsC`, `OpBlake2s`, finite-field operations, QuHash UTXO churn)
-2. **Timed Sequencer Canary Probes (`canary_1x`, `canary_5x`, `canary_25x`):**
-   - Dedicated, isolated probe lanes sending timed sequencing transactions at baseline (`1x`), moderate (`5x`), and high (`25x`) fee tiers before, during, and after each adversarial burst.
-   - For every probe, we measure actual on-chain inclusion latency (`p50`, `p90`, `p95`, `p99`, `max` in both wall-clock seconds and DAA blocks), confirmation percentage, and eviction/starvation rate — directly from our own synced `kaspad` nodes.
-3. **Three-Machine Protocol-Valid Adversarial Bursts:**
-   - Simultaneous 5-minute full-gusto bursts launched from all three of our compute hosts (Desk PC, Mini PC, and Linux host) to push real mempool congestion, fee-market competition, and eviction pressure while the baseline and canary probes continue running.
+Sustained steady-state runs (such as our 60-minute Stage 7 and 75-minute Stage 8 runs at ~`314 tx/s` across 26 mixed rails with 0 node crashes and 0 reorgs) already establish that `kaspad` handles long mixed workloads cleanly. A concentrated 5-minute multi-machine burst tests the sharper adversarial cost curve: **how much fee must an attacker burn per 5-minute burst, and how much fee does a legitimate sequencer transaction actually need to land reliably anyway?**
 
 ---
 
 ## How We Execute It (Two-Phase Discipline)
 
-We follow a strict step-by-step progression rather than jumping straight to an untested marathon:
+Because our 26-rail mixed baseline (including SilverScript covenants, payloads, and active TN14 post-quantum opcodes) is already proven across 60–75 minute runs, we split Stage 9 into two disciplined phases:
 
-### Phase 1 — Prove the 3-Machine 5-Minute Burst (3× Consecutive)
-1. Start the full all-rail baseline plus the `1x` / `5x` / `25x` sequencer canary probes and let them run for a clean pre-burst baseline window.
-2. Fire a **5-minute full-gusto burst** from all three machines simultaneously while baseline and canary probes keep running.
-3. Let the baseline and canary probes run post-burst through full mempool drain (`mempool = 0`), then verify every mined transaction directly from our own `kaspad` blocks (**Evidence A**, never mempool acceptance) and independently cross-verify on our second synced TN14 node.
-4. **Gate:** prove **three clean, consecutive 5-minute 3-machine bursts in a row**, fixing any harness, wallet, or measurement issue between runs, and pass a two-way Grok Bot ↔ Grok Build adversarial cross-audit before advancing.
+### Phase 1 — Perfect and Prove the 3-Machine 5-Minute Burst (3× Consecutive)
+1. **Calibration & focus:** concentrate exclusively on perfecting the 3-machine regular-transaction burst sender across **Desk PC + Mini PC + Linux host simultaneously** at maximum sustainable rate, running only lightweight timed sequencer canary probes (`canary_1x`, `canary_5x`, `canary_25x`) alongside it so we isolate burst mechanics and measure pre-burst, during-burst, and post-burst inclusion latency cleanly.
+2. **Economic & latency accounting:** for every 5-minute burst, log:
+   - Actual mined transactions (Evidence A from our own synced `kaspad` nodes)
+   - Canary inclusion latency (`p50`, `p90`, `p95`, `p99`, `max` in both wall-clock seconds and DAA blocks), confirmation %, and eviction/starvation rate per fee tier
+   - **Attacker cost vs. defender cost:** total `tKAS` fees burned by the 3-machine burst sender vs. the fee paid by `1x` / `5x` / `25x` canary transactions to get included
+3. **Gate:** once one clean 5-minute burst works at full power, prove **three clean, consecutive 5-minute bursts in a row** with **full network recovery (`mempool = 0`) between each burst**, independently verified on both synced nodes and cross-audited two-way with local Grok Build.
 
 ### Phase 2 — The Big Story (Only After Phase 1 Passes 3×)
-1. Start all rails and sequencer canary probes and run **50 minutes sustained** to establish steady-state network activity.
-2. Layer repeated **5-minute (or 10-minute) 3-machine adversarial bursts** on top — burst, recover, burst again — measuring whether repeated disruption waves degrade inclusion latency, mempool recovery, or canary confirmation over time.
+1. Start all 26 mixed rails (P2PK, 32 KB / 64 KB payloads, all 6 SilverScript covenant rails, and active TN14 post-quantum/math opcodes) plus the `1x` / `5x` / `25x` sequencer canary probes and let them run **50 minutes sustained**.
+2. Layer repeated **5-minute (or 10-minute) 3-machine adversarial bursts** on top — burst, recover, burst again — measuring whether repeated disruption waves degrade inclusion latency, mempool recovery, or canary confirmation under realistic mixed network load.
 
 ---
 

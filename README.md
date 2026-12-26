@@ -6,15 +6,16 @@
 
 TN10 runs (called storms until 3 Dec 2026) are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: many senders pushing simple transactions at public and private nodes, then covenant families, then counting what the chain actually accepted. This repo holds no raw data. It links into each run repo.
 
-## Read this repo in this order
+## Read this repo in this order (Site Map)
 
-1. [DISCLAIMER.md](DISCLAIMER.md).
-2. [RECAP.md](RECAP.md): every index row, in index order, one outcome line. Not a new measurement.
-3. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
-4. [FINDINGS.md](FINDINGS.md): items 1 to 259, no missing number (255 is a synthesis, not a run).
-5. [history-of-runs/README.md](history-of-runs/README.md): every run, newest first, each linked to its analysis. The Key runs table on this page is the short version.
-6. [history/TIMELINE.md](history/TIMELINE.md): one line per day, each linked to its analysis.
-7. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.
+1. [DISCLAIMER.md](DISCLAIMER.md): experimental framing, Storm default operating parameter, and certainty labels.
+2. [docs/STANDING-RULES.md](docs/STANDING-RULES.md): our 24 operational standing rules (testnet scope, Evidence A, multi-host attribution, cross-audits, Storm parameter, and disclaimers).
+3. [history-of-runs/README.md](history-of-runs/README.md): every run, newest first, each linked to its analysis (TN14 active runs + TN10 archive).
+4. [FINDINGS.md](FINDINGS.md): numbered findings and evidence links.
+5. [RECAP.md](RECAP.md): ordered index of the 18 Sep – 15 Nov 2026 TN10 rows, one outcome line each.
+6. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
+7. [history/TIMELINE.md](history/TIMELINE.md): one line per day, each linked to its analysis.
+8. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.
 
 Review of 34 pushbacks (O1–O34), re-read 15 Nov 2026: [pushback-review/](pushback-review/README.md).
 

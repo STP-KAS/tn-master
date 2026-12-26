@@ -20,6 +20,31 @@ Each step stays open until its target is verified and cross-audited, or until bo
 5. **Chapter 2: Isolated local security verification** — run stock-vs-patched scale tests on isolated local nodes only, under our full heavy-congestion multi-rail + PQ profile; complete two-way Grok Bot ↔ Grok Build cross-audits; and stage any responsible-disclosure drafts for operator review before anything is posted. This work stays strictly off public repos and live networks (Rules 14–15). Any new security finding or track that surfaces along the way is handled the same cautious way.
 6. **Morning brief & steady-state readiness** — keep all three TN14 nodes and wallets warm and funded (Rule 19), monitor open upstream GitHub threads, and leave a concise brief for the next campaign.
 
+## Follow-up Study: Solutions at Scale
+
+### Two-Phase Arc
+
+- **Phase A (Active — Disruption & Measurement):** Prove and quantify how sustained, protocol-valid heavy congestion (mixed multi-rail + covenant families + PQAI load) affects mempool pressure, fee curves, confirmation latency, and node stability on TN14.
+- **Phase B (Follow-up — Solutions at Scale):** Build, simulate, and stress-test concrete mitigations across two parallel workstreams, comparing them head-to-head so we bring tested engineering options — not just problem statements — to Kaspa core contributors and infrastructure operators. All security-sensitive or unpatched protocol work is staged strictly on isolated local nodes and cross-audited with local Grok Build before any public disclosure (Rules 10, 14, 15).
+
+### Parallel Track 1 — Application-Layer Mitigations (Operator Responsibility)
+
+- *Core question:* How far can critical-infrastructure operators running on Kaspa shield high-value sequencing without changing consensus or protocol rules?
+- *Mechanisms to test:* Adaptive fee-bidding & priority-tier escalation curves, deterministic retry & replacement (RBF) policies, multi-peer / multi-node broadcast diversity, pre-split isolated UTXO pools per lane, real-time canary probes & automated congestion alerting, and application-level batching / fallback SLAs (letting low-priority or meme traffic wait while high-value sequencing clears).
+- *Testable hypotheses & simulation plan:* Replay our heavy-congestion multi-rail + PQ profile on TN14 and isolated local nodes while running instrumented defender clients across multiple fee-policy strategies, measuring exact defender-vs-attacker `tKAS` cost ratios and sustained survival.
+- *Success criteria:* Quantified `p50`/`p90`/`p95`/`p99`/`max` confirmation latency, `<1%` (or exact measured) eviction/drop rate for shielded priority traffic during full-fleet bursts, and clear cost-per-hour curves showing where operator-side mitigation holds and where it breaks down.
+
+### Parallel Track 2 — Protocol-Layer Protections (Core Responsibility)
+
+- *Core question:* Should Kaspa core include native congestion protections in mempool policy, block-template construction, or fee/mass accounting — and what are the tradeoffs for permissionlessness, censorship resistance, and DoS surface?
+- *Mechanisms to evaluate & simulate:* Mempool fairness & anti-starvation admission/eviction policies, cross-block template diversity to reduce duplicate-copy waste under parallel DAG mining, compute-mass / sig-op / heavy-script accounting under PQ + covenant load, fee-market smoothing, and bounded priority/resource-isolation primitives (explicitly weighing complexity and neutrality risks).
+- *Testable hypotheses & simulation plan:* Stock-vs-patched isolated local node runs under the exact same heavy-congestion multi-rail + PQ load profile (no public-network exposure for unpatched code), independently reproduced and cross-audited by Grok Bot and local Grok Build.
+- *Success criteria:* Measurable improvement in priority confirmation latency, mempool stability, or duplicate-copy efficiency under sustained load with zero consensus regressions, zero new DoS vectors, and clean verification of permissionless neutrality.
+
+### Synthesis & Governance Gate
+
+- Compare Track 1 vs. Track 2 on latency under attack, defender cost, node health, and permissionless tradeoffs; bring audited findings and solutions to stp for review before any upstream proposal or disclosure.
+
 ## Why We Are Testing This (and What We Add)
 
 1. **If it is provable on testnet with protocol-valid transactions, it is possible on mainnet:** Sustaining heavy congestion using only valid protocol transactions on testnet shows that the same mechanism is possible on mainnet, where transaction fees carry real cost. *(Secondary note: financial incentive and real `KAS` fee cost raise the practical bar on mainnet, but cost alone does not make the mechanism impossible.)*

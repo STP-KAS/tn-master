@@ -3,7 +3,7 @@
 *Effective `2026-12-26 21:23`. Canonical standing rules for all current and future Kaspa operations across `STP-KAS/tn-master` and `STP-KAS/kaspa-master-file`.*
 
 ## Scope
-These standing rules apply universally across **every Kaspa network** we operate on — `TN10`, `TN13`, `TN14`, `TN18`, any future testnet, and mainnet (with active stress-testing, load generation, and mining kept strictly to testnets unless explicitly authorized otherwise, and no mainnet mining for profit).
+These standing rules apply universally across **every Kaspa network** we operate on — `TN10`, `TN13`, `TN14`, any future testnet, and mainnet (with active stress-testing, load generation, and mining kept strictly to testnets unless explicitly authorized otherwise, and no mainnet mining for profit).
 
 ---
 
@@ -25,7 +25,7 @@ These standing rules apply universally across **every Kaspa network** we operate
 - **Always-logged side quest:** Fees, confirmation times (`p50`/`p90`/`p95`/`p99`/`max` wall-clock seconds, DAA blocks, and confirmation/eviction rates), and node stability/health remain mandatory datapoints logged on every run — tracked alongside throughput without holding back throughput tuning.
 
 ## 5. Unlimited Testnet `tKAS` Budget
-- **No budget cap on `tKAS` usage** across any testnet (`TN10`, `TN13`, `TN14`, `TN18`, or future testnets). Spend freely from all testnet wallets whenever it improves UTXO fanout, concurrency, or fee-market testing. We mine our own testnet `tKAS` and have ample supply.
+- **No budget cap on `tKAS` usage** across any testnet (`TN10`, `TN13`, `TN14`, or future testnets). Spend freely from all testnet wallets whenever it improves UTXO fanout, concurrency, or fee-market testing. We mine our own testnet `tKAS` and have ample supply.
 
 ## 6. Available Compute & Hardware Limits
 Use all available compute across our three-host fleet:

@@ -87,3 +87,4 @@ Use all available compute across our three-host fleet:
 ## 19. Continuous Mature Coinbase Readiness Across All Wallets
 - Maintain enough mature coinbase coins / mined testnet `tKAS` and confirmed UTXOs ready in **every wallet across every host** (Desktop gaming PC / Grok Build wallets, Linux host / Grok Bot wallets, Mini PC wallets, and canary lanes) at all times so no burst, rail, or canary ever stalls or skips attempts from wallet exhaustion.
 - Check balances and top up / re-fan out before every run as part of pre-flight hygiene; keep modest CPU mining active across testnets whenever reserves trend down.
+- **Unlimited wallet creation authority:** Full authority to generate and fund as many isolated testnet wallets/worker addresses as needed on all hosts (Linux host / Grok Bot, Desktop gaming PC, and Mini PC) at any time without needing confirmation (keeping private keys strictly local and off git).

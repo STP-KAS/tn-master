@@ -1,4 +1,4 @@
-# Kaspa Testnet-14 (TN14) — Track A Stage 9A (Phase 1): 3-Machine Solo Ceiling Ladder, 3x Consecutive 5-Minute Combined Bursts & Uncapped Mempool-Chained Ceiling Probe
+# Kaspa Testnet-14 (TN14) — Track A Stage 9A (Phase 1): 3-Machine Solo Host Ladder, 3x Consecutive 5-Minute Combined Bursts & Mempool-Chained Backlog Probe
 
 - **Date:** 2026-12-26 (all timestamps in local Brussels time, second-accurate)
 - **Network:** Kaspa Testnet-14 (`testnet-14` only; mainnet untouched)
@@ -11,16 +11,16 @@
 
 ## 1. Executive Summary — Three Core Datapoints
 
-This Phase 1 study had two goals before launching longer mixed-rail runs: (1) measure each host's isolated solo throughput ceiling and find our combined 3-machine ceiling on live TN14 with exact 4-way on-chain attribution, and (2) prove **3 consecutive clean 5-minute synchronized 3-machine bursts** with full network recovery (`mempool = 0`) between runs, measuring **fees**, **confirmation times**, and **node stability** directly from mined blocks (Evidence A).
+This Phase 1 study had two goals before launching longer mixed-rail runs: (1) measure each host's isolated solo throughput baseline and push our combined 3-machine setup on live TN14 with exact 4-way on-chain attribution, and (2) prove **3 consecutive clean 5-minute synchronized 3-machine bursts** with full network recovery (`mempool = 0`) between runs, measuring **fees**, **confirmation times**, and **node stability** directly from mined blocks (Evidence A).
 
-1. **Throughput & True Consensus Ceiling:**
-   - **Isolated 60-second solo ceilings (100% mined on-chain):** Mini PC `630.13 tx/s` (peak 10 s `700.8 tx/s`), Linux host `756.48 tx/s` (peak 10 s `818.5 tx/s`), Desktop workstation `2,192.55 tx/s` (peak 10 s `2,532.8 tx/s`). Sum of isolated solo ceilings: **`3,579.16 tx/s`**.
+1. **Observed Throughput (Pending Adversarial Cross-Audit — No Network Limit Claimed):**
+   - **Isolated 60-second solo host baselines (100% mined on-chain):** Mini PC `630.13 tx/s` (peak 10 s `700.8 tx/s`), Linux host `756.48 tx/s` (peak 10 s `818.5 tx/s`), Desktop workstation `2,192.55 tx/s` (peak 10 s `2,532.8 tx/s`). Sum of isolated solo rates: **`3,579.16 tx/s`**.
    - **3 consecutive clean 5-minute combined bursts (all 3 hosts firing in 1-second lockstep):**
      - **Burst #1:** `590,180` unique mined non-coinbase txs (exact `0`-tx delta between Desktop and Mini PC nodes), **`1,940.33 tx/s`** 5m mean, **`1,989.22 tx/s`** peak 1m, **`2,339.0 tx/s`** peak 10 s, `4.03 s` drain to `mempool = 0`.
      - **Burst #2:** `656,199` unique mined non-coinbase txs on Desktop (`656,317` on Mini PC), **`2,162.04 tx/s`** 5m mean, **`2,176.47 tx/s`** peak 1m, **`2,563.2 tx/s`** peak 10 s, `2.03 s` drain to `mempool = 0`.
      - **Burst #3:** `650,656` unique mined non-coinbase txs (exact `0`-tx delta between Desktop and Mini PC nodes), **`2,144.24 tx/s`** 5m mean, **`2,217.38 tx/s`** peak 1m, **`2,515.7 tx/s`** peak 10 s, `5.04 s` drain to `mempool = 0`.
      - Combined across the 3 consecutive 5-minute bursts: **`1,897,035` unique mined non-coinbase transactions** in 15 minutes of active burst load.
-   - **Uncapped Mempool-Chained Ceiling Probe (60 s, 40 shards, 16-hop unconfirmed change chaining):** pushed 3-machine submission to **`2,898.1 tx/s`** (`173,887` txs submitted, `0` RPC rejects) and drove Desktop mempool to **`67,988` transactions** (`41k–68k` sustained, **`34.27 s`** drain to `0`), yet actual on-chain mined throughput plateaued at **`1,922.57 tx/s`** (peak 10 s `2,375.4 tx/s`). This proves our ~`2,150–2,220 tx/s` sustained (`2,563 tx/s` peak 10 s) combined bursts hit TN14's real-world 10 BPS GhostDAG block-packing ceiling for 1-in/1-out P2PK (`1,624` mass/tx, `500,000` max block mass, ~25–30% parallel-block template overlap).
+   - **Mempool-Chained Backlog Probe (60 s, 40 shards, 16-hop unconfirmed change chaining):** pushed 3-machine submission to **`2,898.1 tx/s`** (`173,887` txs submitted, `0` RPC rejects) and drove Desktop mempool to **`67,988` transactions** (`41k–68k` sustained, **`34.27 s`** drain to `0`), while actual on-chain mined throughput came in at **`1,922.57 tx/s`** (peak 10 s `2,375.4 tx/s`) — *lower* than Burst #2 (`2,162.04 tx/s` at `6,857` mempool). Per our standing tool-first self-audit rule, we do **not** claim this as a TN14 consensus or block-packing limit: 16-hop unconfirmed parent-to-child chains add template-ordering dependencies and P2P propagation drag (leaving `5,955` chained txs draining on the Linux host), so this setup is queued for adversarial cross-audit with local Grok Build and wider confirmed-UTXO fanout testing.
 
 2. **Fees & Attacker vs. Defender Economics:**
    - Priority feerate climbed from baseline `100 sompi/gram` to **`4,940.1`** (Burst #1), **`4,135.2`** (Burst #2), and **`4,169.1`** (Burst #3); normal feerate peaked at `585.0`, `489.7`, and `493.8` sompi/gram.
@@ -53,14 +53,14 @@ This Phase 1 study had two goals before launching longer mixed-rail runs: (1) me
 
 ---
 
-## 3. Solo Host Ceiling Ladder vs. Combined 3-Machine Bursts
+## 3. Solo Host Baselines vs. Combined 3-Machine Bursts
 
 | Configuration | Workers | UTXOs | Own Mined Txs | Sustained Mined Rate | Peak 10 s Mined | Max Mempool |
 |---|---:|---:|---:|---:|---:|---:|
 | Solo Mini PC (60 s) | 40 | 1,135 | 37,808 | 630.13 tx/s | 700.8 tx/s | 649 |
 | Solo Linux Host (60 s) | 48 | 1,152 | 45,389 | 756.48 tx/s | 818.5 tx/s | 1,160 |
 | Solo Desktop PC (60 s) | 220 | 7,682 | 131,553 | 2,192.55 tx/s | 2,532.8 tx/s | 5,153 |
-| **Sum of Isolated Solo Ceilings** | **308** | **9,969** | — | **3,579.16 tx/s** | — | — |
+| **Sum of Isolated Solo Rates** | **308** | **9,969** | — | **3,579.16 tx/s** | — | — |
 | Combined Burst #1 (300 s) | 308 | 9,969 | 587,762 | 1,940.33 tx/s | 2,339.0 tx/s | 8,649 |
 | Combined Burst #2 (300 s) | 308 | 9,969 | 652,697 | 2,162.04 tx/s | 2,563.2 tx/s | 6,857 |
 | Combined Burst #3 (300 s) | 308 | 9,969 | 648,193 | 2,144.24 tx/s | 2,515.7 tx/s | 6,555 |

@@ -21,7 +21,7 @@ We frame our burst tests around three concrete, realistic incentives that could 
 Sustained steady-state runs (such as our 60-minute Stage 7 and 75-minute Stage 8 runs at ~`314 tx/s` across 26 mixed rails with 0 node crashes and 0 reorgs) already establish that `kaspad` handles long mixed workloads cleanly. A concentrated 5-minute multi-machine burst tests the sharper adversarial cost curve: **how much fee must an attacker burn per 5-minute burst, and how much fee does a legitimate sequencer transaction actually need to land reliably anyway?**
 
 
-In our view, this testing also fits naturally alongside Kaspa's proposed **PQAI** (Post-Quantum and Post-AI) direction being tested on TN14: as hash-based post-quantum signatures (such as `WOTS+C` and `SLH-DSA`) and larger transaction sizes are evaluated on TN14, measuring how the network handles concentrated bursts, fee-market pressure, and sequencer inclusion liveness feels like a practical complement to that work.
+In our view, this testing also fits naturally alongside Kaspa's proposed **PQAI** (Post-Quantum and Post-AI) direction being tested on TN14: as hash-based post-quantum signatures (such as `WOTS+C` and `SLH-DSA`) and larger transaction sizes are evaluated on TN14, measuring how the network handles concentrated bursts, fee-market pressure, and sequencer inclusion liveness feels like a practical complement to that work. Beyond AI-assisted cryptanalysis, the "AI" side of PQAI also has an operational dimension: measuring how much sustained, protocol-valid congestion a single operator assisted by AI tooling and modest multi-machine compute can coordinate.
 
 ---
 

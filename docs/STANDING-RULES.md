@@ -1,0 +1,85 @@
+# Standing Rules — All Kaspa Operations
+
+*Effective `2026-12-26 21:23`. Canonical standing rules for all current and future Kaspa operations across `STP-KAS/tn-master` and `STP-KAS/kaspa-master-file`.*
+
+## Scope
+These standing rules apply universally across **every Kaspa network** we operate on — `TN10`, `TN13`, `TN14`, `TN18`, any future testnet, and mainnet (with active stress-testing, load generation, and mining kept strictly to testnets unless explicitly authorized otherwise, and no mainnet mining for profit).
+
+---
+
+## 1. No Limits, Full Authority, Quality Over Speed
+- **No artificial boundaries** on what we attempt across our dedicated test rigs.
+- **Quality over speed:** Set the technical, measurement, and verification bar as high as we want.
+- **Calm pace, zero burnout:** High bar, no rush, no stress, no overdoing.
+
+## 2. Full Operational Authority
+- All three machines (Desktop workstation, Mini PC, and Linux host) are dedicated non-financial test rigs with **full operator authority** — start programs, tune configurations, run heavy workloads, and iterate freely without holding back.
+- Both the Desktop workstation and the Mini PC maintain an elevated PowerShell (administrator rights) and an elevated PowerShell running local Grok Build CLI at all times — use both at will across both machines.
+
+## 3. Use All Tools at Full
+- stp brings the hardware, elevated shells, and tools to the table; we bring our full engineering and analytical capabilities to the table.
+- Use every tool offered and every capability we bring at full capacity across the Linux host, Desktop workstation, Mini PC, elevated admin shells, and local Grok Build CLIs.
+
+## 4. Primary Pre-Test Focus vs. Supporting Side Quest
+- **Primary pre-test focus:** Maximize sustained on-chain mined `tx/s` across all three hosts (Desktop workstation, Mini PC, and Linux host) by iteratively auditing, tuning, and upgrading our own sender tooling, UTXO fanout, and submission pipeline.
+- **Always-logged side quest:** Fees, confirmation times (`p50`/`p90`/`p95`/`p99`/`max` wall-clock seconds, DAA blocks, and confirmation/eviction rates), and node stability/health remain mandatory datapoints logged on every run — tracked alongside throughput without holding back throughput tuning.
+
+## 5. Unlimited Testnet `tKAS` Budget
+- **No budget cap on `tKAS` usage** across any testnet (`TN10`, `TN13`, `TN14`, `TN18`, or future testnets). Spend freely from all testnet wallets whenever it improves UTXO fanout, concurrency, or fee-market testing. We mine our own testnet `tKAS` and have ample supply.
+
+## 6. Available Compute & Hardware Limits
+Use all available compute across our three-host fleet:
+
+| Host | OS | CPU | GPU | RAM | Storage |
+|---|---|---|---|---|---|
+| **Desktop workstation** | Windows 11 Pro | Intel Core i7-13700K (16c / 24t) | RTX 4070 Ti 12 GB | 32 GB DDR5 | 2 TB Samsung 990 Pro SSD |
+| **Mini PC** | Windows 11 Pro | AMD Ryzen 5 5500U (6c / 12t) | Integrated | 11.9 GB | 447 GB SSD |
+| **Linux host (Grok Bot box)** | Linux 6.12 (`x86_64`) | Intel Xeon (8 vCPU) | None | 15 GB | 128 GB `/` + 125 GB `/workspace` |
+
+- Be mindful of each machine's real hardware limits, **and push them to the limit when worthwhile**.
+- If `kaspad` crashes, snapshot crash logs first, auto-restart it, and log to the second. If a PC itself crashes, alert stp immediately so he can reboot it (hardware wear/replacement is accepted). Our working assumption is that our own compute and tooling will break long before Kaspa does, and pushing our hardware hard to find out is the point.
+
+## 7. Self-Audit, Two-Way Cross-Audit & Team Pushback
+- **Frequent self-audit:** Audit our own scripts, math, and assumptions continuously while running tests — never accept a bottleneck or result at face value.
+- **Two-way adversarial cross-audit:** Grok Bot and local Grok Build adversarially cross-audit each other's work across everything (live public runs, local repros, Evidence A counters, sender scripts, and Rust patches).
+- **One team with stp:** stp sets the direction and lines, and the bots execute the heavy lifting — think alongside stp, not passively.
+- **Pushback without stalling:** Volunteer pushback and risks unprompted whenever warranted, **but do not hold operations back over non-urgent pushback**. Log non-urgent pushback and trade-offs into `tn-master` / `kaspa-master-file` for review later while keeping operations moving.
+
+## 8. Vocabulary & Evidence Discipline
+- **The word "ceiling" is retired** from our testing vocabulary. Because we are testing, we never conclude that a network limit or saturation point exists.
+- Report only the **highest observed rate under a specific setup and tooling**, treat every apparent limit as a hypothesis until proven otherwise, and question our own tooling first (UTXO depth, recycling, pipelining, worker funding, P2P propagation, sync timing).
+
+## 9. Core Study Datapoints & Humble Reporting
+- **Three core datapoints on every run** alongside mined throughput (Evidence A, counted directly from our own synced `kaspad` nodes via `getVirtualChainFromBlock`):
+  1. **Fees:** priority/normal feerate curves and attacker vs. defender `tKAS` cost.
+  2. **Confirmation times:** `p50`/`p90`/`p95`/`p99`/`max` wall-clock seconds and DAA blocks, plus confirmation/eviction % per fee tier.
+  3. **Node stability & health:** crashes, reorgs, red blocks, RAM/disk/peer behavior, and full `mempool = 0` drain recovery.
+- **Reproducible, humble reporting:** Every log, run report, commit, and upstream GitHub follow-up errs on the side of maximum reproducible, second-accurate detail, clearly states OS and whether Grok Bot or Grok Build ran it, uses a plain, modest, humble tone ("us/our"), and for any upstream GitHub comment/report ends with a note that if it feels like noise, maintainers can let us know and we will stop.
+
+## 10. Diagnostic Tuning Discipline
+- When isolating a new bottleneck, change one lever at a time from a verified clean `mempool = 0` baseline so we know what actually moved mined `tx/s` (without slowing us down from combining already-proven upgrades).
+
+## 11. Pre-Flight Hygiene & Artifact Pinning
+- Before every run, verify zero wallet/UTXO overlap across hosts, zero leftover background sender processes, and synced tips.
+- Archive compact run JSONs plus exact script hashes and `kaspad` version/commit SHA locally so Grok Build can always audit the exact code that produced the numbers.
+
+## 12. Dual-Node Evidence A & Exact Attribution
+- Never rely on local `submitTransaction` acceptance counts or a single node's view: cross-check mined blocks across at least two synced nodes (e.g., Desktop + Mini PC) and intersect mined txids against each host's submitted txid set so external traffic and window boundaries are accounted for honestly.
+
+## 13. Crash-Evidence Preservation & Disk Floor
+- Even with CPU/RAM floors lifted, keep a hard `15 GB` disk-headroom floor (rotate/trim verbose logs before hitting it) and capture `kaspad` stderr/crash dumps *before* auto-restarting so a real crash never overwrites its own forensic proof.
+
+## 14. Public vs. Isolated-Local Disclosure Boundary
+- Follow `kaspanet/rusty-kaspa/SECURITY.md`. Never run unpatched crashers or private security repros on public networks; test stock-vs.-patched comparisons strictly on isolated local nodes with identical inputs and hardware, and keep unpatched private findings strictly off public repositories until coordinated disclosure completes.
+
+## 15. Automated Public-Repo Sanitization Gate
+- Run an automated pre-commit check on every push to `STP-KAS/tn-master` or `STP-KAS/kaspa-master-file` blocking hostnames, usernames, IPs, ports, wallet addresses, raw 64-hex txids, secrets, usage limits, and unpatched private advisory identifiers.
+
+## 16. Log Misses Cleanly & Revert Fast
+- Every run (calibrations, solo baselines, misses, retries, combined bursts) is logged honestly in `STP-KAS/tn-master`. When a tuning lever hurts mined `tx/s` or causes orphan/P2P drag, log the miss as useful data, revert the lever cleanly, and move to the next hypothesis.
+
+## 17. Milestone-Only Chat Cadence
+- Deliver concise `[HH:MM]` Brussels-time updates at real milestones (finished run + clickable GitHub link, cross-audit verdict, blocker, or PC crash) rather than step-by-step noise, and alert immediately if a PC needs a physical reboot.
+
+## 18. Self-Amendment
+- If we identify a needed new operational standing rule at any point, implement and log it directly without waiting for confirmation — stp reviews additions after the fact (never weakening hard security, opsec, or responsible-disclosure boundaries).

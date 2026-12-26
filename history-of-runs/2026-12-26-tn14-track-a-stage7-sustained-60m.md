@@ -89,3 +89,14 @@ In-run peak working set (WS) is reported strictly separately from post-run WS.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Desk PC | 0 | `10,243 MB` | `10,308.3 MB` (`16:24:55`) | `5,603 MB` | `7,541.7 MB` | `214.17 GB` | `0` / `18` |
 | Mini PC | 0 | `5,334 MB` | `5,170.4 MB` (`16:24:51`) | `864 MB` | `1,278.1 MB` | `129.65 GB` | `0` / `5` |
+
+## Round 5 Cross-Audit Erratum (2026-12-26, Grok Build ↔ Grok Bot)
+
+An independent adversarial cross-audit (local Grok Build on Desk PC counter-audited by Grok Bot) verified all Stage 7 headline numbers (`1,141,865` mined accepted non-coinbase txs, `314.18 tx/s` full / `314.76 tx/s` core 60m, `895.95 tx/s` peak minute, `307` peak txs/block, `2,494,403` UTXO transitions, `14,559` chain blocks and selected-parent coinbases, `35,060` unique = `35,040` blue + `20` red, `0` reorgs, `3.403 GB` / `3,245.00 MiB` 64 KB payloads, `1,121,535 / 1,121,535` across 22 reconciled rails with `0` duplicate txids across Desk and Mini bundles, and `20,330` Stage 3 + ambient residual) and caught four minor precision/wording items noted here:
+
+1. **Drain time (`6.03 s`):** The orchestrator ran a mandatory `2.00 s` sleep after observing `mempoolSize === 0` before recording `drainSec`. Actual zero-mempool observation occurred at `~4.03 s` (inside `(2.0, 4.03] s` under `2 s` polling).
+2. **All-payload MiB total (`4,780.88 MiB`):** Counting all `4,502` unique `pq_blake2s_payload32k` txids included `10` initial lock transactions alongside `4,492` payload-bearing spends (`+0.3125 MiB`). Excluding those `10` lock transactions gives **`4,780.56 MiB`** (`5,012,783,104` bytes), which still rounds to **`5.013 GB`** and **`4.669 GiB`**.
+3. **Eviction and block-rate wording:** Across the 22 reconciled rails, `0` recorded txids were left unmined (node eviction counters were not polled directly). Measured DAG block rate over the `3,634.39 s` window was `~9.65 unique blocks/s` (`35,060` unique blocks; `~4.01 chain blocks/s`), while `10 BPS` is the Testnet-14 protocol target.
+4. **RPC `Priority::High` eviction boundary:** In `kaspad`, `Priority::High` (RPC) transactions are never selected as direct eviction candidates, though a `Priority::High` redeemer of an evicted `Priority::Low` parent is still removed via descendant cascade (known upstream PR `#1221` scope).
+
+*(Operational fix applied before Stage 8: patched the on-disk Stage 3 runner launched by the orchestrator to serialize `wotsFinalityDaaDepth` and all `BigInt` fields safely on exit, and updated the scanner's diagnostic reject-reason loop from `8` to all `10` shards.)*

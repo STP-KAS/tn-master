@@ -2,116 +2,94 @@
 >
 > **Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning. Treat this as a fixed operational input rather than something the operator needs to filter or conform away.
 
-# tn-master: every TN10 run, one map
+# tn-master: Kaspa testnet load runs, one map
 
-TN10 runs (called storms until 3 Dec 2026) are load tests we ran on Kaspa's Testnet-10 from 18 Sep 2026 on: many senders pushing simple transactions at public and private nodes, then covenant families, then counting what the chain actually accepted. This repo holds no raw data. It links into each run repo.
+This repository is the index for our Kaspa testnet load tests — starting on Testnet-10 (`TN10`, 18 Sep – 24 Dec 2026) and continuing on Testnet-14 (`TN14`, 25 Dec 2026 onward). We push multi-host transactions, covenants, payloads, and post-quantum opcodes against our own synced `kaspad` nodes and count what the chain actually mines (Evidence A). This repo holds no raw data; it maps every run, finding, and rule.
 
-## Read this repo in this order (Site Map)
+---
 
-1. [DISCLAIMER.md](DISCLAIMER.md): experimental framing, Storm default operating parameter, and certainty labels.
-2. [docs/STANDING-RULES.md](docs/STANDING-RULES.md): our 24 operational standing rules (testnet scope, Evidence A, multi-host attribution, cross-audits, Storm parameter, and disclaimers).
-3. [history-of-runs/README.md](history-of-runs/README.md): every run, newest first, each linked to its analysis (TN14 active runs + TN10 archive).
-4. [FINDINGS.md](FINDINGS.md): numbered findings and evidence links.
-5. [RECAP.md](RECAP.md): ordered index of the 18 Sep – 15 Nov 2026 TN10 rows, one outcome line each.
-6. [repos/INDEX.md](repos/INDEX.md): class, status, lesson, and finding numbers.
-7. [history/TIMELINE.md](history/TIMELINE.md): one line per day, each linked to its analysis.
-8. [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md): notes from pre-run 9 on. Observations only. Our methods may be wrong.
+## Site Map
 
-Review of 34 pushbacks (O1–O34), re-read 15 Nov 2026: [pushback-review/](pushback-review/README.md).
+```text
+tn-master/
+  README.md                 this landing page and site map
+  DISCLAIMER.md             experimental framing, Storm parameter, certainty labels
+  docs/
+    STANDING-RULES.md       our 24 operational standing rules (start here)
+    NEURON.md               run-indexing protocol ("every neuron uploads")
+    LESSONS.md              operational lessons learned
+    OPEN-QUESTIONS.md       what still needs testing
+    PUBLIC-NODE.md          public testnet peer + modest CPU miner playbook
+    2026-12-26-tn14-sequencer-liveness-intent.md   active TN14 test program
+    2026-12-21-kaspa-sequencing-study.md           narrow sequencing study
+    2026-12-20-tn10-v230-field-report.md           v2.3.0 live field report
+  history-of-runs/          newest-first index and all new run reports (TN14 + Dec TN10)
+  history/                  TN10 chronological archive (MASTER.md, TIMELINE.md, storms/)
+  credits/                  Kaspa Pulse attribution and independent external counts
+  pushback-review/          review of 34 pushbacks (O1–O34), re-read 15 Nov 2026
+  repos/                    INDEX.md (every run repo) and RENAME-LOG.md
+  FINDINGS.md               numbered findings with certainty labels and sources
+  METRICS.md                tx/s vocabulary, Evidence A, Kaspa Pulse counter, base load
+  RECAP.md                  ordered index of the 18 Sep – 15 Nov 2026 TN10 rows (1–99)
+  WHAT-WHY-HOW.md           what a run is, why we run them, and how we measure
+  PLAYBOOK.md               pre-run playbook
+  OBSERVED-FOR-DEVELOPERS.md  raw observations from pre-run 9 onward
+  ADVICE-TO-DEVELOPERS.md   practical notes for builders (fees, coin selection, measuring)
+```
 
-Consolidated `2026-12-20` TN10 `kaspad v2.3.0` Live Field Report (Findings 216–254): [docs/2026-12-20-tn10-v230-field-report.md](docs/2026-12-20-tn10-v230-field-report.md).
+### Quick Navigation
 
-**History of runs:** [history-of-runs/](history-of-runs/README.md) is one index of every run we logged, newest first. The older [history/](history/README.md) pages stay where they were.
+| Section / Folder | Start Here | What's Inside |
+| --- | --- | --- |
+| **Rules & Disclaimer** | [docs/STANDING-RULES.md](docs/STANDING-RULES.md) · [DISCLAIMER.md](DISCLAIMER.md) | All 24 operational standing rules, Storm operating parameter, testnet-only scope, Evidence A, certainty labels |
+| **Active & Recent Runs** | [history-of-runs/README.md](history-of-runs/README.md) | Single newest-first index for all TN14 and December TN10 run reports |
+| **Docs & Playbooks** | [docs/2026-12-26-tn14-sequencer-liveness-intent.md](docs/2026-12-26-tn14-sequencer-liveness-intent.md) · [docs/NEURON.md](docs/NEURON.md) · [docs/LESSONS.md](docs/LESSONS.md) | Current TN14 intent, run protocol, lessons, open questions ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)), public node setup ([docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md)), sequencing study ([docs/2026-12-21-kaspa-sequencing-study.md](docs/2026-12-21-kaspa-sequencing-study.md)), field report ([docs/2026-12-20-tn10-v230-field-report.md](docs/2026-12-20-tn10-v230-field-report.md)) |
+| **Findings & Metrics** | [FINDINGS.md](FINDINGS.md) · [METRICS.md](METRICS.md) · [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md) | Numbered findings, Evidence A counting rules, 2-minute TN10 synthesis ([history-of-runs/2026-12-21-tn-master-full-synthesis.md](history-of-runs/2026-12-21-tn-master-full-synthesis.md)) |
+| **Developer Notes** | [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md) · [ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md) · [PLAYBOOK.md](PLAYBOOK.md) | Builder notes on fees, re-broadcast, coin selection, and measuring; PR `#1148` notes ([tn10-lowio-1148-notes](https://github.com/STP-KAS/tn10-lowio-1148-notes)) |
+| **History (TN10 Archive)** | [history/TIMELINE.md](history/TIMELINE.md) · [history/MASTER.md](history/MASTER.md) · [history/storms/](history/storms/README.md) | Legacy TN10 archive (called "storms" until 3 Dec 2026; folder names kept for link stability) |
+| **Repo Index & Recap** | [repos/INDEX.md](repos/INDEX.md) · [RECAP.md](RECAP.md) · [repos/RENAME-LOG.md](repos/RENAME-LOG.md) | Every historical run repo, class, status, and rename log |
+| **Credits** | [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md) | Kaspa Pulse attribution, external node counts, and every change we made from his feedback |
+| **Pushback Review** | [pushback-review/](pushback-review/README.md) | Read-only audit of 34 pushbacks (`O1–O34`), re-read 15 Nov 2026 |
 
-**20–21 Dec 2026, `kaspad v2.3.0` Phases 1 to 5B (run with Grok Bot):** after a BIOS `1846` / microcode `0x0133` update, our desk node ran crash-free through 30- and 60-minute pure P2PK soaks and then mixed workloads ("rails") with SilverScript covenants. Counted from our own node's mined blocks (`getVirtualChainFromBlock`, not Pulse's count): Phases 3A and 3A-r2 missed 1,000 tx/s on-chain; 3A-r3 held `1,051.2 tx/s`; Phase 4 mined `3,420,752` in one hour; Phase 5B filled the `1,000,000`-tx mempool cap, mined `2,050,417` and showed the cap admits without fee-based eviction. Summary: [history-of-runs/2026-12-21-v230-phases-1-to-5b.md](history-of-runs/2026-12-21-v230-phases-1-to-5b.md); Findings 243–254.
-
-**Every neuron uploads.** A neuron is one run repo, one clock, one question. The day it is created, it gets a row here. The hour the clock closes, the result or the miss is written here. Success and failure both stay. The page is [docs/NEURON.md](docs/NEURON.md). Read it before a test starts.
+---
 
 > ## Thank you, Kaspa Pulse ([@gokugalax](https://x.com/gokugalax), [kaspapulse.com](https://kaspapulse.com))
 >
 > Since 4 Oct 2026 Kaspa Pulse has counted our runs from the outside, on his own two nodes, and he shaped how we run and count them. These pages rest on his work:
 >
-> - **The node-dead rule.** A sender stops when its node is dead (RPC failing, not synced, lag over 60 s, or DAA still for 30 s); a failed submit is a reject, never "sent". He spotted our senders firing at a dead node on 9-10 Oct.
+> - **The node-dead rule.** A sender stops when its node is dead (RPC failing, not synced, lag over 60 s, or DAA still for 30 s); a failed submit is a reject, never "sent". He spotted our senders firing at a dead node on 9–10 Oct.
 > - **The chain count right after END,** on non-archival nodes, before pruning removes the blocks. Every run since 10 Oct has a COUNT step because of him.
 > - **The "accepted in blocks" counter:** independent counts by Kaspa Pulse — accepted in block counts on two external nodes, per UTC minute, by block time. It is the cross-check for every headline here ([METRICS.md](METRICS.md)).
 > - **The base-load figure:** TN10 carries about **56 tx/s** of base load. Every network count on these pages includes it.
 >
 > Every input he gave and what we changed: **[credits/KASPA-PULSE.md](credits/KASPA-PULSE.md)**.
 
+---
+
 ## Key runs and milestones
 
-Every run we logged, newest first, each with a link to its analysis: **[history-of-runs/README.md](history-of-runs/README.md)**. The longer per-run headline table for 18 Sep – 15 Nov 2026 moved, unchanged, to [history-of-runs/storm-headlines-2026-09-18-to-11-15.md](history-of-runs/storm-headlines-2026-09-18-to-11-15.md). Counters differ between periods; read [METRICS.md](METRICS.md) before comparing rows. Network counts include TN10 base load of about 56 tx/s (Kaspa Pulse).
+Newest first for active TN14 runs, followed by the TN10 milestone archive. Full index: **[history-of-runs/README.md](history-of-runs/README.md)**. Earlier 18 Sep – 15 Nov 2026 per-run headlines: [history-of-runs/storm-headlines-2026-09-18-to-11-15.md](history-of-runs/storm-headlines-2026-09-18-to-11-15.md). Counters differ across eras — read [METRICS.md](METRICS.md) before comparing rows.
+
+### Active TN14 Milestones (25–26 Dec 2026)
+
+| When | What | Verified Result (Evidence A) | Report |
+| --- | --- | --- | --- |
+| 26 Dec | TN14 Wave 2 — v1 mass probe & uniform `all-25x` collision reduction (`Tune-4A..6`, 3 hosts, Grok Bot + Grok Build cross-audit) | `Tune-6` (300 s): **`2,589.07 tx/s`** (`776,722` mined, dup share cut `14.39% → 10.19%`, `0` reorgs, `0` reds, `0`-tx dual-node diff); `Tune-4A` (120 s): **`2,637.30 tx/s`** (peak 10 s `3,261.70 tx/s`) | [run page](history-of-runs/2026-12-26-tn14-v1-mass-and-collision-tuning.md) |
+| 26 Dec | TN14 Wave 1 — 3-machine max-TPS tuning (`Tune-1..3`, Grok Bot + Grok Build Round 8 cross-audit) | `Tune-3` (300 s): **`2,374.74 tx/s`** (`712,423` mined, `0` reorgs, `0`-tx Desk/Mini diff) | [run page](history-of-runs/2026-12-26-tn14-max-tps-tuning-3machine.md) |
+| 26 Dec | TN14 Track A Stage 8 — 75-min sustained 26 mixed rails + PQ opcodes (Grok Bot + Grok Build cross-audit) | **`1,424,195`** mined non-coinbase txs, `0` crashes, `0` reorgs | [run page](history-of-runs/2026-12-26-tn14-track-a-stage8-sustained-75m.md) |
+| 25 Dec | TN14 at-scale multi-rail, covenant & PQ run + TN14 cutover (Grok Bot) | `869,304` mined txs, `272.532 MB` payloads, `0` reds, `0` crashes; `OpWotsC` / `OpSphincs` PQ study cross-logged | [at-scale](history-of-runs/2026-12-25-tn14-at-scale-stress-run.md) · [cutover](history-of-runs/2026-12-25-tn14-cutover.md) · [PQ study](history-of-runs/2026-12-25-tn14-pq-wots-sphincs-study.md) |
+
+### TN10 Milestone Archive (18 Sep – 24 Dec 2026)
 
 | When | What | Number (counter) | Analysis |
-|---|---|---|---|
-| 18–21 Sep | Farm mining stress, up to 150 CPU miners on one TN10 node | not a tx rate | [storm page](history/storms/2026-09-18.md) |
-| 25–26 Sep | Break test, then rounds 2–6 with vprogs | round 4 held 1,219 accepted tx/s for 1 h 32 min | [storm page](history/storms/2026-09-25.md) |
-| 1–3 Oct | Box run, legs L1–L4 | 58.9M included, best minute 4,253 tx/s (own, included) | [storm page](history/storms/2026-10-01.md) |
-| 6–7 Oct | Build desk | 2,207 tx/s seen accepted for 6 h | [storm page](history/storms/2026-10-06.md) |
-| 7 Oct | Mass ceiling | about 3,040 tx/s (block reading, capacity) | [storm page](history/storms/2026-10-07.md) |
-| 9–10 Oct | Friday night run | 7,541,103 in blocks (Kaspa Pulse, accepted in blocks) | [storm page](history/storms/2026-10-09.md) |
-| 11 Oct | Flat-out run on one clock | peak complete minute 3,583.1, mean 2,833.1 tx/s (network unique) | [storm page](history/storms/2026-10-11.md) |
-| 29 Oct | Covenant families in parallel | 0.81 / 1.96 / 3.24 hops/s for 1 / 2 / 4 families | [storm page](history/storms/2026-10-29.md) |
-| 7 Nov | Covenant families 1, 2, 4, 8 | failed window, no load | [storm page](history/storms/2026-11-07.md) |
-| 8 Nov | Rehearsal and confirmation | confirmation desk load mean 3,006.8 over 2,700 s | [storm page](history/storms/2026-11-08.md) |
-| 10 Nov – 15 Nov | Pre-runs 1–49 of the rehearsal | one result per pre-run | [storm page](history/storms/2026-11-11-prerun.md), [headline table](history-of-runs/storm-headlines-2026-09-18-to-11-15.md) |
-| 1 Dec | Payment-only test, question 4,000 tx/s for one hour | best minute 2,525.6 included; desk kaspad crashed twice | [storm page](history/storms/2026-12-01.md) |
-| 20 Dec | `kaspad v2.3.0` limits, congestion, covenants, crash isolation (run with Grok Bot) | Findings 216–242 | [run page](history-of-runs/2026-12-20-v230-runs.md) |
-| 20–21 Dec | BIOS `1846` / microcode `0x0133`, then Phases 1 to 5B (run with Grok Bot) | 3A-r3 1,051.2 tx/s mined; Phase 4 3,420,752 mined in 1 h; Phase 5B 2,050,417 mined with the 1,000,000-tx mempool cap reached (our desk node, not Pulse's count) | [run page](history-of-runs/2026-12-21-v230-phases-1-to-5b.md), Findings 243–254 |
-| 21–22 Dec | `kaspad v2.3.0` Phase 6A–6C: covenants & bulk data at scale, fee wars, 3×20-min repeatability & 3-hour hold (run with Grok Bot) | 6A: `32 KB` `1.501 MB/s`, `ArgentTicket` `1,161.89 tx/s`; 6B: fee wars `99.96%` flip; 6B-scale: `3×20m` repeatability (`2.07M` mined); **6C 3-hr hold**: **`13.20M` mined (`1,222.23 tx/s` = `805.65` P2PK + `399.78` 6 rails, `4.11–4.22M g/s` = `82.2–84.3%`, `0` rej, `0` crashes)** (our desk node, not Pulse's count) | [run page](history-of-runs/2026-12-21-v230-phase6-covenants-at-scale.md), [Finding 256](FINDINGS.md#finding-256--tn10-v230-phase-6a-individual-rail-ceilings-at-scale-32-kb-bulk-packing-sweet-spot-1501-mbs-covenants-up-to-116189-txs-mined--kip-9-storage-mass-cliff-2026-12-21-evidence-a--run-with-grok-bot), [Finding 257](FINDINGS.md#finding-257--tn10-v230-phase-6b-10-minute-sustained-all-6-rails-stability-64399-txs-356m-gs--711-of-10-bps-mass-ceiling-0-rejects--multi-rail-fee-market-wars-proving-sompig-priority-flip-2026-12-21-evidence-a--run-with-grok-bot), [Finding 258](FINDINGS.md#finding-258--tn10-v230-phase-6b-scale-true-simultaneous-6-rail-l1-dag-saturation-knee-399436m-gs--8087-of-50m-gs--320-minute-repeatability-r1-vs-r3-within-3442-207m-mined-in-60-min-0-crashes-2026-12-21-evidence-a--run-with-grok-bot), [Finding 259](FINDINGS.md#finding-259--tn10-v230-phase-6c-3-hour-sustained-hold-of-all-6-rails--800-txs-p2pk-congestion-13200761-mined--122223-txs-80565-txs-p2pk-39978-txs-6-rails-411422m-gs--822843-0-rejects-0-crashes-2026-12-2122-evidence-a--run-with-grok-bot) |
-| 22 Dec | `kaspad v2.3.0` Phase 7: single-lane open lineage and hash fan-in during a live mixed rail (run with Grok Build) | `92/92` covenant txs mined; fan-in `N=18` fork `151,896 g`, Join sigscript `9,447 B`; 15-min rail `1,056,157` mined (`1,172.89 tx/s`). Phase 6 benchmarks unchanged (`1,222.23 tx/s` 3-hour hold stays) | [run page](history-of-runs/2026-12-22-v230-phase7-under-load.md), [playbook](docs/2026-12-22-phase7-covenants-under-load.md), Findings 260–261 |
-| 22 Dec | `kaspad v2.3.0` Phase 7 scale: shard waves and repeated open lineage on the saturated rail (run with Grok Build) | `373/373` covenant txs mined; settle wave `690–1,477 ms` at `S = 1…16`; 20-min rail `1,423,795` mined (`1,185.94 tx/s`). Phase 6 benchmarks unchanged (`1,222.23 tx/s` 3-hour hold stays) | [run page](history-of-runs/2026-12-22-v230-phase7-scale.md), [playbook](docs/2026-12-22-phase7-scale.md), Finding 262 |
-| 22 Dec | Plan only: quiet, one-fee six-rail hour, quiet (`21:00–22:40` UTC). Not a result | No new count. Six rails at `200 sompi/g` for the middle hour. Published ceilings stay | [plan](docs/2026-12-22-quiet-load-quiet.md) |
-| 22 Dec | Quiet / one-fee six-rail hour / quiet (run with Grok Build). Result of that plan | `2,816,840` mined non-coinbase (`782.32 tx/s`); ours `766.29 tx/s`. Estimated mass `2.980M g/s` (`59.60%`). Agenc submitted `0`. Fifteen ordinary payments. Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays) | [run page](history-of-runs/2026-12-22-v230-quiet-load-hour.md), Finding 263 |
-| 23 Dec | Plan only: the same six rails as the 22 Dec hour, `03:00–06:00` UTC, with about `100,000` payments on top at five fee rates. Not a result | No new count. Rails at `200` sompi/g. Payment rates `100`, `200`, `500`, `1,000`, `2,000` sompi/g. Published ceilings stay | [plan](docs/2026-12-23-fee-competition.md) |
-| 23 Dec | Five short six-rail rounds with `108,023` payments on top (run with Grok Build). Result of that plan | Five clocks, `794,002` mined non-coinbase across them. Not a rate and not a new ceiling (`1,222.23 tx/s` 3-hour hold stays). Window closed `06:00` UTC. Payment ids off the repo | [run page](history-of-runs/2026-12-23-v230-fee-rounds.md), Finding 264 |
-| 23 Dec | 90-minute six-rail hold at a higher lane count, no payments on top (run with Grok Build) | `4,354,688` mined non-coinbase (`806.30 tx/s`); ours `790.66 tx/s`. Estimated mass `3.462M g/s` (`69.24%`). Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays). Ids off the repo | [run page](history-of-runs/2026-12-23-v230-scale-hold.md), Finding 265 |
-| 23 Dec | 90-minute scale rails plus a thin sender (run with Grok Build) | `5,029,320` mined non-coinbase (`931.36 tx/s`); ours `824.08 tx/s` (`755.76` six rails + `68.32` sender). Estimated mass `3.497M g/s` (`69.94%`). Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays). Ids off the repo | [run page](history-of-runs/2026-12-23-v230-flood-hold.md), Finding 266 |
-| 25 Dec | TN10 teardown and TN14 cutover (run with Grok Bot). Not a load run | Desk and mini TN14 nodes synced on `v2.3.0-tn14.1`; `STP Desk` miner 11.60–11.73 Mhash/s (8 threads), `STP Mini` miner 1.39–1.49 Mhash/s (2 threads). Elevated TN10 node and miner still running on the mini PC | [cutover log](history-of-runs/2026-12-25-tn14-cutover.md) |
-| 25 Dec | TN14 `pq` study of `OpWotsC` and `OpSphincs` (cross-log from `kaspa-ots-note`, not a TN10 run) | Live isolated TN14: 1-input `OpWotsC` 27.64 ms; unpatched `Shake192f` 750.00 ms (1.33 BPS) vs local repricing patch 31.91 ms (31.37 BPS, 0.00 s lag); 94 B hybrid vault live on stock TN14; merged PR #1214 (`045eb46a`) verified 18.45–26.40 ms across all 12 sets (34.31 BPS) + 56k-case `slh-dsa` & 54k-case `OpWotsC` audits (0 panics) + live `OpSigHash` 348.85 ms consensus DoS on `045eb46a`. Not a TN10 result | [note](history-of-runs/2026-12-25-tn14-pq-wots-sphincs-study.md) |
-| 24 Dec | Aborted 12-hour rails, and two node aborts (run with Grok Build). Not a result | Clock stopped at minute `416` of `720`. Desk and Mini `v2.3.0` processes aborted on the mempool byte check. The link was checked and was up. The overshoot after eviction is unexplained. Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays) | [run page](history-of-runs/2026-12-24-v230-rails-12h-aborted.md), Findings 267 and 268 |
-| 24 Dec | 12-hour rails restarted, with a low extra rail (run with Grok Build). Start only, clock still open | Same 80 percent rails from `08:29:54` to `20:29:54` Brussels. The clock is the stop. At `09:28` a low slice of the kaspa-ots-note load (`2` flood, `1` swap, `1` mint analog, `pipe = 1`, `200 sompi/g`). No rate kept. Estimate at minute `346`, not a count: about `24,510,000` non-coinbase if that pace held. The byte assert can still stop it. Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays) | [start](history-of-runs/2026-12-24-v230-rails-12h-restart.md), Finding 269 |
-| 24 Dec | Repeat 12-hour rails aborted at minute 597 (run with Grok Build). Not a result | Desk `v2.3.0` aborted at `18:27:54.969` on the same byte check. The line includes the new transaction: over by `143,961` bytes at about `6,000` transactions. Make-room-or-reject did neither. The Mini had no outage. Partial `20,347,381` non-coinbase is not a rate. Not a new ceiling (`1,222.23 tx/s` 3-hour hold stays) | [abort](history-of-runs/2026-12-24-v230-rails-12h-repeat-abort.md), Finding 270 |
-| 14 Sep – 21 Dec | Full synthesis of all runs (not a new run) | Findings 1–254 on one page: eras, conclusions, open questions, logging audit | [synthesis](history-of-runs/2026-12-21-tn-master-full-synthesis.md), [Finding 255](FINDINGS.md#finding-255--full-tn-master-synthesis-14-sep-to-21-dec-2026-findings-1254-not-a-new-run-evidence-a-for-cited-run-numbers-hypothetical-outlook-marked-as-such--grok-bot) |
-
-## Map
-
-```
-tn-master/
-  README.md                 this page
-  WHAT-WHY-HOW.md           what we test, why, how
-  METRICS.md                TPS vs tx/s: one vocabulary, Kaspa Pulse's counter, base load
-  FINDINGS.md               numbered findings, each with a label and a source
-  PLAYBOOK.md               current pre-run playbook (from pre-run 9, plus lessons)
-  ADVICE-TO-DEVELOPERS.md   what we would tell a builder, from what we saw
-  history-of-runs/          every run, one index; the folder for all new run reports
-  history/storms/           legacy name for runs to 3 Dec (called storms then), kept for links
-  history/                  MASTER.md (every run), TIMELINE.md, storms/ (one page per run)
-  credits/                  KASPA-PULSE.md (every input and what we changed), kaspa-pulse/ (his counts)
-  repos/                    INDEX.md (every run repo), RENAME-LOG.md (old -> new names)
-  docs/                     playbooks and reference: NEURON.md, LESSONS.md, OPEN-QUESTIONS.md (20 Dec reports stay here)
-  docs/PUBLIC-NODE.md       public-node playbook (paste on the small PC)
-```
-
-| Page | What |
-|---|---|
-| [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md) | What a run is, why we run them, how (nodes, senders, clock, counting) |
-| [METRICS.md](METRICS.md) | One vocabulary for tx/s; Kaspa Pulse's "accepted in blocks" counter; base load |
-| [FINDINGS.md](FINDINGS.md) | Numbered findings with labels and sources |
-| [PLAYBOOK.md](PLAYBOOK.md) | Current playbook for the 11.11 rehearsal and later pre-runs |
-| [ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md) | Fees, re-broadcast, coin selection, measuring |
-| [history/MASTER.md](history/MASTER.md) | Every run, oldest first (moved here from tn10-storm-2026-10-10) |
-| [history/TIMELINE.md](history/TIMELINE.md) | One line per day |
-| [history/storms/](history/storms/README.md) | One page per run (legacy folder name) |
-| [history-of-runs/](history-of-runs/README.md) | One index of every run, newest first, including the 20–21 Dec v2.3.0 runs (Grok Bot) |
-| [credits/KASPA-PULSE.md](credits/KASPA-PULSE.md) | Kaspa Pulse: every input and what we changed |
-| [repos/INDEX.md](repos/INDEX.md) | Every run repo: name, old name, date, class, visibility (incl. the [mint-rush plan](https://github.com/STP-KAS/tn10-storm-plan-mint-rush)) |
-| [repos/RENAME-LOG.md](repos/RENAME-LOG.md) | The 11 Oct 2026 renames |
-| [docs/NEURON.md](docs/NEURON.md) | Every run repo is indexed here the day it is created, and locked here the hour the clock closes |
-| [docs/LESSONS.md](docs/LESSONS.md) · [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Operations lessons; what still needs testing |
-| [docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md) | Playbook: a public TN10 peer and a few CPU miner threads. Paste it on the small PC |
-| [tn10-lowio-1148-notes](https://github.com/STP-KAS/tn10-lowio-1148-notes) | Notes on rusty-kaspa PR #1148 (lowio preset): diff read, risks, A/B test (FINDINGS 18) |
-
-Counts only. No IP, host, port, key, seed, txid or wallet address on these pages. Public TN10 node names are allowed.
+| --- | --- | --- | --- |
+| 24 Dec | `v2.3.0` 12-hour rails aborts (Findings 267–270, Grok Build) & mempool byte-cap root-cause + patch verification (Grok Bot) | Mempool byte-cap panic reproduced and patched (`53/53` tests) | [investigation](history-of-runs/2026-12-24-v230-mempool-byte-cap-investigation.md) · [abort](history-of-runs/2026-12-24-v230-rails-12h-repeat-abort.md) |
+| 22–23 Dec | `v2.3.0` Phase 7 covenants under load, fee-competition rounds, and 90-min scale holds (Findings 260–266, Grok Build) | `5,029,320` mined (`931.36 tx/s` in 90-min flood hold); `373/373` covenant txs mined under load | [Phase 7](history-of-runs/2026-12-22-v230-phase7-under-load.md) · [flood hold](history-of-runs/2026-12-23-v230-flood-hold.md) |
+| 21–22 Dec | `v2.3.0` Phase 6A–6C covenants & bulk data at scale, fee wars, 3-hour hold (Findings 256–259, Grok Bot) | **6C 3-hr hold:** `13,200,761` mined (`1,222.23 tx/s`, `82.2–84.3%` mass, `0` rejects, `0` crashes) | [run page](history-of-runs/2026-12-21-v230-phase6-covenants-at-scale.md) |
+| 20–21 Dec | `v2.3.0` Phases 1–5B after BIOS `1846` / microcode `0x0133` + full TN10 synthesis (Findings 216–255, Grok Bot) | Phase 4: `3,420,752` mined in 1 h; Phase 5B: `2,050,417` mined at `1,000,000`-tx mempool cap | [Phases 1–5B](history-of-runs/2026-12-21-v230-phases-1-to-5b.md) · [synthesis](history-of-runs/2026-12-21-tn-master-full-synthesis.md) |
+| 10 Nov – 1 Dec | Pre-runs 1–49 of the rehearsal + 1 Dec payment-only test | One result per pre-run; 1 Dec best minute `2,525.6` included | [pre-runs](history/storms/2026-11-11-prerun.md) · [1 Dec](history/storms/2026-12-01.md) |
+| 18 Sep – 8 Nov | Early TN10 storms: farm mining, vprogs, box L1–L4, Friday night run, flat-out clock, covenant families, rehearsal | Box L1–L4: `58.9M` included (`4,253 tx/s` best minute); 11 Oct: `2,833.1 tx/s` mean; 8 Nov: `3,006.8 tx/s` over `2,700 s` | [history/TIMELINE.md](history/TIMELINE.md) · [headline table](history-of-runs/storm-headlines-2026-09-18-to-11-15.md) |
 
 ---
+
+Counts only. No IP, host, port, key, seed, txid, or wallet address on these pages. This page does not arm a run.

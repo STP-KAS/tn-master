@@ -24,8 +24,9 @@ These standing rules apply universally across **every Kaspa network** we operate
 - **Primary pre-test focus:** Maximize sustained on-chain mined `tx/s` across all three hosts (Desktop gaming PC, Mini PC, and Linux host) by iteratively auditing, tuning, and upgrading our own sender tooling, UTXO fanout, and submission pipeline.
 - **Always-logged side quest:** Fees, confirmation times (`p50`/`p90`/`p95`/`p99`/`max` wall-clock seconds, DAA blocks, and confirmation/eviction rates), and node stability/health remain mandatory datapoints logged on every run — tracked alongside throughput without holding back throughput tuning.
 
-## 5. Unlimited Testnet `tKAS` Budget
+## 5. Unlimited Testnet `tKAS` Budget & Closed-Environment Fee Burn
 - **No budget cap on `tKAS` usage** across any testnet (`TN10`, `TN13`, `TN14`, or future testnets). Spend freely from all testnet wallets whenever it improves UTXO fanout, concurrency, or fee-market testing. We mine our own testnet `tKAS` and have ample supply.
+- **Unlimited fee/gas burn in closed environments:** When operating in a closed or isolated local testnet/devnet environment (as we have done in past runs), there is zero cap on fee/gas burn for extreme stress and congestion testing.
 
 ## 6. Available Compute & Hardware Limits
 Use all available compute across our three-host fleet:

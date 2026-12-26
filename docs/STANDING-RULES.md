@@ -83,3 +83,7 @@ Use all available compute across our three-host fleet:
 
 ## 18. Self-Amendment
 - If we identify a needed new operational standing rule at any point, implement and log it directly without waiting for confirmation — stp reviews additions after the fact (never weakening hard security, opsec, or responsible-disclosure boundaries).
+
+## 19. Continuous Mature Coinbase Readiness Across All Wallets
+- Maintain enough mature coinbase coins / mined testnet `tKAS` and confirmed UTXOs ready in **every wallet across every host** (Desktop gaming PC / Grok Build wallets, Linux host / Grok Bot wallets, Mini PC wallets, and canary lanes) at all times so no burst, rail, or canary ever stalls or skips attempts from wallet exhaustion.
+- Check balances and top up / re-fan out before every run as part of pre-flight hygiene; keep modest CPU mining active across testnets whenever reserves trend down.

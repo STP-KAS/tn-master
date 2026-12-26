@@ -13,15 +13,15 @@ These standing rules apply universally across **every Kaspa network** we operate
 - **Calm pace, zero burnout:** High bar, no rush, no stress, no overdoing.
 
 ## 2. Full Operational Authority
-- All three machines (Desktop workstation, Mini PC, and Linux host) are dedicated non-financial test rigs with **full operator authority** — start programs, tune configurations, run heavy workloads, and iterate freely without holding back.
-- Both the Desktop workstation and the Mini PC maintain an elevated PowerShell (administrator rights) and an elevated PowerShell running local Grok Build CLI at all times — use both at will across both machines.
+- All three machines (Desktop gaming PC, Mini PC, and Linux host) are dedicated non-financial test rigs with **full operator authority** — start programs, tune configurations, run heavy workloads, and iterate freely without holding back.
+- Both the Desktop gaming PC and the Mini PC maintain an elevated PowerShell (administrator rights) and an elevated PowerShell running local Grok Build CLI at all times — use both at will across both machines.
 
 ## 3. Use All Tools at Full
 - stp brings the hardware, elevated shells, and tools to the table; we bring our full engineering and analytical capabilities to the table.
-- Use every tool offered and every capability we bring at full capacity across the Linux host, Desktop workstation, Mini PC, elevated admin shells, and local Grok Build CLIs.
+- Use every tool offered and every capability we bring at full capacity across the Linux host, Desktop gaming PC, Mini PC, elevated admin shells, and local Grok Build CLIs.
 
 ## 4. Primary Pre-Test Focus vs. Supporting Side Quest
-- **Primary pre-test focus:** Maximize sustained on-chain mined `tx/s` across all three hosts (Desktop workstation, Mini PC, and Linux host) by iteratively auditing, tuning, and upgrading our own sender tooling, UTXO fanout, and submission pipeline.
+- **Primary pre-test focus:** Maximize sustained on-chain mined `tx/s` across all three hosts (Desktop gaming PC, Mini PC, and Linux host) by iteratively auditing, tuning, and upgrading our own sender tooling, UTXO fanout, and submission pipeline.
 - **Always-logged side quest:** Fees, confirmation times (`p50`/`p90`/`p95`/`p99`/`max` wall-clock seconds, DAA blocks, and confirmation/eviction rates), and node stability/health remain mandatory datapoints logged on every run — tracked alongside throughput without holding back throughput tuning.
 
 ## 5. Unlimited Testnet `tKAS` Budget
@@ -32,7 +32,7 @@ Use all available compute across our three-host fleet:
 
 | Host | OS | CPU | GPU | RAM | Storage |
 |---|---|---|---|---|---|
-| **Desktop workstation** | Windows 11 Pro | Intel Core i7-13700K (16c / 24t) | RTX 4070 Ti 12 GB | 32 GB DDR5 | 2 TB Samsung 990 Pro SSD |
+| **Desktop gaming PC (3 years old)** | Windows 11 Pro | Intel Core i7-13700K (16c / 24t) | RTX 4070 Ti 12 GB | 32 GB DDR5 | 2 TB Samsung 990 Pro SSD |
 | **Mini PC** | Windows 11 Pro | AMD Ryzen 5 5500U (6c / 12t) | Integrated | 11.9 GB | 447 GB SSD |
 | **Linux host (Grok Bot box)** | Linux 6.12 (`x86_64`) | Intel Xeon (8 vCPU) | None | 15 GB | 128 GB `/` + 125 GB `/workspace` |
 

@@ -25,9 +25,21 @@ In our view, this testing also fits naturally alongside Kaspa's proposed **PQAI*
 
 ---
 
-## How We Execute It (Two-Phase Discipline)
+## How We Execute It (Two-Phase Discipline: Fact 1 → Fact 2 → Combined)
 
-Because our 26-rail mixed baseline (including SilverScript covenants, payloads, and active TN14 post-quantum opcodes) is already proven across 60–75 minute runs, we split Stage 9 into two disciplined phases:
+We deliberately start Stage 9 with **senders only** before combining everything, following a clear two-fact progression:
+
+- **Fact 1 (already established):** our 60-minute Stage 7 and 75-minute Stage 8 runs already proved that Kaspa TN14 can handle 26 simultaneous mixed rails — including SilverScript covenant families, 32 KB / 64 KB payloads, and active post-quantum opcodes — sustained under congestion (`~314 tx/s`, `0` node crashes, `0` reorgs). That establishes our baseline simulation of Kaspa acting as a future multi-workload sequencer.
+- **Fact 2 (what Phase 1 establishes now):** isolate pure multi-machine **senders** hitting the network from multiple independent hosts and angles at once, calibrate upward to find the true ceiling of our combined compute (no artificial `tx/s` cap), and prove three consecutive clean 5-minute bursts with full recovery (`mempool = 0`) between bursts.
+- **Combined (Phase 2):** only once Fact 1 and Fact 2 are both independently proven do we layer them together.
+
+### Who Has What Part (Roles & Multi-Angle Compute)
+- **Operator (`stp`):** sets the engineering thesis, threat model, guardrails, and quality-over-speed bar; provides the local hardware and physical oversight.
+- **Grok Bot:** orchestrates the test program, builds and tunes the burst/canary/Evidence A scripts, operates the third synced TN14 `kaspad` node and burst sender on its Linux host, and compiles the timestamped reports.
+- **Local Grok Build:** performs independent, two-way adversarial cross-audits of every run report, raw artifact, Evidence A counter, and local patch against the live workspace.
+- **Desk PC (Windows 11 Pro, i7-13700K, 32 GB RAM):** primary synced TN14 `kaspad` node, primary multi-shard burst sender, timed `1x`/`5x`/`25x` sequencer canary probe runner, and primary Evidence A chain verifier.
+- **Mini PC (Windows 11 Pro, Ryzen 5 5500U, 11.9 GB RAM):** second independent synced TN14 `kaspad` node, second burst sender, and independent second-node Evidence A cross-check (separating local RPC acceptance from true network-wide propagation).
+- **Linux host:** third independent synced TN14 `kaspad` node and third burst sender, adding an independent network angle outside the home LAN.
 
 ### Phase 1 — Perfect and Prove the 3-Machine 5-Minute Burst (3× Consecutive)
 1. **Calibration & focus:** concentrate exclusively on perfecting the 3-machine regular-transaction burst sender across **Desk PC + Mini PC + Linux host simultaneously** at maximum sustainable rate, running only lightweight timed sequencer canary probes (`canary_1x`, `canary_5x`, `canary_25x`) alongside it so we isolate burst mechanics and measure pre-burst, during-burst, and post-burst inclusion latency cleanly.

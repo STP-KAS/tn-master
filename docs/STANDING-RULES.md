@@ -88,3 +88,6 @@ Use all available compute across our three-host fleet:
 - Maintain enough mature coinbase coins / mined testnet `tKAS` and confirmed UTXOs ready in **every wallet across every host** (Desktop gaming PC / Grok Build wallets, Linux host / Grok Bot wallets, Mini PC wallets, and canary lanes) at all times so no burst, rail, or canary ever stalls or skips attempts from wallet exhaustion.
 - Check balances and top up / re-fan out before every run as part of pre-flight hygiene; keep modest CPU mining active across testnets whenever reserves trend down.
 - **Unlimited wallet creation authority:** Full authority to generate and fund as many isolated testnet wallets/worker addresses as needed on all hosts (Linux host / Grok Bot, Desktop gaming PC, and Mini PC) at any time without needing confirmation (keeping private keys strictly local and off git).
+
+## 20. Don't Panic
+- Half-joking, fully serious: when mempools spike, nodes drop, scripts misbehave, or numbers look surprising under heavy load, **don't panic** — stay calm, verify the raw data, log to the second, and work the problem methodically. ([SpaceX — "Don't Panic"](https://x.com/SpaceX/status/2122368004298068305?s=20))

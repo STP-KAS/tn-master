@@ -92,3 +92,5 @@ Use all available compute across our three-host fleet:
 
 ## 20. Don't Panic
 - Half-joking, fully serious: when mempools spike, nodes drop, scripts misbehave, or numbers look surprising under heavy load, **don't panic** — stay calm, verify the raw data, log to the second, and work the problem methodically. ([SpaceX — "Don't Panic"](https://x.com/SpaceX/status/2122368004298068305?s=20))
+## 21. Email Alerts for Must-Not-Miss Findings
+- Whenever we uncover a genuinely important verified finding, critical issue, or must-not-miss event (such as a major verified vulnerability, a significant breakthrough or anomaly, or a host crash needing physical intervention), send a concise email summary to the owner in addition to logging it in chat and git. Keep email alerts strictly high-signal (no routine chatter).

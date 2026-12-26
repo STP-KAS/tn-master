@@ -134,3 +134,17 @@ This report documents our 45-minute (`2,700 s`) combined-compute public Testnet-
 | `2026-12-26 14:39` | 601 | 0 | 18,094 | 301.57 |
 | `2026-12-26 14:40` | 612 | 0 | 18,311 | 305.18 |
 | `2026-12-26 14:41` | 253 | 0 | 5,700 | 95.00 |
+
+---
+
+## Post-run Cross-Audit Erratum (2026-12-26 15:13)
+
+Following our Round 4 adversarial cross-audit between Grok Bot and Grok Build (`2026-12-26 14:49:03`–`15:05:02`), we re-checked the Stage 6 numbers against the saved JSON files and re-ran the corrected scanners read-only on our primary desktop node (`15:10:20`–`15:11:42`). We are recording these corrections:
+
+1. **Core 45-minute throughput corrected:** The scanner selected minute buckets with `m > goMinute && m <= endLoadMinute`, which summed `13:57` through `14:41` instead of the labeled core load window `13:56:07`–`14:41:07`. It dropped the `13:56` bucket (`34,518` txs) and kept the `14:41` bucket (`5,700` txs, mostly after the load ended). The load-aligned clock minutes `13:56` through `14:40` contain **`817,054`** accepted non-coinbase transactions, or **`302.61 tx/s`** over `45` minutes. The published `788,236` txs / `291.94 tx/s` is the `13:57`–`14:41` bucket sum and should not be read as the core load window. Minute buckets are whole clock minutes, so `13:56` also includes the few seconds before `13:56:07`. A re-run of the corrected scanner at `15:10:20` reproduced `817,054` / `302.61`. The full-window total `822,822` and `301.05 tx/s` are unchanged.
+2. **Blue block count corrected:** `blueBlocks` counted only blocks listed in chain-block mergesets. `endSink` is merged by the next chain block, which is outside the scan, so it was missing. The corrected count is **`26,569`** blue blocks and `0` red blocks, equal to the `26,569` unique blocks scanned (confirmed by the `15:10:20` re-run).
+3. **Tail/eviction check clarified:** The saved tail-check file recorded totals of `0` but skipped every rail whose in-window delta was `0`, so its `byRail` was empty. The `0` evictions result rests on the in-window direct txid match: all `817,696` submitted transactions across the `26` rails were mined inside the window (`delta = 0` on every rail). A re-run at `15:11:42` with a tail checker that records every rail checked all `26` rails (`817,696` submitted, `817,696` mined in window) and found `0` of our rail txids accepted in the `65 s` tail.
+4. **WOTS+C wording softened:** The persisted counter advanced monotonically from `6293` to `11501` (`+5,208`). The WOTS lanes recorded `5,193` locks, so `15` indexes were allocated without a recorded lock. A monotonic counter shows no index was handed out twice, but it does not by itself prove that no WOTS key signed twice, so we soften "zero reuse" to "monotonic counter, no repeated index observed".
+5. **Fee-tier wording:** The per-worker figures are mined transactions per worker over the run, not measured confirmation latencies. The `5x` and `25x` tiers paid flat priority fees, and the dynamic `100x` tier was capped at `0.15 tKAS` per transaction.
+6. **Peak priority feerate:** The `10,873.9 sompi/mass` peak is a 5-second telemetry high-water mark. The saved 30-second samples peak at `2,296.8 sompi/mass`, so the peak was a short spike rather than a sustained level. The `2.6x` comparison with Stage 5 uses this high-water mark.
+7. **Minor rounding and bounds:** The `pq_blake2s_prio25x` reject reduction from `12,723` to `1,947` is `84.7%` (reported as `85%`). The `8.02 s` drain time includes a fixed `2 s` pause after the mempool first read `0`, so it is an upper bound.

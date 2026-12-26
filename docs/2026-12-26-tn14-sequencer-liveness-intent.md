@@ -55,12 +55,15 @@ We deliberately start Stage 9 with **senders only** before combining everything,
 
 ---
 
-## Planned Post-Stage-9 Follow-Ups
+## Planned Post-Stage-9 Follow-Ups (PQAI & Mainnet Perspective)
 
-Once Stage 9 finishes, proves consecutive 3-machine bursts, and completes two-way cross-audit (whether today or tomorrow), we plan two public follow-ups in this repository:
+Once Stage 9 finishes, proves consecutive 3-machine bursts, and completes two-way cross-audit (whether today or tomorrow), we plan two public follow-ups in this repository — aimed not only at application and sequencer developers, but at **overall Kaspa core contributors** as well:
 
-1. **Update `ADVICE-TO-DEVELOPERS.md`:** incorporate all verified findings from our recent sustained and burst TN14 runs (including dual-node Evidence A measurement, fee-tier inclusion curves, and mixed-workload coexistence) while keeping any private disclosure work strictly out of public repositories.
-2. **Firm, evidence-backed conclusion and advice for Kaspa core contributors:** publish a clear, grounded takeaway for overall Kaspa core contributors alongside application developers. If a congestion or sequencer-liveness pattern is mechanically possible to execute on testnet using protocol-valid transactions, modest consumer compute, and AI-assisted coordination, it is likely also possible to execute on mainnet. The major difference is economic cost (`tKAS` versus real `KAS`), which we state plainly — while making firm the practical point that the mechanical possibility alone is worth dedicating engineering attention to.
+1. **Update `ADVICE-TO-DEVELOPERS.md`:** incorporate all verified findings from our sustained and burst TN14 runs (dual-node Evidence A measurement, `1x` / `5x` / `25x` fee-tier inclusion curves, mempool drain behavior, and mixed-workload coexistence) while keeping any private disclosure work strictly out of public repositories.
+2. **A firm, evidence-backed conclusion for Kaspa core contributors (PQAI framing):**
+   - **This is PQAI-related work.** In our view, the entire point of PQAI is to **tackle the unlikely before it happens** — preparing Kaspa not only against post-quantum and AI-assisted cryptanalysis, but also against operational AI-assisted stress where a single operator with modest consumer hardware and AI tooling coordinates sustained, protocol-valid congestion bursts.
+   - **If it is possible on testnet, it is possible on mainnet — and if it is an issue on testnet, it is an issue on mainnet.** We do not want unresolved liveness or fee-market failure modes sitting in production simply because they look improbable today.
+   - **Honest economic nuance:** we state plainly that the major difference between testnet and mainnet is economic cost (`tKAS` versus real `KAS`), which makes sustained disruption more expensive and less likely under normal conditions. Even so, an unlikely threat with realistic short-window incentives (direct infrastructure disruption, financial shorting around a 5-to-10-minute window, or targeted settlement-window griefing) is still a real threat. The mechanical possibility alone makes it worth dedicating serious engineering time to now.
 
 ---
 

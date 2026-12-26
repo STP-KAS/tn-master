@@ -10,10 +10,6 @@
 
 **Certainty labels used on these pages:** **A** = measured on-chain in the linked files; **B** = same node code, so it probably applies elsewhere, but not tested there; **C** = opinion or guess. "Not sure / open for debate" means exactly that.
 
-## Run Status Note
-
-We paused TN10 runs on 15 Nov 2026 after Pre-run 49 (findings 107 to 109) and resumed active testnet testing on TN14 in Dec 2026. Nothing here is a final conclusion about Kaspa, and none of it is advice.
-
 ## Standard GitHub disclaimer
 
 Si vis pacem, para bellum.

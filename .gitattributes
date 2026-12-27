@@ -1,2 +1,5 @@
 *.pdf binary
 *.csv text eol=lf
+
+# Keep the drafts-exec offchain documents byte-identical to the CRLF bytes hashed on TN14
+studies/drafts-exec-2026-12-27/offchain/** -text

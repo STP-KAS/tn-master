@@ -17,11 +17,11 @@ Pool score is `best cited joules per terahash / this row`. 1.0 matches the best 
 
 | Model | Maker | TH/s | Watts | J/TH | Pool score | Sovereignty | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Antminer KS7 | Bitmain | 40 | 308 | 77 | 1 | 1 | 2 |
-| KAS KS7 | IceRiver | 30 | 35 | 116.67 | 0.66 | 1 | 3 |
-| KAS KS7 Lite | IceRiver | 4.2 | 5 | 119.05 | 0.647 | 1 | 2 |
-| KS0 Ultra | IceRiver | 0.4 | 1 | 250 | 0.308 | 1 | 1 |
-| Antminer KS5 Pro | Bitmain | 21 | 315 | 150 | 0.513 | 1 | 2 |
+| Antminer KS7 | Bitmain | 40 | 3080 | 77 | 1 | 1 | 2 |
+| KAS KS7 | IceRiver | 30 | 3500 | 116.67 | 0.66 | 1 | 3 |
+| KAS KS7 Lite | IceRiver | 4.2 | 500 | 119.05 | 0.647 | 1 | 2 |
+| KS0 Ultra | IceRiver | 0.4 | 100 | 250 | 0.308 | 1 | 1 |
+| Antminer KS5 Pro | Bitmain | 21 | 3150 | 150 | 0.513 | 1 | 2 |
 | FPGA, unspecified board | open market board, no design measured |  |  |  |  | 2 | 0 |
 | home-built ASIC | no second source measured |  |  |  |  | 2 | 0 |
 

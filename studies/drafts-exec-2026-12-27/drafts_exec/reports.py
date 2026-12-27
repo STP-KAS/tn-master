@@ -69,7 +69,11 @@ def classroom_agents() -> list[Intendo]:
 def _n(value: float, digits: int = 4) -> str:
     if value is None:
         return ""
-    text = f"{value:.{digits}f}".rstrip("0").rstrip(".")
+    text = f"{value:.{digits}f}"
+    if "." in text:
+        # Only trim zeros after a decimal point. Plain rstrip("0") also ate the
+        # trailing zeros of integers (38016000 became 38016, 3500 W became 35 W).
+        text = text.rstrip("0").rstrip(".")
     return text if text else "0"
 
 
@@ -380,6 +384,7 @@ def write_offchain(hunt_document: dict) -> None:
     (OFFCHAIN / "commitment-blob.txt").write_text(
         "This file is the bulk. The chain record is only its hash.\n",
         encoding="utf-8",
+        newline="\r\n",
     )
     (OFFCHAIN / "name-anchor.json").write_text(
         json.dumps(
@@ -393,10 +398,12 @@ def write_offchain(hunt_document: dict) -> None:
         )
         + "\n",
         encoding="utf-8",
+        newline="\r\n",
     )
     (OFFCHAIN / "hunt-subset.json").write_text(
         json.dumps(hunt_document, indent=2) + "\n",
         encoding="utf-8",
+        newline="\r\n",
     )
     intent = {
         "v": 1,
@@ -404,7 +411,7 @@ def write_offchain(hunt_document: dict) -> None:
         "amount_sompi": 10_000_000,
         "purpose": "draft05-confirmed-payment",
     }
-    (OFFCHAIN / "payment-intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8")
+    (OFFCHAIN / "payment-intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     # Touch the builders so a drift in payload length fails this script.
     for kind, name in (
         (1, "commitment-blob.txt"),

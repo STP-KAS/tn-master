@@ -294,5 +294,40 @@ class SuperappTests(unittest.TestCase):
         self.assertNotIn("hello", str(chain.log))
 
 
+class AuditRegressionTests(unittest.TestCase):
+    """Added by the TN10 ops audit on 27 Dec 2026."""
+
+    def test_report_formatter_keeps_integer_trailing_zeros(self):
+        from drafts_exec.reports import _n
+
+        self.assertEqual(_n(38016000.0, 0), "38016000")
+        self.assertEqual(_n(3500.0, 0), "3500")
+        self.assertEqual(_n(440.0), "440")
+        self.assertEqual(_n(0.50, 2), "0.5")
+        self.assertEqual(_n(0.0), "0")
+
+    def test_offchain_documents_keep_the_crlf_bytes_hashed_on_tn14(self):
+        # The desktop hashed the CRLF bytes. Git stores LF unless the path is -text,
+        # and a Linux checkout would then hash differently from the mined payloads.
+        import hashlib
+        from pathlib import Path
+
+        from drafts_exec.payload import build_payload, matches
+
+        root = Path(__file__).resolve().parents[1] / "offchain"
+        for kind, name in (
+            (1, "commitment-blob.txt"),
+            (2, "name-anchor.json"),
+            (3, "hunt-subset.json"),
+            (4, "payment-intent.json"),
+        ):
+            data = (root / name).read_bytes()
+            self.assertIn(b"\r\n", data, name)
+            self.assertNotIn(b"\n", data.replace(b"\r\n", b""), name)
+            built = build_payload(kind, data)
+            self.assertEqual(built[6:], hashlib.sha256(data).digest(), name)
+            self.assertTrue(matches(built, data), name)
+
+
 if __name__ == "__main__":
     unittest.main()

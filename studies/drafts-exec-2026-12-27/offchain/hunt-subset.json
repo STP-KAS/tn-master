@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "mode": "headcount",
+  "agents": [
+    {
+      "id": "assistant",
+      "threshold": 2,
+      "capital": 10
+    },
+    {
+      "id": "prof",
+      "threshold": 3,
+      "capital": 10
+    },
+    {
+      "id": "visitor",
+      "threshold": 2,
+      "capital": 4
+    }
+  ]
+}

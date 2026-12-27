@@ -1,0 +1,57 @@
+{
+  "study": "draft01-feerate-tooling-followup",
+  "runner": "desktop-grok-build",
+  "networkId": "testnet-14",
+  "serverVersion": "2.3.0-tn14.1",
+  "evidence": "getVirtualChainFromBlock",
+  "nodes": 1,
+  "dualNodeIntersection": false,
+  "coinbaseExcluded": true,
+  "why": "The classroom run read low, normal, and priority buckets and all three came back as the same feerate. This follow-up sets the feerate in the generator instead.",
+  "externalNonCoinbaseInWindow": 7,
+  "reorgBlocksInWindow": 0,
+  "addedBlocksInWindow": 8,
+  "mempoolAtEnd": 0,
+  "nodeAnsweredAtEnd": true,
+  "records": [
+    {
+      "label": "commit",
+      "requestedFeerateSompiPerGram": 1,
+      "submitAccepted": true,
+      "reject": null,
+      "feeSompi": 319200,
+      "mass": 3192,
+      "paidFeerateSompiPerGram": 100,
+      "mined": true,
+      "wallClockSeconds": 0.537,
+      "daaDistance": 6,
+      "headerDeltaSeconds": 0.559
+    },
+    {
+      "label": "name",
+      "requestedFeerateSompiPerGram": 100,
+      "submitAccepted": true,
+      "reject": null,
+      "feeSompi": 8450200,
+      "mass": 3192,
+      "paidFeerateSompiPerGram": 2647.3057644110277,
+      "mined": true,
+      "wallClockSeconds": 1.547,
+      "daaDistance": 11,
+      "headerDeltaSeconds": 0.972
+    },
+    {
+      "label": "hunt",
+      "requestedFeerateSompiPerGram": 1000,
+      "submitAccepted": true,
+      "reject": null,
+      "feeSompi": 100327000,
+      "mass": 108802,
+      "paidFeerateSompiPerGram": 922.1062112828808,
+      "mined": true,
+      "wallClockSeconds": 1.54,
+      "daaDistance": 11,
+      "headerDeltaSeconds": 0.965
+    }
+  ]
+}

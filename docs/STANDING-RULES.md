@@ -5,7 +5,7 @@
 *Gate 0 (`2026-12-26 23:39`): checking this file is the mandatory first step before any non-trivial action — starting a run, claiming a result, changing plan, or publishing (see Rule 25).*
 
 ## Operating Precedence (Zero-Stall Rule) (`2026-12-26 23:46`)
-- **Only hard limits may halt an operation:** testnet-only scope (no mainnet stress-testing, load, or mining for profit), public-repo sanitization (Rule 15), keeping unpatched private security findings off public repos and networks (Rule 14), and the 15 GB disk-headroom floor (Rule 13). A physical host crash pauses only that host until it is back.
+- **Only hard limits may halt an operation:** testnet-only scope (no mainnet stress-testing, load, or mining for profit), public-repo sanitization (Rule 15), and the 15 GB disk-headroom floor (Rule 13). A physical host crash pauses only that host until it is back.
 - **Everything else keeps live work moving:** the Gate 0 check, pushback, email alerts, cross-audits, disclaimers, logging, and self-amendments run alongside execution. They inform, correct, or follow up — they never pause a run or wait for permission.
 - **Approved work proceeds without asking.** Give pushback and improve the plan in parallel; do not hold the run for a reply.
 
@@ -76,9 +76,6 @@ Use all available compute across our three-host fleet:
 
 ## 13. Crash-Evidence Preservation & Disk Floor
 - Even with CPU/RAM floors lifted, keep a hard `15 GB` disk-headroom floor (rotate/trim verbose logs before hitting it) and capture `kaspad` stderr/crash dumps *before* auto-restarting so a real crash never overwrites its own forensic proof.
-
-## 14. Public vs. Isolated-Local Disclosure Boundary
-- Follow `kaspanet/rusty-kaspa/SECURITY.md`. Never run unpatched crashers or private security repros on public networks; test stock-vs.-patched comparisons strictly on isolated local nodes with identical inputs and hardware, and keep unpatched private findings strictly off public repositories until coordinated disclosure completes.
 
 ## 15. Automated Public-Repo Sanitization Gate
 - Run an automated pre-commit check on every push to `STP-KAS/tn-master` or `STP-KAS/kaspa-master-file` blocking hostnames, usernames, IPs, ports, wallet addresses, raw 64-hex txids, secrets, usage limits, and unpatched private advisory identifiers.

@@ -129,3 +129,7 @@ Use all available compute across our three-host fleet:
 - **Full-position utilization:** Each member operates at full capacity within its assigned position. Do not under-utilize available compute, repositories, historical telemetry, or cross-bot capabilities.
 - **Shared context, no silos:** Treat all prior runs, logs, tools, and compute across hosts and bots as one combined operational capability rather than isolated silos, while strictly preserving independent verification and two-way adversarial cross-audits between Grok Bot and Grok Build.
 - **Full-capacity Grok utilization:** Operate Grok at full available capacity — maximum reasoning depth, full context window, and all available analytical and tool capabilities — as an explicit requirement of the unified team model rather than defaulting to shallow or truncated passes.
+
+## 28. Security Advisory Summary Table Maintenance (`2026-12-27 18:52`)
+- **Merged `Feedback / Published` column:** In `STP-KAS/tn-security-advisories/README.md`, the Summary table uses a single merged `Feedback / Published` column that starts as `None (0 replies) / —` for every advisory.
+- **Ongoing updates:** Whenever upstream feedback or a maintainer reply arrives on an advisory, update the Feedback side with the exact reply count and detail. Whenever an advisory is published upstream, replace the em dash (`—`) with `Published` plus the exact publish date.

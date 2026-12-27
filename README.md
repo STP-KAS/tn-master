@@ -24,6 +24,7 @@ tn-master/
     2026-12-26-tn14-sequencer-liveness-intent.md   active TN14 test program
     2026-12-21-kaspa-sequencing-study.md           narrow sequencing study
     2026-12-20-tn10-v230-field-report.md           v2.3.0 live field report
+    drafts/                 six morning draft studies, 27 Dec 2026 (ideas, not runs)
   history-of-runs/          newest-first index and all new run reports (TN14 + Dec TN10)
   history/                  TN10 chronological archive (MASTER.md, TIMELINE.md, storms/)
   credits/                  Kaspa Pulse attribution and independent external counts
@@ -45,6 +46,7 @@ tn-master/
 | **Rules & Disclaimer** | [docs/STANDING-RULES.md](docs/STANDING-RULES.md) · [DISCLAIMER.md](DISCLAIMER.md) | All 24 operational standing rules, Storm operating parameter, testnet-only scope, Evidence A, certainty labels |
 | **Active & Recent Runs** | [history-of-runs/README.md](history-of-runs/README.md) | Single newest-first index for all TN14 and December TN10 run reports |
 | **Docs & Playbooks** | [docs/TN14-CAMPAIGN-PLAN.md](docs/TN14-CAMPAIGN-PLAN.md) · [docs/2026-12-26-tn14-sequencer-liveness-intent.md](docs/2026-12-26-tn14-sequencer-liveness-intent.md) · [docs/NEURON.md](docs/NEURON.md) · [docs/LESSONS.md](docs/LESSONS.md) | Current TN14 intent, run protocol, lessons, open questions ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)), public node setup ([docs/PUBLIC-NODE.md](docs/PUBLIC-NODE.md)), sequencing study ([docs/2026-12-21-kaspa-sequencing-study.md](docs/2026-12-21-kaspa-sequencing-study.md)), field report ([docs/2026-12-20-tn10-v230-field-report.md](docs/2026-12-20-tn10-v230-field-report.md)) |
+| **Draft studies (27 Dec 2026)** | [docs/drafts/README.md](docs/drafts/README.md) | Six logged real-time drafts from the morning voice note. Structural fees, an extra internet layer, mined KAS and Kaspa Dollar, mint timing, a cross-OS super-app, and Project Staghunt. Ideas for study. Not runs, not advice, not Kaspa core. |
 | **Findings & Metrics** | [FINDINGS.md](FINDINGS.md) · [METRICS.md](METRICS.md) · [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md) | Numbered findings, Evidence A counting rules, 2-minute TN10 synthesis ([history-of-runs/2026-12-21-tn-master-full-synthesis.md](history-of-runs/2026-12-21-tn-master-full-synthesis.md)) |
 | **Developer Notes** | [OBSERVED-FOR-DEVELOPERS.md](OBSERVED-FOR-DEVELOPERS.md) · [ADVICE-TO-DEVELOPERS.md](ADVICE-TO-DEVELOPERS.md) · [PLAYBOOK.md](PLAYBOOK.md) | Builder notes on fees, re-broadcast, coin selection, and measuring; PR `#1148` notes ([tn10-lowio-1148-notes](https://github.com/STP-KAS/tn10-lowio-1148-notes)) |
 | **History (TN10 Archive)** | [history/TIMELINE.md](history/TIMELINE.md) · [history/MASTER.md](history/MASTER.md) · [history/storms/](history/storms/README.md) | Legacy TN10 archive (called "storms" until 3 Dec 2026; folder names kept for link stability) |

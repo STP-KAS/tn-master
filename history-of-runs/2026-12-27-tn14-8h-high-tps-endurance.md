@@ -134,3 +134,100 @@ This window is after Linux sync and the desktop RAM recovery, and before the lat
 
 ---
 [Disclaimer](../DISCLAIMER.md)
+
+## 22:53–23:50 Brussels: Linux disk-floor stop, desktop RAM-guard recovery, Mini disk trend
+
+### 22:53–22:55 Brussels: controlled Linux sender and node stop
+
+Linux `/` was down to about 15.40 GiB free, just above the 15 GB disk-headroom floor. The Linux senders and the Linux node were stopped in a controlled way so the floor would not be crossed.
+
+The Linux node log shows normal block acceptance through 22:55:08, then a SIGTERM shutdown. The node finished stopping at 22:55:10. The last Linux telemetry sample is 22:54:57 Brussels, synced, mempool 284,856. At 22:55:21 the Linux wave3 supervisor logged an RPC error because the node websocket was no longer connected. The Linux wave3 PAUSE file from the 22:49:06 disk-guard pause was still present afterwards.
+
+At 23:40–23:42, before the later data cleanup, `/` still had 15.404 GiB free. Linux `kaspad` was not running, and the Linux midnight, normal, and wave3 sender processes were not running. The Linux wave3 supervisor process was still alive but had no shards, and it stayed that way after the cleanup.
+
+### 23:43 Brussels: Linux node data deleted after approval
+
+At 23:43 Brussels, stp approved deleting the stopped Linux node data directory. That directory was deleted while Linux `kaspad` was stopped. Afterwards `/` had 122 GB free (5.6 GB used, 5%), and `/workspace` had 59 GB free (51%). The directory was confirmed absent at 23:43:00, and `/` free space was 121.809 GiB. Linux `kaspad` remains stopped. It was not restarted.
+
+### 23:29 Brussels: desktop still cycling, before the later thrash
+
+Desktop supervisor cycles around 23:29 were still minute-scale, not yet the later few-second thrash:
+
+- Cycle 37 ended 23:28:17 after 170.3 s, 889,145 submitted, guard pause at 1,983 MB.
+- Cycle 38 ran from 23:28:17 to 23:29:59, 99.6 s, 518,812 submitted, guard pause at 1,987 MB.
+- Cycle 39 ended 23:31:20 after 79.4 s, 412,372 submitted, guard pause at 1,975 MB.
+
+From 23:34:00 the desktop cycles collapsed to about 3.7 s each, with guard pauses in the 1,400–1,800 MB range. That is the pause-thrash that continued until 23:37:21.
+
+### 23:39 Brussels: desktop paused on the 2,000 MB RAM guard
+
+At 23:39 the desktop gaming PC had the PAUSE file present, 0 wave3 shards, about 1,776 MB free RAM, 83.99 GB free on C:, and both the node and the miner still running.
+
+The supervisor log shows the pause that was still in force. At 23:37:20 cycle 74 hit the RAM guard at 1,321 MB and ended after 3.7 s. At 23:37:21 PAUSE_ENTER was logged for cycle 75 at 1,970 MB free RAM. The pause file recorded 23:37:20, reason ram_1321MB, root free 84.08 GB. The supervisor stayed paused because free RAM while idle was below the 2,000 MB resume threshold, so the shards were not restarted.
+
+Root cause: the desktop RAM pause guard was 2,000 MB. With the node and the other senders running, free RAM while the 8 wave3 shards were active repeatedly fell to about 1.3–1.8 GB, and after the shards stopped it often recovered only to about 2.0 GB. Starting the shards then dropped free RAM back under 2,000 MB within a few seconds. The disk guard was not the cause: C: had more than 80 GB free, and the configured desktop disk pause is 16 GB, with a 15 GB run-directory floor in the supervisor.
+
+Memory holders at 23:40: the desktop node about 15,351 MB working set; `desk-topup.cjs` about 1,088 MB (up from about 880 MB earlier in the evening, still running and not stopped); `serve.mjs` about 1,048 MB; `supervisor-8h.cjs` about 598 MB. `desk-topup.cjs` was not stuck. It was left running.
+
+### Guard change and restart
+
+At 23:40:41 the desktop config was changed from `ramPauseMB` 2000 to `ramPauseMB` 1000, and `ramResumeMB` 1300 was added. `diskPauseGB` stayed 16. The supervisor clears an automatic pause only when the guard reasons are empty and free RAM is at least the resume threshold. The pause trigger itself remains `ramPauseMB`.
+
+The previous supervisor process was stopped and a new supervisor was started at 23:40:49. It logged SUPERVISOR_START and AUTO_PAUSE_CLEARED at 2,297 MB, and started 8 shards. The node, miner, `serve.mjs`, midnight senders, normal senders, step3, and `desk-topup` were not restarted.
+
+The 1,000 MB guard was not enough by itself. After the restart the shards still drove free RAM under 1,000 MB:
+
+- 23:41:44 GUARD_PAUSE_MID_CYCLE cycle 0 at 820 MB; cycle wall 54.2 s; 272,345 submitted; 0 rejected; cleared 23:41:45 at 1,716 MB.
+- 23:41:56 GUARD_PAUSE_MID_CYCLE cycle 1 at 857 MB; cycle wall 8.8 s; 45,798 submitted; 11,947 rejected; cleared at 1,540 MB.
+- 23:42:01 GUARD_PAUSE_MID_CYCLE cycle 2 at 738 MB; cycle wall 3.7 s; 24,776 submitted; 10,563 rejected; cleared at 1,354 MB.
+- 23:43:07 GUARD_PAUSE_MID_CYCLE cycle 3 at 929 MB; cycle wall 64.3 s; cleared 23:43:08 at 2,019 MB.
+
+After 23:43:08 there was no further desktop RAM-guard pause through 23:50:06. Cycle 4 stayed up. All 8 shard txid files were growing, including at 23:45:53, 23:46:31, 23:47:19, 23:48:06 and 23:50:06. At 23:50:05 free RAM was 3,171 MB, PAUSE was absent, 8 shards were running, and C: had 81.58 GB free. The restarted supervisor working set was about 96 MB. `desk-topup.cjs` was about 1,015 MB. The desktop node working set was about 13,203 MB.
+
+The run is holding without the earlier every-few-seconds pause since 23:43:08, but free RAM did fall to 1,011 MB at 23:46:57, only 11 MB above the new 1,000 MB pause line. A later dip under 1,000 MB would still pause the shards.
+
+### Mini PC disk
+
+Mini C: free space was reported as 43.0 GB at 22:58 and 34.4 GB at 23:39, a drop of 8.6 GB in 41 minutes, about 12.6 GB/h.
+
+Later readings:
+
+- 23:40:05: 34.21 GB free
+- 23:42:44: 33.64 GB free
+- 23:43:02: 33.57 GB free
+- 23:46:35: 32.73 GB free
+- 23:48:36: 32.37 GB free
+- 23:50:10: 32.13 GB free, free RAM about 1,094 MB
+
+From 34.4 GB at 23:39 to 32.13 GB at 23:50 is about 2.27 GB in 11 minutes, about 12.4 GB/h. The Mini node data directory was about 116 GB at 23:40.
+
+Both Mini senders, midnight and normal, are running with `--diskFloorGB 15`. The rollover script restarts those senders with the same 15 GB floor. At about 12.4 GB/h, 32.13 GB free reaches 15 GB in about 1.4 hours, around 01:15 Brussels on 28 Dec, if the growth rate stays the same. The Mini node itself does not have a separate disk-floor stop in this check. It should be checked before that time if growth continues.
+
+### Desktop Evidence A, settled 60 s, 23:46:30–23:47:30 Brussels
+
+Measured on the desktop node only. The Linux node was stopped, so this is not a dual-node comparison.
+
+| Window (Brussels) | Accepted tx (incl. coinbase) | Accepted non-coinbase tx/s | Own-fleet mined | Own-fleet mined tx/s | Unclassified non-coinbase tx/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 23:46:30–23:47:30 (60 s) | 268,913 | 4,479.00 | 268,421 | **4,473.68** | 5.32 |
+
+Coinbase count 173. Body missing 0. Desktop node synced.
+
+Per-lane mined tx/s: desktop wave3 4,421.52; desk normal-2 20.48; step3 16.12; Mini normal 9.52; desk normal-1 6.05. Linux wave3, Linux midnight, desk midnight, Grok Build midnight and Mini midnight had no classified accepted transactions in this window.
+
+### Red blocks and miner efficiency, desktop node, sampled 23:49:59 Brussels
+
+Last 5 minutes, 23:44:59–23:49:54 Brussels: 2,807 blocks, 2,807 blue, 0 red, red rate 0%.
+
+Per-miner efficiency, blue / (blue + red): own-desk-miner 100% (999 blue), public-miner-1 100% (585), public-miner-2 100% (511), own-mini-miner 100% (438), public-miner-3 100% (259), public-miner-4 100% (15 blue).
+
+Last 30 seconds: 300 blocks, 300 blue, 0 red, red rate 0%.
+
+### What this entry does not claim
+
+- No network limit is claimed.
+- The 23:46:30–23:47:30 own-fleet rate is the desktop-node measurement for that window. It is below the earlier dual-node 5,000+ tx/s windows, which included Linux lanes that are now stopped.
+- The full 8-hour result is not yet known.
+
+---
+[Disclaimer](../DISCLAIMER.md)

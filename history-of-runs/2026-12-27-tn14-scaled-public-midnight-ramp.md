@@ -229,3 +229,141 @@ Linux peer-health from 19:54:24 to 19:58:55 Brussels stayed synced. DAA advanced
 
 ---
 [Disclaimer](../DISCLAIMER.md)
+
+
+## Restore toward the 19:19 mix, dual-node Evidence A, 2026-12-27 20:34–21:04 Brussels
+
+Standing rules were checked first. This entry records the midnight +40% step, the restore burst, the Linux out-of-memory restart, and the dual-node mined check. The later 8-hour stable-load run was not started in this step.
+
+### Midnight +40% step
+
+Applied at 20:34:51–20:35:01 Brussels, after the safety gates passed. Mini midnight was held at rate 11 because Mini free RAM was below 1,800 MB and Mini had earlier RAM pauses.
+
+| Lane | Rate before | Rate after | Process after the step | Later process |
+| --- | ---: | ---: | --- | --- |
+| linux-midnight | 34 | 48 | 4035358 | 4051988 after the 20:52:52 OOM, still rate 48 |
+| desk-midnight | 109 | 153 | 45876 | 45876, still rate 153 |
+| grok-build-midnight | 55 | 77 | 37904 | 37904, still rate 77 |
+| mini-midnight | 11 | 11 | 12448 | 12448, still rate 11 |
+
+Dual-node midnight Evidence A after that step, 0 divergence between the Linux node and the desktop gaming PC node, both synced:
+
+| Window | Linux | Desk | Grok Build lane | Mini | Combined midnight | Combined tx/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30 s, 20:36:30–20:37:00 | 1,449 | 4,489 | 2,298 | 335 | 8,571 | 285.70 |
+| 60 s, 20:36:30–20:37:30 | 2,874 | 9,035 | 4,593 | 663 | 17,165 | 286.08 |
+
+Submitted in the same 60 s: Linux 2,871 (47.85/s), desk 9,052 (150.87/s), Grok Build lane 4,600 (76.67/s), Mini 660 (11.00/s).
+
+### What ran at the 19:19 reference
+
+The 19:19 Brussels screenshot level was the endurance cycle-14 mix: continuous step3 rails, defenders, and a 90 s wave3 P2SH burst near minute 10, together with the normal-500 layer and the midnight layer. Cycle-14 burst submitted counts over 90 s: Linux 31,905 (354.5/s), desktop gaming PC 277,188 (3,079.87/s), Mini 45,742 (508.24/s), burst fee 300,000 sompi.
+
+Linux-node accepted transaction ids, including coinbase:
+
+| Reference window | Accepted ids | Accepted tx/s |
+| --- | ---: | ---: |
+| 19:19:00–19:20:30, 90 s | 370,746 | 4,119.40 |
+| 19:19:00–19:22:00, 180 s | 533,872 | 2,965.96 |
+
+The screenshot figure 3,190.7 TPS sits between those two windows. It is not identical to either one.
+
+### Restore burst at 20:46
+
+Continuous step3 and defenders were restarted on Linux and the desktop gaming PC from about 20:41, scheduled start 20:42:15. Mini extra rails were not started, because Mini free RAM was about 1.3 GB and had gone under 600 MB at 19:19.
+
+A 180 s wave3 P2SH burst ran 20:46:00–20:49:00 Brussels, fee 2,000,000 sompi (0.02 tKAS).
+
+| Host | Submitted | Submitted tx/s | Rejects |
+| --- | ---: | ---: | ---: |
+| Linux | 89,964 | 499.8 | 0 |
+| Desktop gaming PC | 806,400 | 4,480.0 | 0 |
+| Mini PC | not launched | — | — |
+
+### Dual-node mined Evidence A
+
+The desktop gaming PC node finished the same windows at 21:01:28 Brussels. Accepted totals, accepting-block counts, and midnight lane counts matched the Linux node exactly on every shared window. Body-missing count was 0 on both nodes.
+
+Output-address classification on the Linux node then split accepted non-coinbase transactions by own-fleet lane. Wave3 output matches equal the Linux burst txid matches plus the desktop burst txid matches exactly: 84,960 + 789,243 = 874,203 in the 180 s burst, and 89,964 + 806,400 = 896,364 across burst plus drain. Every Linux burst txid and every desktop burst txid was accepted by 20:52:30.
+
+| Window | Accepted tx/s | Own-fleet mined tx/s | Unclassified non-coinbase tx/s |
+| --- | ---: | ---: | ---: |
+| Continuous 20:43:00–20:45:00, 120 s | 1,265.51 | 1,253.83 | 5.88 |
+| Burst 20:46:00–20:49:00, 180 s | 4,929.40 | 4,922.96 | 3.05 |
+| Burst settled 20:46:30–20:47:30, 60 s | 4,977.75 | 4,971.47 | 2.98 |
+| Burst plus drain 20:46:00–20:52:30, 390 s | 3,185.19 | 3,174.96 | 5.89 |
+| After OOM restart 20:54:30–20:56:30, 120 s | 1,217.88 | 1,206.71 | 5.88 |
+| Later continuous 20:59:00–21:01:00, 120 s | 1,260.92 | 1,249.39 | 5.85 |
+
+Own-fleet lane rates, mined:
+
+| Lane | Continuous 120 s | Burst 180 s | Settled 60 s | Burst plus drain 390 s | After restart 120 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| wave3 burst, Linux + desk | 0 | 4,856.68 | 4,915.00 | 2,298.37 | 0 |
+| step3 rails | 466.77 | 4.86 | 3.28 | 181.85 | 426.52 |
+| defenders | 1.27 | 0.29 | 0.25 | 0.84 | 1.72 |
+| midnight Linux | 47.95 | 13.81 | 11.98 | 30.31 | 47.54 |
+| midnight desk | 152.35 | 24.88 | 22.13 | 130.94 | 149.74 |
+| midnight Grok Build lane | 76.47 | 12.56 | 11.32 | 62.62 | 75.66 |
+| midnight Mini | 10.72 | 4.63 | 3.85 | 10.85 | 10.19 |
+| normal-500 Linux | 98.95 | 0.35 | 0.08 | 63.36 | 98.22 |
+| normal-500 desk-1 | 179.91 | 0.58 | 0.47 | 176.37 | 178.68 |
+| normal-500 desk-2 | 174.50 | 4.31 | 3.10 | 174.57 | 173.72 |
+| normal-500 Mini | 44.95 | 0.02 | 0 | 44.88 | 44.72 |
+
+During the burst, midnight and normal-500 mined rates fell and then returned in the drain. The burst-plus-drain own-fleet rate, 3,174.96 tx/s over 390 s, is the sustained figure across submission plus catch-up. The settled 60 s own-fleet rate, 4,971.47 tx/s, is the highest mined own-fleet rate in this check. Neither figure is a network limit. The continuous load after the restart is about 1,210–1,250 own-fleet tx/s, not the burst level.
+
+Red-block rate in the telemetry 30 s windows stayed 0 through the burst. Linux mempool rose from about 162,000 before the burst to 267,079 at 20:48:39, then drained. After the restart the Linux mempool was small, about 100–600.
+
+### Linux out-of-memory event
+
+At 20:52:52 Brussels the kernel OOM killer stopped the Linux TN14 kaspad and Linux sender and monitor processes. kaspad was restarted at 20:53:04 and was synced by 20:53:54. Continuous Linux senders were restored at 20:54: linux-midnight 4051988 rate 48, normal-500 Linux 4051982, peer-health, replenisher, telemetry, step3, and defenders. That restoration is the pre-OOM continuous load. It is not the requested 8-hour stable-load run. Desk and Mini nodes and their senders stayed up.
+
+### Normal-500 reject counters at about 21:04 Brussels
+
+| Lane | Cumulative rejects | Note |
+| --- | ---: | --- |
+| normal-500 Linux | 0 | counter belongs to the process started after the OOM |
+| normal-500 desk-1 | 86,032 | sender still running at configured rate 180 |
+| normal-500 desk-2 | 1,270 | sender still running at configured rate 175 |
+| normal-500 Mini | 19,734 | sender still running at configured rate 45; pausedRam 65 |
+
+During the burst, normal-500 transactions were still submitted, but few of them were accepted inside the burst window. They were accepted later in the drain. Desk midnight cumulative rejects were 4,905 and Grok Build midnight cumulative rejects were 970 at this check. Earlier samples of desk midnight reject text were local EBUSY txid-log lock failures from audit reads, not node rejects. This check did not re-sample those counters.
+
+### Disk, RAM, endurance exit, and spendable tKAS
+
+Checked about 21:03–21:04 Brussels.
+
+| Host | Free disk | Free RAM |
+| --- | ---: | ---: |
+| Linux | 31.25 GB decimal, 29.10 GiB, on the node filesystem | about 11.3 GB available |
+| Desktop gaming PC | 124.67 GB decimal, 116.12 GiB | 6,542 MB |
+| Mini PC | 67.16 GB decimal, 62.55 GiB | 1,673 MB |
+
+Linux telemetry free-disk, in GiB: 31.66 at 20:45:39, 29.59 at 20:49:39, 29.04 at 21:04:31. The burst and its immediate drain used about 2.07 GiB. All three hosts remain above the 15 GB floor. Continuous growth after the restart is large enough that an 8-hour run needs log-growth watch before it can stay above that floor.
+
+The earlier 8-hour endurance supervisors wrote end metadata and exited: Linux 20:10:00, desktop gaming PC 20:10:00, Mini PC 20:10:02. No endurance supervisor process was still running on any of the three hosts. One desktop process started at 12:11:41, a stage9b baseline process, was still present and was not part of the supervisor exit.
+
+Spendable tKAS on the Linux TN14 node, mature outputs only, addresses deduplicated:
+
+| Set | Spendable tKAS | Spendable UTXOs |
+| --- | ---: | ---: |
+| Linux TN14 wallet | 2,193,585.64 | 49,181 |
+| Desktop gaming PC TN14 wallet | 29,043,897.07 | 615,625 |
+| Mini PC TN14 wallet | 8,868,406.32 | 194,594 |
+| Those three wallets together | 40,105,889.03 | 858,999 |
+| All known TN14 addresses scanned, including workers and older pools | 40,720,942.28 | 922,061 |
+
+Fee balance is not the constraint for an 8-hour run. At 0.02 tKAS per transaction, 5,000 tx/s for 8 hours is about 2.88 million tKAS. UTXO recycling and Linux disk growth are the constraints to size before launch.
+
+### What this entry does not claim
+
+- No network limit is claimed.
+- The 8-hour stable-load run was not launched.
+- Submitted counts are not mined throughput.
+- Unclassified accepted transactions, about 3–6 tx/s, are not assigned to our fleet.
+- No Grok Build cross-audit of this restore was run before this log.
+
+---
+[Disclaimer](../DISCLAIMER.md)
+

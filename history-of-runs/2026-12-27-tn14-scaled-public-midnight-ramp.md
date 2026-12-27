@@ -117,3 +117,115 @@ Independent read-only cross-audit on the desktop gaming PC, local Grok Build CLI
 ---
 [Disclaimer](../DISCLAIMER.md)
 
+
+## Ramp step at 2026-12-27 19:55 Brussels — +40% on Linux and the desktop gaming PC only
+
+Logged by TN10 ops. Network: Kaspa Testnet-14 only. stp asked at 19:40 Brussels to scale, and earlier to keep pushing. The 19:45 check had held the midnight layer because Mini PC free RAM had gone under the 600 MB guard around 19:17–19:20 Brussels. This step raises only the Linux midnight lane and the two midnight lanes on the 3-year-old desktop gaming PC. Mini midnight stays at 11 tx/s. The paused ramp routine was not resumed or edited.
+
+### Gate before restart
+
+At 19:55:19 Brussels, Mini PC free RAM was **1,584 MB**, above the 800 MB pre-scale gate and above the 600 MB Mini sender guard. Disk free was Linux about 34 GB, desktop gaming PC about 122 GB, Mini PC about 66 GB, all above the 15 GB floor.
+
+### What changed
+
+Only the three midnight senders being scaled were stopped and started again. Workers, fees (base 0.02 tKAS, burst 0.08 tKAS), pipeline depths, `endAtMs` 1798412400000 (2026-12-28 00:00 Brussels), and the 15 GB disk floor were kept. Pipeline was not raised. Txid logs were appended, not deleted; each lane's txid log was larger after the restart than immediately before it.
+
+| Lane | Old PID | New PID | Rate before | Rate after | Pipeline | Workers | Restart (Brussels) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| linux-midnight | 3942188 | 4007536 | 24 | 34 | 3 | 6 | 19:55:35 |
+| desk-midnight | 15672 | 37100 | 78 | 109 | 5 | 12 | 19:55:46 |
+| grok-build-midnight | 37340 | 42776 | 39 | 55 | 4 | 6 | 19:55:46 |
+| mini-midnight | 12448 | 12448, unchanged | 11 | 11 | 2 | 2 | not restarted |
+
+Combined sustained target: 34 + 109 + 55 + 11 = **209 tx/s**. The sender still doubles its rate for 45 seconds at minutes 0, 15, 30 and 45, so the configured burst target is about 418 tx/s. This post-launch window was outside those burst seconds, so the burst rate was not measured here.
+
+The normal-500 senders were not restarted: Linux 3956722, desk-1 42720, desk-2 4704, Mini 9232. The `kaspad` nodes, desktop miner, 8-hour endurance supervisors, peer-health loggers, and the midnight replenisher stayed up.
+
+### Submitted rate, not mined
+
+The first 30 seconds after restart included a ramp-up while each restarted lane rebuilt its local UTXO view, so that early window is not the settled submit rate. Settled submit window, 19:56:30–19:57:00 Brussels, 30 seconds, no burst:
+
+| Lane | Target tx/s | Submitted | Submit tx/s |
+| --- | ---: | ---: | ---: |
+| linux-midnight | 34 | 1,020 | 34.00 |
+| desk-midnight | 109 | 3,257 | 108.57 |
+| grok-build-midnight | 55 | 1,645 | 54.83 |
+| mini-midnight | 11 | 330 | 11.00 |
+| **Combined** | **209** | **6,252** | **208.40** |
+
+Same lanes over 60 seconds, 19:56:30–19:57:30 Brussels, submitted:
+
+| Lane | Submitted | Submit tx/s |
+| --- | ---: | ---: |
+| linux-midnight | 2,040 | 34.00 |
+| desk-midnight | 6,519 | 108.65 |
+| grok-build-midnight | 3,290 | 54.83 |
+| mini-midnight | 660 | 11.00 |
+| **Combined** | **12,509** | **208.48** |
+
+These are local submitted txid-log counts. They are not mined throughput.
+
+### Mined Evidence A, dual node
+
+Accepted midnight transactions were counted from `getVirtualChainFromBlock` as accepted one-input, one-output self-spends whose output script belongs to an isolated midnight worker. Linux `kaspad` and the desktop gaming PC `kaspad` were both synced and returned the same lane counts, divergence 0. On the Linux node, the linux-lane self-spend count matched the exact submitted-txid match in both windows below.
+
+Mined, 30 seconds, 19:56:30–19:57:00 Brussels:
+
+| Lane | Accepted midnight txs | Mined tx/s |
+| --- | ---: | ---: |
+| Linux | 1,012 | 33.73 |
+| Desk | 3,250 | 108.33 |
+| Grok Build lane | 1,642 | 54.73 |
+| Mini | 325 | 10.83 |
+| **Combined** | **6,229** | **207.63** |
+
+That window had 137 accepting blocks and 23,685 accepted transaction ids, 789.50 accepted tx/s including coinbases and traffic from everyone. The midnight share is the combined row only.
+
+Mined, 60 seconds, 19:56:30–19:57:30 Brussels:
+
+| Lane | Accepted midnight txs | Mined tx/s |
+| --- | ---: | ---: |
+| Linux | 2,040 | 34.00 |
+| Desk | 6,505 | 108.42 |
+| Grok Build lane | 3,278 | 54.63 |
+| Mini | 654 | 10.90 |
+| **Combined** | **12,477** | **207.95** |
+
+That window had 275 accepting blocks and 46,947 accepted transaction ids, 782.45 accepted tx/s including coinbases and everyone else's traffic.
+
+Linux exact submitted-txid match: 1,012 accepted in the 30-second window and 2,040 accepted in the 60-second window, equal to the linux self-spend counts. Linux submitted 1,020 and 2,040 in those same clock windows. Desk, Grok Build lane, and Mini mined counts are a little under their submitted counts in the same clock window (60-second submitted 6,519 / 3,290 / 660 versus mined 6,505 / 3,278 / 654). That gap is consistent with submission time versus accepting-block time at the window edges. It is not treated as a shortfall of the step.
+
+### Rejects
+
+After the restart, the new midnight sender processes reported 0 rejects on linux-midnight, desk-midnight, and grok-build-midnight. Mini midnight stayed at its earlier reject count of 12, all local `EBUSY` txid-log lock failures from the earlier audit read, not new submission rejects.
+
+The normal-500 reject counters kept rising on three lanes and stayed at 0 on desk-2. Those senders were not restarted.
+
+| Lane | Rejects before restart, about 19:55 Brussels | Rejects about 19:58 Brussels |
+| --- | ---: | ---: |
+| normal500-linux | 25,688 | 26,179 |
+| normal500-desk-1 | 27,154 | 32,581 |
+| normal500-desk-2 | 0 | 0 |
+| normal500-mini | 3,687 | 3,773 |
+
+The stored reject samples are truncated before the reason text, so this entry does not name the reject reason. The normal-500 senders were left running.
+
+### Host health after the step
+
+| Host | Free RAM | Disk free | Notes |
+| --- | ---: | ---: | --- |
+| Linux | about 4.0 GB available | about 34 GB | `kaspad` same process, synced, testnet-14 |
+| Desktop gaming PC | about 2.7 GB | about 122 GB | `kaspad` and miner still the earlier processes |
+| Mini PC | 1,584 MB before restart at 19:55:19; 1,472 MB at 19:59:01; 1,453 MB at 19:59:19 | about 66 GB | midnight sender PID 12448 unchanged, still rate 11 |
+
+Linux peer-health from 19:54:24 to 19:58:55 Brussels stayed synced. DAA advanced from 1,990,476 to 1,993,324. Peer count stayed 5, with no drop recorded. Labels present were own-desk and public-peer-1, public-peer-2, public-peer-3. Linux mempool rose from 374,455 at 19:54:24 to 431,104 at 19:58:55 Brussels. The rise was already underway before this step. It is logged as a datapoint, not as a finding about the network.
+
+### What this entry does not claim
+
+- No network limit is claimed.
+- Submitted counts are not mined throughput. The Evidence A rows are the mined counts.
+- No Grok Build cross-audit of this step was run before this log.
+- Mini midnight was not scaled.
+
+---
+[Disclaimer](../DISCLAIMER.md)

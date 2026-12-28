@@ -249,5 +249,31 @@ Desktop-node block sample at 01:06:10, after the Mini node stop: synced, mempool
 Linux kaspad remained stopped.
 
 
+
+## 03:33–03:49 Brussels: desktop gaming PC disk-guard stop
+
+Desktop C: free space fell from 22.90 GB at 03:15:00 to 19.82 GB at 03:22:27 and 17.01 GB at 03:30:54 Brussels. The wave3 supervisor disk guard then paused the high-TPS shards.
+
+At 03:33:56 Brussels the supervisor logged GUARD_PAUSE_MID_CYCLE for cycle 32 at 15.95 GB free, reason root_disk_15.95GB. Cycle 32 ended at 03:34:01 with 3,360,457 submitted and 0 shard failures. The pause cleared at 03:34:22 when free space showed 16.31 GB, and cycle 34 resumed at 03:34:23. At 03:34:48 the disk guard paused cycle 34 again at 15.77 GB. PAUSE_ENTER for cycle 35 was logged at 03:34:49 at 15.78 GB. The PAUSE file stayed present after that. The eight wave3 shards were no longer running.
+
+Other desktop senders were still running after the wave3 pause: the step3 host and its four shards, desk-midnight, grok-build-midnight, normal500-desk-1 and normal500-desk-2. Those lanes pause themselves only below 15 GB, so they were stopped before the 15 GB floor.
+
+At 03:37:34 Brussels, with C: at 15.797 GB free, the step3 host was stopped. The four step3 shards were already gone at that moment. At 03:37:35 desk-midnight, grok-build-midnight, normal500-desk-1 and normal500-desk-2 were stopped.
+
+At 03:37:41 the desktop rollover watcher restarted those lanes: desk-midnight, grok-build-midnight, normal500-desk-1, normal500-desk-2, and the step3 continuation host, which then started four step3 shards. At 03:39:19 the rollover watcher was stopped, and the restarted midnight, normal and step3 processes were stopped again. C: was 15.662 GB free just before that stop and 15.501 GB at 03:39:44. The watcher stayed down, and those senders did not come back.
+
+Free space kept easing down with the senders stopped, while desktop kaspad was still running. Peer-health samples included 15.40 GB at 03:42:48, 15.27 GB at 03:44:48 and 15.26 GB at 03:45:18.
+
+A desktop disk guard was started at 03:45:59. Its first log path was wrong, so that guard process was stopped and restarted at 03:46:18 with the log at desk-disk-guard.log. The guard threshold was 15.20 GB, above the 15 GB floor.
+
+At 03:47:49 the guard sampled 15.19 GB and logged NEAR_15, then sent Ctrl+C to desktop kaspad pid 8028. The node log shows SIGTERM shutting down at 03:47:49.606, gRPC stopped at 03:47:49.723, both wRPC servers stopped at 03:47:51.001, and "Kaspad has stopped" at 03:48:07.485 Brussels. At 03:48:10 the guard logged KASPAD_STOPPED at 15.23 GB free and exited. The desktop miner was no longer running at 03:48:54. The 15 GB floor was not crossed.
+
+After the node stop, desktop C: free space was 39.448 GB at 03:48:54 and 36.777 GB at 03:49:08. Desktop kaspad stayed down. The supervisor process was still present, and the PAUSE file was still present. No wave3, step3, midnight or normal sender was running.
+
+Desktop-node block sample at 03:43:30, after the sender stops and before the node stop: synced, mempool 135,623. Last 60 seconds accepted non-coinbase 372.85 tx/s, red 0/660. Last 30 seconds 387.73 tx/s, red 0/354. This sample is accepted network transactions on the desktop node, not an Evidence A own-fleet count. The earlier 03:23:07 sample, while the desktop senders were still running, was 8,446.60 accepted non-coinbase tx/s over 60 seconds, red 0/655. Throughput was not restored, because desktop disk headroom was already near the floor.
+
+The Mini PC stayed as left by the 01:05:14 disk-guard stop. At 03:49:05 Mini C: was 20.554 GB free and Mini kaspad was not running. Linux kaspad remained stopped.
+
+
 ---
 [Disclaimer](../DISCLAIMER.md)

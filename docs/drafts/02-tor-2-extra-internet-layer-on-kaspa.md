@@ -63,10 +63,31 @@ No mainnet stress, no mainnet load, no mining plan. Reading public name registra
 - What is the smallest on-chain record that lets a second person check "this off-chain blob is the one we meant", and how does that record survive pruning?
 - How slow is "slow" for the off-chain path we would actually accept, and what privacy does that path honestly provide? Unanswered until there is a design, and this note is not that design.
 
+## Addendum — 28 Dec 2026: "K-Tor project" access paths & home node/miner question
+
+Logged 28 Dec 2026 as additional scope to study in the coming weeks (with Grok Build, Grok Bot, and our own compute). **Not studied yet in this commit** — recorded openly so we can examine it critically and push back where needed. Working label: **K-Tor project** ([sixpack.wtf drafts](https://sixpack.wtf/drafts.html)).
+
+### Access paths to study
+
+1. **Simple software path (browser or app across OSes):**
+   - Study whether a lightweight browser-style client (comparable in user flow to Tor Browser) or standalone app is viable across **Windows, macOS, Linux, iOS, Android, and other desktop/mobile operating systems**.
+   - Explicitly assess OS-level and store-level censorship risks (code-signing, notarization, app-store takedowns, enterprise/OS blocks on Windows, macOS, iOS, and Android).
+
+2. **All-in-one secure stack / dedicated hardware link (node + modest home miner):**
+   - Study whether a hardened, self-contained OS/software stack — or a dedicated small hardware device linking desktops and laptops directly to the K-Tor layer — could serve simultaneously as:
+     - direct, censorship-resistant access to the extra internet layer sequenced on Kaspa,
+     - a Kaspa node, and
+     - a **modest home miner** (intentionally small hash power, not heavy industrial mining).
+   - **Hypothesis to test:** alongside **Kaspa Stable Dollar (KSD)** (treated here as an active study/simulation track rather than a mere draft), running a small home miner could broaden global network connectivity and security while giving everyday users a trickle of KAS (even a few KAS or less per week, depending on price) — enough to fund light online actions like chatting and to hold hard money directly. Heavy network usage would still come from larger miners or users buying KAS / KSD.
+
+3. **Alternative access architectures & honest pushback:**
+   - Evaluate plainly whether either or both paths above are realistic or impractical ("delusional"), and map out **other** candidate architectures for the most secure, censorship-resistant direct access to an extra internet layer sequenced on Kaspa.
+
 ## Sources
 
 - KNS: [overview](https://kns-2.gitbook.io/kns-docs-1/overview), [Kasanova](https://docs.kasanova.app/domains/what-is-kns)
 - K: [kdigitalfreedom.app](https://kdigitalfreedom.app), [@Kdigitalfreedom](https://x.com/Kdigitalfreedom), [@KaspaSilver](https://x.com/KaspaSilver)
 - dotk: [dotk.name](https://dotk.name), [@dotk_name](https://x.com/dotk_name), [@supertypo_kas](https://x.com/supertypo_kas), [kaspa.stream](https://kaspa.stream)
 - Shape of what fits on L1, from our testnet work: [sequencing study](../2026-12-21-kaspa-sequencing-study.md)
+- K-Tor project draft index: [sixpack.wtf/drafts.html](https://sixpack.wtf/drafts.html)
 - [Disclaimer](../../DISCLAIMER.md)

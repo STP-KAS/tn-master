@@ -95,6 +95,7 @@ Retained 4,945 at virtual DAA 7,944 is a pruning-point blue score of 3,000 under
 ## What this run leaves open
 
 - A second host has not read this chain. The match above is three processes on one machine.
+- A later pair of pipelined windows on this same chain is logged in [the follow-up](2026-12-28-tn14-quhash-pq-scale-desk-pipeline.md).
 - Block mass stayed far under the block limits. The highest observed mined rate in this setup is 63.95 own-fleet tx/s over the 90.003 s window. The unsent 244 spends are the sequential acknowledgement path reaching the end of that window.
 - The nine Mini public redeem scripts are a different set. This run does not close that cross-audit.
 - No new public TN14 transaction was broadcast. Nothing was sent upstream. No advisory was opened.

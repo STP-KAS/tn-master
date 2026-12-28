@@ -75,6 +75,17 @@ Logged 28 Dec 2026 alongside [Draft 02's K-Tor addendum](02-tor-2-extra-internet
   - **Rationale to test:** together with **Kaspa Stable Dollar (KSD)** (treated as an active study/simulation track rather than merely a draft), even a small home miner producing a trickle of KAS (a few KAS or less per week, depending on price) could cover light everyday activity inside the app such as messaging/chatting, give ordinary users direct access to hard money, and widen global network connectivity and security — while heavy usage is funded by larger miners or purchased KAS / KSD.
 - **Honest pushback & alternatives:** explicitly test whether these paths are realistic or impractical ("delusional"), and compare them against other candidate architectures for the most secure, censorship-resistant direct access to an extra internet layer sequenced on Kaspa.
 
+### Downloader concept — cross-platform social video (28 Dec 2026)
+
+- **Pain point:** Saving videos from Facebook, Instagram, TikTok, Reddit, X, and YouTube currently means juggling ad-heavy web aggregators and a patchwork of separate browser bookmarks/shortcuts (illustrated below by `stp`'s own tools list and six-icon iOS "Donwloaders" folder).
+- **Idea:** One compliant, plug-and-play cross-OS utility (or module inside the app) covering the major social networks — click or paste a link to download cleanly and auto-save directly into a chosen folder on the phone.
+- **Personal driver:** `stp` regularly receives video links from people on platforms where he holds no account, making saving them a recurring struggle.
+- **Scope:** No claim of a large commercial market — even if it only ends up being a personal utility for `stp` himself, it may still be worthwhile over the long term.
+
+![Patchwork list of web downloader links](assets/2026-12-28-downloader-tools-list.png)
+
+![iOS folder with six separate downloader shortcuts](assets/2026-12-28-iphone-downloaders-folder.png)
+
 ## Sources
 
 - The layer this app would sit on: [Draft 02](02-tor-2-extra-internet-layer-on-kaspa.md)

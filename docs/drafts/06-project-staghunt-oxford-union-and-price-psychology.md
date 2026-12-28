@@ -118,6 +118,7 @@ We have not measured holder cost basis. "Most holders are underwater" is his rea
 - **Idea:** One compliant, plug-and-play app covering the major social networks — click or paste a link to download cleanly and auto-save directly into a chosen folder on the phone.
 - **Personal driver:** `stp` regularly receives video links from people on platforms where he does not hold an account, making saving those videos a recurring struggle.
 - **Scope:** No claim of a large commercial market — even if it only ends up being a personal utility for `stp` himself, it may still be worthwhile over the long term.
+- **Screenshots & cross-OS app home:** See [Draft 05 (`Downloader concept — cross-platform social video`)](05-wechat-super-app-cross-os-censorship-resistance-and-ai.md#downloader-concept--cross-platform-social-video-28-dec-2026).
 
 ## Sources
 

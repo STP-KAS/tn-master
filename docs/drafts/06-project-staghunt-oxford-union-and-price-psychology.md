@@ -104,8 +104,10 @@ We have not measured holder cost basis. "Most holders are underwater" is his rea
 
 ## Update — 28 Dec 2026
 
-- A sign-in route is now reachable from the landing page at [staghunt.ai/signin](https://staghunt.ai/signin) (HTTP `200`, SPA bundle served with `last-modified: 28 Dec 2026 15:16` Brussels / `14:16:16 GMT`, title `"Staghunt — Collective agency, at work"`).
-- Sign-in with X currently fails from the landing page (appears to be a bug or not yet wired up). Google sign-in is also offered, which `stp` chose not to use.
+- A sign-in route is now reachable from the landing page at [staghunt.ai/signin](https://staghunt.ai/signin) (HTTP `200`, Caddy-served SPA bundle with `last-modified: 28 Dec 2026 15:16` Brussels / `14:16:16 GMT`, HTML title `"Staghunt — Collective agency, at work"`).
+- Visually, `/signin` is a bare white screen with `Email`, `Password`, `Sign in`, `Continue with Google`, and `Sign in with X` — no public sign-up button is exposed. Sign-in with X currently fails (the client bundle includes an `xUnavailable` state alongside `signInWithX`), and `stp` chose not to use Google sign-in.
+- Public client bundle strings point to an invite-only early app behind the login gate: invitation codes, a lobby (`stag-lobby`) for published Stags and causes, English/Hebrew/Chinese localization, and agent / MCP server connection flows.
+- **Wayback Machine check (`web.archive.org`):** Only one archived capture exists across the `staghunt.ai` domain — `29 Jul 2026 07:03` Brussels (`05:03:42 UTC`, `https://www.staghunt.ai/`), which was a static Vercel dark placeholder showing only the word `STAGHUNT` in monospace, with no sign-in route, no lobby, and no `"Collective agency, at work"` tagline. No captures exist between 29 Jul and 28 Dec 2026.
 - **Follow-up:** Periodically check [staghunt.ai](https://staghunt.ai) and [staghunt.ai/signin](https://staghunt.ai/signin) to see whether X sign-in starts working and whether live background activity or early app functionality is already running.
 
 ## Sources

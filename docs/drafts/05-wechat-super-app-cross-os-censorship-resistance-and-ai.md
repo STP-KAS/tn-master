@@ -66,8 +66,18 @@ An agent that can spend is a key-custody problem. This desk's rule is already th
 - What is the notarization and SmartScreen behavior, this year, for an open-source binary signed with the cheapest certificate we would actually buy? That is a checklist, still undone.
 - Which chores, if any, are safe for a local model with no spend key? Start the list at zero and add a chore only with a written failure mode.
 
+## Addendum — 28 Dec 2026: "K-Tor project" cross-OS access, hardware link & modest home miner
+
+Logged 28 Dec 2026 alongside [Draft 02's K-Tor addendum](02-tor-2-extra-internet-layer-on-kaspa.md#addendum--28-dec-2026-k-tor-project-access-paths--home-nodeminer-question) as additional scope to study in the coming weeks (with Grok Build, Grok Bot, and our own compute). **Not studied yet in this commit.** Working label: **K-Tor project** ([sixpack.wtf drafts](https://sixpack.wtf/drafts.html)).
+
+- **Browser vs. app across every OS:** alongside the native-binary matrix above, study whether a simpler browser-style client (similar in UX to Tor Browser) or standalone app works across **Windows, macOS, Linux, iOS, Android, and other desktop/mobile OSes**, and where OS-level or store-level censorship would block or degrade each path.
+- **All-in-one secure stack / dedicated home hardware link:** study whether a hardened all-in-one OS/software stack — or a small dedicated hardware device giving desktops and laptops a direct link to the K-Tor layer — could also act as a **Kaspa node and modest home miner** (intentionally low hash power).
+  - **Rationale to test:** together with **Kaspa Stable Dollar (KSD)** (treated as an active study/simulation track rather than merely a draft), even a small home miner producing a trickle of KAS (a few KAS or less per week, depending on price) could cover light everyday activity inside the app such as messaging/chatting, give ordinary users direct access to hard money, and widen global network connectivity and security — while heavy usage is funded by larger miners or purchased KAS / KSD.
+- **Honest pushback & alternatives:** explicitly test whether these paths are realistic or impractical ("delusional"), and compare them against other candidate architectures for the most secure, censorship-resistant direct access to an extra internet layer sequenced on Kaspa.
+
 ## Sources
 
 - The layer this app would sit on: [Draft 02](02-tor-2-extra-internet-layer-on-kaspa.md)
 - Names the app would have to choose among: KNS, K, and dotk, linked from Draft 02
+- K-Tor project draft index: [sixpack.wtf/drafts.html](https://sixpack.wtf/drafts.html)
 - [Disclaimer](../../DISCLAIMER.md)

@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Closed devnet QuHash IBD and pruning, 28 Dec 2026 (run with Grok Build)
+
+A closed two-node devnet on the Mini PC, `kaspad 2.3.0-tn14.1`, `ram-scale` 0.6, loopback only, from 10:53 to 11:11 Brussels. The public TN14 node was left running. The first IBD stopped because a shortened difficulty window was not full yet (86 samples against a 661-sample bound). After the sample rate was tightened and the chain rebuilt, fresh IBDs and two interrupted restarts matched the mining node exactly, including after 21 P2PK spends and 6 covenant-binding spends. Final checkpoint: virtual DAA 7,655, pruning-point blue score 6,480, 1,176 retained blocks, both QuHash commitments equal. SPHINCS+, WOTS+C, and finite-field scripts were not built in this closed chain. No new advisory and no upstream report. [Run report](2026-12-28-tn14-closed-devnet-ibd-pruning.md).
+
 ## Scaled public TN14 testing log, 27 Dec 2026 (logged with Grok Bot)
 
 Interim log of the public TN14 scaled load campaign: baseline 78 tx/s, +14% to 90, +40% to 109, then the next +40% ramp. Includes anonymized peer health, the zero-overlap worker check, and live `kaspad` Evidence A inclusion checks. The same log is in [STP-KAS/tn-security-advisories](https://github.com/STP-KAS/tn-security-advisories/blob/main/tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md).

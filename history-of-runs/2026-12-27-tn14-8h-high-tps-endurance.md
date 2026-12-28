@@ -229,5 +229,25 @@ Last 30 seconds: 300 blocks, 300 blue, 0 red, red rate 0%.
 - The 23:46:30–23:47:30 own-fleet rate is the desktop-node measurement for that window. It is below the earlier dual-node 5,000+ tx/s windows, which included Linux lanes that are now stopped.
 - The full 8-hour result is not yet known.
 
+
+## 01:04–01:06 Brussels: Mini PC disk-guard stop
+
+The Mini PC C: free space kept falling through the 00:52 check. Readings included 18.59 GB at 00:52:41, 17.80 GB at 00:57:03, 17.11 GB at 00:59:11, and 16.93 GB at 01:00:37 Brussels.
+
+At 00:58:50 Brussels a local Mini disk guard was started so the node would be stopped near 16 GB, before the 15 GB floor, rather than waiting for the next 15-minute check. The guard sampled about every 10 seconds.
+
+Guard samples stayed above 16 GB through 01:04:12 (16.27 GB). At 01:04:23 the sample was 15.75 GB, already under 16 GB and 0.75 GB above the 15 GB floor. The guard logged NEAR_16 and began stopping the Mini TN14 node.
+
+At 01:04:27 the guard sent Ctrl+C to the Mini node. The node log shows P2P stopped at 01:04:27, gRPC stopped at 01:04:28 and 01:04:31, and both wRPC servers stopped at 01:04:40. The process was still present after that. At 01:05:12 the guard logged a graceful timeout at 16.30 GB free and forced the stop. At 01:05:14 the guard logged KASPAD_STOPPED at 16.33 GB free and exited.
+
+After the stop, Mini C: free space was 16.33 GB at 01:05:48 and 20.75 GB at 01:06:19 and 01:06:32. The Mini node stayed down. The Mini miner process was no longer running at 01:05:36. The 15 GB floor was not crossed.
+
+The desktop gaming PC was not stopped. At 01:06:39 it had 8 wave3 shards still on cycle 9, started 00:54:34, no PAUSE file, 3,716 MB free RAM, and 62.87 GB free on C:. Desktop top-up at 01:06:33 was NONE_NEEDED, pool 43,249.15 tKAS, 10,227 usable UTXOs, 0 low workers.
+
+Desktop-node block sample at 01:06:10, after the Mini node stop: synced, mempool 847,553. Last 60 seconds accepted non-coinbase 6,404.05 tx/s, red 0/506. Last 30 seconds 5,831.93 tx/s, red 0/231. This sample is accepted network transactions on the desktop node, not an Evidence A own-fleet count. It stayed above 3,000 tx/s. The earlier 00:57:48 sample, before the Mini stop, was 8,145.67 accepted non-coinbase tx/s over 60 seconds, red 0/619.
+
+Linux kaspad remained stopped.
+
+
 ---
 [Disclaimer](../DISCLAIMER.md)

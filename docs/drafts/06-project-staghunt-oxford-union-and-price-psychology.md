@@ -104,6 +104,8 @@ We have not measured holder cost basis. "Most holders are underwater" is his rea
 
 ## Update — 28 Dec 2026
 
+![staghunt.ai/signin on 28 Dec 2026](assets/2026-12-28-staghunt-signin.png)
+
 - A sign-in route is now reachable from the landing page at [staghunt.ai/signin](https://staghunt.ai/signin) (HTTP `200`, Caddy-served SPA bundle with `last-modified: 28 Dec 2026 15:16` Brussels / `14:16:16 GMT`, HTML title `"Staghunt — Collective agency, at work"`).
 - Visually, `/signin` is a bare white screen with `Email`, `Password`, `Sign in`, `Continue with Google`, and `Sign in with X` — no public sign-up button is exposed. Sign-in with X currently fails (the client bundle includes an `xUnavailable` state alongside `signInWithX`), and `stp` chose not to use Google sign-in.
 - Public client bundle strings point to an invite-only early app behind the login gate: invitation codes, a lobby (`stag-lobby`) for published Stags and causes, English/Hebrew/Chinese localization, and agent / MCP server connection flows.

@@ -73,6 +73,8 @@ The 30 s telemetry daemon reports a higher accepted rate (about 7,000–7,900 tx
 - The full 8-hour result is not yet known; this is the launch and initial baseline only.
 - No Grok Build cross-audit of this baseline has been run yet.
 
+
+
 ---
 [Disclaimer](../DISCLAIMER.md)
 
@@ -274,6 +276,103 @@ Desktop-node block sample at 03:43:30, after the sender stops and before the nod
 
 The Mini PC stayed as left by the 01:05:14 disk-guard stop. At 03:49:05 Mini C: was 20.554 GB free and Mini kaspad was not running. Linux kaspad remained stopped.
 
+
+## Final wrap-up, 21:24:00 27 Dec to 03:48:07 28 Dec Brussels
+
+*Logged 28 Dec 2026, morning Brussels, after stp confirmed the wrap-up at 08:59 Brussels. TN14 only. This section closes the run. It does not replace the earlier incident entries.*
+
+The active endurance span is **6 h 24 min 7 s**, from the scheduled launch at **21:24:00 Brussels on 27 Dec 2026** to the desktop node stop recorded as "Kaspad has stopped" at **03:48:07 Brussels on 28 Dec 2026**. The run was extended at 00:08:00 Brussels from a configured end of 05:24:00 to **12:00:00 Brussels**. It did not reach 12:00. The desktop disk guard stopped the desktop node at 03:48, after the Linux node had already been stopped at 22:55 and the Mini PC node at 01:05.
+
+### Timeline
+
+| Brussels time | Event |
+| --- | --- |
+| 27 Dec 21:24:00 | Launch. Rolling 180 s wave3 cycles start on Linux and the 3-year-old desktop gaming PC. |
+| 21:34:24 / 21:34:31 | Linux, then the desktop gaming PC, switch to one continuous wave3 stream. |
+| 21:36:30–21:37:30 | Dual-node Evidence A own-fleet mined **5,002.93 tx/s**. |
+| 22:00–22:48 | Linux VM pause, desktop stage9b cleanup, and recovery. Linux wave3 then sits on the 17 GiB disk guard. |
+| 22:36:30–22:37:30 | Dual-node Evidence A own-fleet mined **5,355.72 tx/s**. |
+| 22:53–22:55 | Linux Rule 13 controlled stop at **15.40 GiB** free on `/`. Linux kaspad stopped at 22:55:10. |
+| 23:39–23:43 | Desktop RAM guard lowered from 2,000 MB to a 1,000 MB pause with a 1,300 MB resume. |
+| 23:43 | Approved deletion of the stopped Linux node data directory. Linux `/` then had 122 GB free. |
+| 23:46:30–23:47:30 | Desktop-node Evidence A own-fleet mined **4,473.68 tx/s**. Linux node already stopped, so this is not dual-node. |
+| 28 Dec 00:08:00 | Desktop supervisor restarted with end **12:00:00**. |
+| 01:04–01:05 | Mini PC disk guard stopped the Mini node. Sample at 01:04:23 was **15.75 GB**; stop logged at 01:05:14 at **16.33 GB**. |
+| 03:33–03:48 | Desktop disk guard paused wave3 from 03:33:56. Other desktop senders stopped by 03:39:19. Desktop kaspad stop began at 03:47:49 at **15.19 GB** and finished at 03:48:07. Guard logged KASPAD_STOPPED at 03:48:10 at **15.23 GB**. |
+
+### Recorded wave3 cycle totals
+
+Counts below are completed cycle records in `cycles.jsonl` plus the earlier rolling-cycle file. `submitted` is the supervisor counter. These are submitted transactions, not mined Evidence A counts.
+
+| Host and file | Cycle records | Submitted | Rejected | Shard failures |
+| --- | ---: | ---: | ---: | ---: |
+| Linux rolling cycles, 21:24:01–21:33:50 | 4 | 306,043 | 11,228 | 0 |
+| Linux continuous cycles, last record 22:49:06 | 15 | 711,939 | 36,965 | 0 |
+| Linux wave3 recorded total | 19 | 1,017,982 | 48,193 | 0 |
+| Desktop rolling cycles, 21:24:01–21:34:01 | 6 | 1,956,108 | 39,584 | 0 |
+| Desktop continuous cycles, last record 03:34:48 | 114 | 91,799,193 | 924,322 | 0 |
+| Desktop wave3 recorded total | 120 | 93,755,301 | 963,906 | 0 |
+| Both hosts, recorded wave3 | 139 | 94,773,283 | 1,012,099 | 0 |
+
+One desktop interval is missing from those recorded totals. After cycle 3 ended at 23:43:08, cycle 4 started and the supervisor log has no CYCLE_DONE for it before the 00:08:00 restart that extended the end to 12:00. The per-shard txid files for that open cycle were not left behind, and later cycle numbers reused the same archive names. The submissions from 23:43:08 to 00:08:00 are therefore not included in the 93,755,301 desktop figure.
+
+Midnight, normal-500 and step3 lifetime counters are not cleanly separable for this run. The desktop midnight and normal lanes wrote LANE_END counters at 00:00 Brussels, but those processes had started in the afternoon of 27 Dec, before 21:24. Later restarts reset the live stats files, and the 03:37 restart did not write a LANE_END. Linux midnight and normal stats stop at 22:53 and likewise started before 21:24. No step3 submitted total for this span was found as a clean run-only counter. Those lanes are therefore not added into the wave3 submitted total.
+
+### Evidence A own-fleet mined windows
+
+These are accepted transaction ids from the virtual chain, classified to our own lane address sets. They are not the network block-sample series.
+
+| Window (Brussels) | Nodes | Accepted non-coinbase tx/s | Own-fleet mined | Own-fleet mined tx/s | Unclassified non-coinbase tx/s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 21:36:30–21:37:30 (60 s) | Linux and desktop, 0 divergence | 5,008.88 | 300,176 | **5,002.93** | 5.95 |
+| 21:35:30–21:37:30 (120 s) | Linux and desktop | 4,984.11 | 597,519 | 4,979.32 | 4.78 |
+| 22:36:30–22:37:30 (60 s) | Linux and desktop, 0 divergence | 5,361.60 | 321,343 | **5,355.72** | 5.88 |
+| 23:46:30–23:47:30 (60 s) | Desktop only | 4,479.00 | 268,421 | **4,473.68** | 5.32 |
+
+The highest verified own-fleet mined window in this run is **5,355.72 tx/s** at 22:36:30–22:37:30.
+
+### Desktop-node accepted network block samples
+
+These samples count accepted non-coinbase transactions seen by the desktop node, including traffic that is not our own fleet. They are not Evidence A own-fleet rates.
+
+| Sample (Brussels) | Window | Accepted non-coinbase tx/s | Red blocks |
+| --- | --- | ---: | --- |
+| 00:57:48, before the Mini stop | 60 s | 8,145.67 | 0 / 619 |
+| 01:06:10, after the Mini stop | 60 s | 6,404.05 | 0 / 506 |
+| 01:06:10, after the Mini stop | 30 s | 5,831.93 | 0 / 231 |
+| 03:23:07, desktop senders still running | 60 s | 8,446.60 | 0 / 655 |
+| 03:43:30, after desktop sender stops | 60 s | 372.85 | 0 / 660 |
+| 03:43:30, after desktop sender stops | 30 s | 387.73 | 0 / 354 |
+
+Among the desktop-node samples logged while senders were still running, the recorded accepted rates run from **6,404.05** to **8,446.60 tx/s**, with 0 red blocks in those samples. A figure of 9,022 tx/s was not found in the saved evidence files, cycle logs, supervisor events, or disk-guard log, so it is not reported as verified.
+
+Linux chain telemetry, which ended at 22:54:57, is a separate network sample series. Its highest 30 s accepted non-coinbase rate after 21:24 was **8,607.79 tx/s** at 22:31:27, with 0 red blocks in that 30 s window. That Linux series is **not** all zero-red: several 30 s windows between 21:30 and 22:37 recorded red blocks, including 3 red at 21:30:28, 2 red at 21:32:29, and 3 red at 22:36:27. The 23:49:59 desktop red-block sample remains 0 red of 2,807 blocks over 5 minutes, and 0 red of 300 blocks over 30 seconds.
+
+### Disk, RAM, and Rule 13
+
+Rule 13 floor is 15 GB free. No host was observed below 15 GB.
+
+- Linux `/` fell from 28.14 GiB at 21:30 to 25.61 GiB at 21:40, about 15 GiB/h, mostly node data. The controlled stop was at 15.40 GiB, above the floor. After the approved 23:43 deletion, `/` had 122 GB free. At wrap-up on 28 Dec morning, Linux `/` still had 122 GB free.
+- Desktop C: peer-health samples: 115.26 GB at 21:20:18, 83.82 GB at 23:40:21, 76.34 GB at 00:10:13, 52.14 GB at 01:50:15, 36.27 GB at 02:00:16, 17.15 GB at 03:30:18, and 15.19 GB at 03:47:48. From 21:20 to 01:50 the drop is about 14 GB/h. The 01:50 to 02:00 drop is about 16 GB in 10 minutes. The lowest peer-health disk sample is 15.19 GB, and no sample is below 15 GB. At wrap-up, desktop C: had 31.63 GB free. The recovery from about 15.2 GB at the stop to about 31.6 GB was not investigated.
+- Mini PC C: fell from 34.4 GB at 23:39 to 32.13 GB at 23:50, about 12.4 GB/h. The disk guard stopped the node at 15.75–16.33 GB, above the floor. At wrap-up, Mini C: had 20.33 GB free.
+
+Desktop RAM: the 2,000 MB guard pause-thrashed the shards. After the change to pause at 1,000 MB and resume at 1,300 MB, RAM-guard pauses still occurred, including 00:24:30 at 706 MB. The lowest `availRamMB` recorded on a desktop supervisor event is 608 MB at 02:02:45. RAM pressure paused shards; it did not cross the disk floor.
+
+### Processes at wrap-up
+
+Idle run processes stopped on 28 Dec morning, with no data deleted:
+
+- Desktop gaming PC: supervisor-8h, desk-topup, and peer-health from this run were stopped. `serve.mjs` was left running. kaspad and kaspa-miner were already stopped and stayed stopped.
+- Linux: leftover supervisor-8h was stopped. The rollover-linux watcher was already gone. Linux kaspad stayed stopped. A Linux peer-health process from the midnight layer, whose configured end was 00:00, was still present and was left running because it was not in the stop list.
+- Mini PC: no run sender, rollover watcher, kaspad, or kaspa-miner was running. Three `_check_node.cjs` processes started on the morning of 27 Dec, before this 21:24 launch, and were left running.
+
+### What this wrap-up does not claim
+
+- No network limit is claimed.
+- Submitted cycle totals are not mined totals, and they omit the unclosed desktop cycle from 23:43:08 to 00:08:00.
+- Network accepted block samples are not Evidence A own-fleet rates.
+- The run did not continue to the extended 12:00 end.
+- Midnight, normal-500 and step3 submitted totals for this span are not claimed.
 
 ---
 [Disclaimer](../DISCLAIMER.md)

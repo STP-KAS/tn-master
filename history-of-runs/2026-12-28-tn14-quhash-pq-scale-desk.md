@@ -147,7 +147,7 @@ The density benchmark was not run. No dense `OpSigHash` transaction was built or
 
 - A second host has not read these closed chains. Mini cross-audit of this page is open.
 - The nine Mini public redeem scripts are a different set. This run does not close the desk cross-audit of that page.
-- Post-prune IBD with the sample-rate profile the Mini page already showed working was not retried here.
+- Post-prune IBD with the sample-rate profile was not part of this page. The later closed chain that used it is [the sample-rate follow-up](2026-12-28-tn14-quhash-pq-scale-desk-rate.md).
 - No new public TN14 transaction was broadcast. The morning baseline remains the public one-of-each record. The submit path used here refuses a node that has a non-loopback peer, so the public node was not a target.
 - Free disk on this host stayed above 50 GB, above the 15 GB floor. The public node and its miner were still the same processes at the end.
 

@@ -19,11 +19,11 @@ This is a closed-devnet accelerator so a pruning transition fits in the run. It 
 
 Eight isolated P2PK lanes, one higher-fee canary lane, one ArgentTicket create plus transfer hops, and one finite-field create/spend were submitted together while the mining node built templates. Peers stayed 0. Submitted means the client handed the transaction to RPC. RPC-accepted means the node took it into the mempool. Chain-accepted below is what the UTXO index, or the virtual-chain wait for the covenant, showed before the poll stopped.
 
-| Family | Submitted | RPC-accepted | Seen confirmed in the poll | Poll latency p50 / p90 / p99 / max |
+| Family | Submitted | RPC-accepted | Seen confirmed in the poll | Poll latency p50 / p90 / p95 / p99 / max |
 | --- | ---: | ---: | ---: | --- |
-| P2PK | 620 | 620 | 611 | 204 / 216 / 218 / 232 ms |
-| Canary (higher fee) | 23 | 23 | 23 | 203 / 206 / 215 / 215 ms |
-| Covenant create + transfers | 1 + 12 | 1 + 12 | 13 | 264 / 266 / 267 / 267 ms |
+| P2PK | 620 | 620 | 611 | 204 / 216 / 216 / 218 / 232 ms |
+| Canary (higher fee) | 23 | 23 | 23 | 203 / 206 / 212 / 215 / 215 ms |
+| Covenant create + transfers | 1 + 12 | 1 + 12 | 13 | 264 / 266 / 267 / 267 / 267 ms |
 | Field create | 1 | 1 | (the lock was spent later) | — |
 | Field spend, compute budget 1000 | 1 | 0 | 0 | — |
 
@@ -51,7 +51,7 @@ The next template held 308 transactions, 307 of them non-coinbase. Their compute
 
 ## QuHash, pruning, and the second node (A)
 
-Header version stayed 3. Every commitment checked was 32 bytes and not all zeros. During the mixed-family window the mining node logged 7 pruning-point QuHash sanity verifications and no failures. Stored block count fell while virtual DAA rose, which is pruning removing history. A recount script that compared the pruning-point hash only between batches reported 2 moves. The log is the count to keep: 7 in that window.
+Header version stayed 3. Every commitment checked was 32 bytes and not all zeros. Two samples in the mixed-family window were at virtual DAA 767 and 1,023. During that window the mining node logged 7 pruning-point QuHash sanity verifications and no failures. Stored block count fell while virtual DAA rose, which is pruning removing history. One observed step in that window went from 527 retained blocks to 401 while virtual DAA kept rising. At the burst result the retained count was 494 and virtual DAA was 1,517. A recount script that compared the pruning-point hash only between batches reported 2 moves. The log is the count to keep: 7 in that window. The seven proof-size steps are in the revision section below.
 
 A second loopback node then synced from the first. Its log recorded a headers-proof rebuild, an SMT import of 2 lanes, a UTXO-set import, and a completed IBD, with no error line. Immediately after that IBD, `getInfo.isSynced` was false on both nodes while virtual DAA, sink, pruning point, and both commitments already matched. After 180 further coinbase blocks, both nodes reported synced, virtual DAA 1,711, retained block count 432, the same sink, the same pruning point, and the same tip and pruning-point commitments. The mining node’s QuHash sanity count was then 9. The second node logged 2 of its own, plus a pruning-proof rebuild and an SMT-root rebuild, and no error or panic.
 
@@ -75,6 +75,41 @@ The WASM SDK used to build the devnet transactions exposes the opcode constants 
 ## Privacy notes (B, no new advisory)
 
 A mempool entry is the fee, the full transaction, and an orphan flag. It does not carry a peer address or a wallet label. Asking the UTXO index for an address returns that address’s entries. A P2SH redeem script, including a covenant body and its dispatch tag, is revealed when the output is spent. A covenant id links the hops of that covenant. That is the continuity the covenant is for. Script class is visible from the script bytes. None of this is a hidden channel beyond the published transaction. No advisory was opened. Nothing was sent to `kaspanet/rusty-kaspa` or to GHSA triage.
+
+## Revision, same run, figures the first write-up dropped
+
+This section was added later on 28 December 2026 from the same desk notes. It is not a second run and not a public TN14 result. The harness, its keys, and both datadirs were deleted with the temporary directory, and no script hash was archived. This page is the remaining record.
+
+Clock, Europe/Brussels:
+
+- 10:53:49. The probe returned 3 blocks, header version 3, a 32-byte commitment that was not all zeros, and 0 peers.
+- 10:54:50. The first full attempt stopped while mining to maturity. The reject text had been cut before the fee line was visible, so the reason looked blank. The same unspent coinbase, retried on its own, was rejected for a fee of 100,000 sompi against a required 162,400 sompi at compute mass 1,624. The output was not spent. Fees for the successful attempt were raised above that floor. That first attempt is a miss, not a confirmation sample.
+- 10:55:31. The successful harness started. 10:55:54. It printed the 20-second result. Peers were 0 at the start and at the end.
+- Before that burst the chain had been extended through coinbase maturity. Block count and virtual DAA were both 169, with 42 mature coinbases of 4,400,000,000 sompi each.
+
+Harness settings for the successful 20 seconds, so the latency cluster can be read against the loop that produced it:
+
+- Eight P2PK lanes, one spend about every 250 ms, fee 500,000 sompi.
+- One canary lane, about every 700 ms, fee 3,000,000 sompi.
+- Fanout fee 3,000,000 sompi. Covenant hop fee 2,000,000 sompi.
+- The miner submitted two templates, then slept 40 ms. The poll latencies sit near 200 ms because that is the local template cycle, not a network delay.
+- The field spend in this burst used fee 2,000,000 sompi at compute budget 1,000 and was the fee-floor reject already in the table.
+
+QuHash proof steps from the mining log in that window. Each triple is proof size, unique headers in the proof and windows, and pruning points in history. There is no hash in this list.
+
+| Step | Proof size | Unique headers | History index |
+| ---: | ---: | ---: | ---: |
+| 1 | 381 | 129 | 1 |
+| 2 | 515 | 257 | 2 |
+| 3 | 645 | 385 | 3 |
+| 4 | 773 | 513 | 4 |
+| 5 | 902 | 641 | 5 |
+| 6 | 1,033 | 769 | 6 |
+| 7 | 1,296 | 1,025 | 8 |
+
+Unique headers stepped by about 128, which is this overlay's finality depth. One step was about 256. The history index on the last line is 8, so the log shows one extra movement the batch counter did not print as its own row. The same log had 7 sanity successes, 0 verify failures, and no error or panic line in the window.
+
+Before the database had flushed, the mining datadir was 22 files and 29,124 bytes, and that process's working set was about 215 MB. The end figures already above (20.0 MB, 10.2 MB, working set near 270 MB, free space above 55 GB) are the ones to keep for the pair. After the temporary directory was removed, free space on the volume read 57.6 GB.
 
 ## What this run does not claim
 

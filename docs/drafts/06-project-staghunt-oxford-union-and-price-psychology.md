@@ -112,6 +112,13 @@ We have not measured holder cost basis. "Most holders are underwater" is his rea
 - **Wayback Machine check (`web.archive.org`):** Only one archived capture exists across the `staghunt.ai` domain — `29 Jul 2026 07:03` Brussels (`05:03:42 UTC`, `https://www.staghunt.ai/`), which was a static Vercel dark placeholder showing only the word `STAGHUNT` in monospace, with no sign-in route, no lobby, and no `"Collective agency, at work"` tagline. No captures exist between 29 Jul and 28 Dec 2026.
 - **Follow-up:** Periodically check [staghunt.ai](https://staghunt.ai) and [staghunt.ai/signin](https://staghunt.ai/signin) to see whether X sign-in starts working and whether live background activity or early app functionality is already running.
 
+### Downloader concept — cross-platform social video
+
+- **Pain point:** Existing web aggregators for saving videos from Facebook, Instagram, TikTok, and Reddit are cluttered with intrusive ads and friction.
+- **Idea:** One compliant, plug-and-play app covering the major social networks — click or paste a link to download cleanly and auto-save directly into a chosen folder on the phone.
+- **Personal driver:** `stp` regularly receives video links from people on platforms where he does not hold an account, making saving those videos a recurring struggle.
+- **Scope:** No claim of a large commercial market — even if it only ends up being a personal utility for `stp` himself, it may still be worthwhile over the long term.
+
 ## Sources
 
 Listed at the top. Desk cross-reads: Drafts [01](01-structural-fee-market-and-miner-incentives.md), [02](02-tor-2-extra-internet-layer-on-kaspa.md), [03](03-mined-kas-to-kaspa-dollar-and-hardware-decentralization.md), [04](04-kaspa-dollar-minting-timing-and-locked-collateral-pool.md), and [05](05-wechat-super-app-cross-os-censorship-resistance-and-ai.md). [Disclaimer](../../DISCLAIMER.md).

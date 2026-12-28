@@ -81,6 +81,7 @@ Logged 28 Dec 2026 alongside [Draft 02's K-Tor addendum](02-tor-2-extra-internet
 - **Idea:** One compliant, plug-and-play cross-OS utility (or module inside the app) covering the major social networks — click or paste a link to download cleanly and auto-save directly into a chosen folder on the phone.
 - **Personal driver:** `stp` regularly receives video links from people on platforms where he holds no account, making saving them a recurring struggle.
 - **Scope:** No claim of a large commercial market — even if it only ends up being a personal utility for `stp` himself, it may still be worthwhile over the long term.
+- **Existing tools & native platform options noted:** `tvdl 4.1.0` (for X) is part of the current workaround set. Native downloads are already easy on X with a blue-checkmark (X Premium) account, and likely also available on YouTube with a paid subscription — though those still require holding paid accounts per platform and do not solve receiving links from networks where the user has no account.
 
 ![Patchwork list of web downloader links](assets/2026-12-28-downloader-tools-list.png)
 

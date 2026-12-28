@@ -375,25 +375,27 @@ Idle run processes stopped on 28 Dec morning, with no data deleted:
 - Midnight, normal-500 and step3 submitted totals for this span are not claimed.
 
 
-## Final Conclusion: Single-Operator AI-Supported Load Readiness & Next-Run Assessment
+## Final Conclusion: Scoped Result on `v2.3.0-tn14.1` and Next-Run Assessment
 
-*Added 28 Dec 2026, after the operator asked at 09:13 Brussels for a detailed final conclusion covering what, why, how, and whether to start a new run. TN14 only.*
+*Revised 28 Dec 2026, after the operator pushed back at about 09:43 Brussels that the AI-readiness claim was too broad and asked for that claim to be explored, rethought, and audited. TN14 only. This replaces the earlier conclusion heading that spoke of "load readiness".*
 
 ### Direct verdict
 
-For the scope actually tested — one AI-assisted operator running a 3-year-old desktop gaming PC, a Mini PC, and a Linux host — TN14 kept accepting and mining our mixed load across a multi-hour span. The verified own-fleet mined Evidence A windows are **5,002.93 tx/s** (dual-node, 21:36:30–21:37:30), **5,355.72 tx/s** (dual-node, 22:36:30–22:37:30), and **4,473.68 tx/s** (desktop node only, 23:46:30–23:47:30). Those three windows sit in the **4,473.68–5,355.72 tx/s** range.
+This run supports a narrow statement only. On public TN14, node version `2.3.0-tn14.1`, one AI-assisted operator ran a mixed load from three hosts — a Linux host, a 3-year-old desktop gaming PC, and a Mini PC — for **6 h 24 min 7 s**, from 21:24:00 Brussels on 27 Dec 2026 to 03:48:07 Brussels on 28 Dec 2026.
 
-The operational stops were local. Linux was stopped at 22:55 because `/` was at 15.40 GiB. The Mini PC node was stopped at 01:05 because C: was at 15.75–16.33 GB. The desktop node was stopped at 03:48 because C: was at 15.19–15.23 GB. The desktop wave3 shards had also been interrupted earlier by the RAM guard. None of those stops is a logged kaspad crash, and none crossed the 15 GB floor.
+In that scope, the verified own-fleet mined Evidence A 60 s windows are **5,002.93 tx/s** (dual-node, 21:36:30–21:37:30), **5,355.72 tx/s** (dual-node, 22:36:30–22:37:30), and **4,473.68 tx/s** (desktop node only, 23:46:30–23:47:30). Those windows sit in the **4,473.68–5,355.72 tx/s** range.
 
-This is not a claim that TN14 has no limit, and it is not a claim that every sampled window had zero red blocks. See the caveats below.
+**This is not a finding that Kaspa is AI-ready, and it is not a finding that TN14 is AI-ready.** Those labels are broader than the branch, the span, the operator count, and the workload that were tested. The rest of this section separates what the run showed from what an AI-readiness claim would still have to show.
 
-### 1. What we tested and what we proved
+The operational stops during the run were local. Linux was stopped at 22:55 because `/` was at about 15.40 GiB, as recorded in the earlier stop entry. The Mini PC node was stopped at 01:05 because C: was at 15.75–16.33 GB. The desktop node was stopped at 03:48 because C: was at 15.19–15.23 GB. Desktop wave3 shards had also been interrupted by the RAM guard, whose lowest supervisor `availRamMB` is 279 MB at 00:24:29. None of those run-time stops is a logged kaspad crash, and none crossed the 15 GB floor during the run.
 
-**Scope.** One operator, with AI assistance, used three hosts: the Linux host, the 3-year-old desktop gaming PC, and the Mini PC. The mix was wave3 P2SH on Linux (120 workers) and the desktop gaming PC (384 workers), plus normal multi-tier fee lanes, midnight lanes, step3, and defenders. The active span is **6 h 24 min 7 s**, from **21:24:00 Brussels on 27 Dec 2026** to **03:48:07 Brussels on 28 Dec 2026**. The configured end was first 05:24:00, then extended at 00:08:00 to 12:00:00. The run ended before 12:00 because the desktop disk guard stopped the last running node.
+### 1. What this `v2.3.0-tn14.1` run actually showed
 
-**What the recorded wave3 counters show.** Completed wave3 cycle records: Linux 19 records, 1,017,982 submitted, 48,193 rejected; desktop 120 records, 93,755,301 submitted, 963,906 rejected; both hosts 139 records, 94,773,283 submitted, 1,012,099 rejected; shard failures 0. These are submitted counts, not mined counts. They omit the desktop cycle that started at 23:43:08 and was still open when the supervisor was restarted at 00:08:00. Midnight, normal-500, and step3 counters are not cleanly separable for this span, so they are not added here.
+**Scope.** One operator, with AI assistance, used three hosts. The mix was wave3 P2SH on Linux (120 workers) and the 3-year-old desktop gaming PC (384 workers), plus normal multi-tier fee lanes, midnight lanes, step3, and defenders. The configured end was first 05:24:00, then extended at 00:08:00 to 12:00:00. The run ended before 12:00 because the desktop disk guard stopped the last running node.
 
-**What Evidence A proved.** Accepted ids were read from the virtual chain and classified to our lane address sets.
+**Recorded wave3 counters.** Completed wave3 cycle records: Linux 19 records, 1,017,982 submitted, 48,193 rejected; desktop 120 records, 93,755,301 submitted, 963,906 rejected; both hosts 139 records, 94,773,283 submitted, 1,012,099 rejected; shard failures 0. These are submitted counts, not mined counts. They omit the desktop cycle that started at 23:43:08 and was still open when the supervisor was restarted at 00:08:00. Midnight, normal-500, and step3 counters are not cleanly separable for this span, so they are not added here.
+
+**Evidence A.** Accepted ids were read from the virtual chain and classified to our lane address sets.
 
 | Window (Brussels) | Nodes | Own-fleet mined tx/s |
 | --- | --- | ---: |
@@ -401,60 +403,84 @@ This is not a claim that TN14 has no limit, and it is not a claim that every sam
 | 22:36:30–22:37:30 | Linux and desktop, 0 divergence | 5,355.72 |
 | 23:46:30–23:47:30 | Desktop only | 4,473.68 |
 
-The two dual-node windows agreed, with 0 divergence. The 23:46 window cannot be a dual-node check, because the Linux node was already stopped.
+The two dual-node windows agreed, with 0 divergence. The 23:46 window is not a dual-node check, because the Linux node was already stopped.
 
-**What the network samples showed, kept separate.** Desktop-node accepted network samples while desktop senders were still running, and which were logged in this run record, are **6,404.05 tx/s** at 01:06:10 and **8,145.67** at 00:57:48 and **8,446.60** at 03:23:07, each with 0 red blocks in that sample. A figure of 9,022 tx/s was not found in the saved artifacts, so it is not treated as verified. These samples include transactions that are not our own fleet. They are not Evidence A own-fleet rates.
+**Network samples, kept separate.** Desktop-node accepted network 60 s samples while desktop senders were still running are **6,404.05 tx/s** at 01:06:10, **8,145.67 tx/s** at 00:57:48, and **8,446.60 tx/s** at 03:23:07, each with 0 red blocks in that sample. The 30 s sample at 01:06:10 was 5,831.93 tx/s. A figure of 9,022 tx/s was not found in the saved artifacts. These samples include transactions that are not our own fleet. They are not Evidence A own-fleet rates.
 
-**Red blocks and miner efficiency.** The desktop red-block sample at 23:49:59 was 0 red of 2,807 blocks over 5 minutes, and 0 red of 300 blocks over 30 seconds. Per-miner efficiency in that 5 minute sample was 100% for own-desk-miner (999 blue), public-miner-1 (585), public-miner-2 (511), own-mini-miner (438), public-miner-3 (259), and public-miner-4 (15). The later desktop samples listed above also recorded 0 red blocks. Linux chain telemetry is different: several 30 s windows between 21:30 and 22:37 recorded red blocks, including 3 at 21:30:28, 2 at 21:32:29, and 3 at 22:36:27. So red blocks were near zero in the desktop samples that were logged, not zero across every sample on every node.
+**Red blocks.** The desktop red-block sample at 23:49:59 was 0 red of 2,807 blocks over 5 minutes, and 0 red of 300 blocks over 30 seconds. Per-miner efficiency in that 5 minute sample was 100% for own-desk-miner (999 blue), public-miner-1 (585), public-miner-2 (511), own-mini-miner (438), public-miner-3 (259), and public-miner-4 (15). Linux chain telemetry recorded red blocks in several 30 s windows between 21:30 and 22:37, including 3 at 21:30:28, 2 at 21:32:29, and 3 at 22:36:27.
+
+**What did not fail in the logs, stated narrowly.** No kaspad crash is logged in this run record. That is not the same as an uninterrupted run. Around 22:00 the Linux virtual machine paused. After it resumed, the Linux node was reachable but not synced. The earlier recovery entry records IBD finishing at 22:30:43. Linux telemetry already reports synced true at 22:29:05, and the first later 30 s window with blocks is 22:30:08. The load was also not continuous on every host: Linux wave3 was interrupted by that pause and later by the 17 GiB guard, desktop shards paused on RAM, and the three nodes were stopped at different times.
+
+**What hit limits first.** Local disks and desktop RAM, not a logged consensus crash. Early Linux supervisor `rootFreeGB` fell from 28.74 at 21:27:01 to 27.17 at 21:33:50, about 13.8 GiB/h. The launch entry recorded about 15 GiB/h from 21:30 to 21:40. Mini C: fell about 12.4–12.6 GB/h in the evening checks. Desktop C: fell from 115.26 GB at 21:20:18 to 52.14 GB at 01:50:15, about 14 GB/h. The desktop RAM low is 279 MB at 00:24:29.
 
 ### 2. How we ran and verified it
 
-Worker addresses were kept isolated per host and lane, so senders did not share the same worker set (Rule 22). Evidence A used `getVirtualChainFromBlock` accepted transaction ids, classified by output script to each lane's address set, and compared with submitted txid archives where those archives were loaded. While the Linux node was up, the 21:36 and 22:36 windows were checked on both the Linux node and the desktop node.
+Worker addresses were kept isolated per host and lane (Rule 22). Evidence A used `getVirtualChainFromBlock` accepted transaction ids, classified by output script to each lane's address set. While the Linux node was up, the 21:36 and 22:36 windows were checked on both the Linux node and the desktop node. Automatic top-up checked the wave3 pools (Rule 19). Disk and RAM guards paused shards before the 15 GB floor (Rule 13). Public peers and public miners are recorded only as anonymized labels.
 
-Automatic top-up checked the wave3 pools so the senders would not stall from an empty worker pool (Rule 19). Disk and RAM guards paused shards before the 15 GB floor (Rule 13). Linux wave3 paused below 17 GiB on `/`. The desktop disk pause was 16 GB, and a later desktop disk guard stopped the node at a 15.20 GB threshold. Public peers and public miners are recorded only as anonymized labels.
-
-The load was not continuous on every host for the whole 6 h 24 min. Linux wave3 was interrupted by the VM pause around 22:00–22:22, then by the 17 GiB guard, and Linux senders and the Linux node were stopped at 22:55. Desktop shards were interrupted by RAM-guard pauses, including after the 23:40 change. The Mini node stopped at 01:05. The desktop senders stopped around 03:34–03:39, and the desktop node stopped at 03:48.
+That method is part of the limit of the result. Sustaining the verified windows used custom sharding, pre-split worker pools, and local RAM and disk supervisors. It was an operated test rig, not an unattended agent using a simple wallet interface.
 
 ### 3. Why each host stopped
 
-**Linux host.** Early in the run, the launch entry recorded `/` free space falling from 28.14 GiB at 21:30 to 25.61 GiB at 21:40, about 15 GiB/h, mostly node data. The Linux supervisor `rootFreeGB` series is 28.74 at 21:27:01, 27.79 at 21:30:03, 27.32 at 21:33:05, and 27.17 at 21:33:50, about 13.8 GiB/h across that short span. The supervisor series gives about 13.8 GiB/h over 21:27–21:34, which is the source of the lower end of a roughly 13–15 GiB/h early range. The launch-entry rate remains about 15 GiB/h. Around 22:00 the Linux virtual machine paused. After it resumed, the Linux node was reachable but not synced. It was not restarted. The earlier recovery entry records IBD finishing at 22:30:43. Linux telemetry already reports synced true at 22:29:05, and the first later 30 s window with blocks is 22:30:08. That was a local VM interruption and a temporary loss of sync, not a logged consensus crash. Linux wave3 then kept hitting the 17 GiB guard. At 22:53–22:55, `/` was about 15.40 GiB, and the Linux senders and Linux node were stopped so the 15 GB floor would not be crossed. Linux kaspad stopped at 22:55:10. At 23:43 the stopped Linux node data directory was deleted after approval, and `/` then had 122 GB free.
+**Linux host.** Linux wave3 kept hitting the 17 GiB guard after the VM pause. At 22:53–22:55, `/` was about 15.40 GiB, and the Linux senders and Linux node were stopped so the 15 GB floor would not be crossed. Linux kaspad stopped at 22:55:10. At 23:43 the stopped Linux node data directory was deleted after approval, and `/` then had 122 GB free.
 
-**Mini PC.** C: fell from 43.0 GB at 22:58 to 34.4 GB at 23:39, about 12.6 GB/h, and from 34.4 GB at 23:39 to 32.13 GB at 23:50, about 12.4 GB/h. The Mini node data directory was about 116 GB at 23:40. A local disk guard stopped the Mini node before the floor. The 01:04:23 sample was 15.75 GB. The guard logged KASPAD_STOPPED at 01:05:14 at 16.33 GB. The floor was not crossed.
+**Mini PC.** A local disk guard stopped the Mini node before the floor. The 01:04:23 sample was 15.75 GB. The guard logged KASPAD_STOPPED at 01:05:14 at 16.33 GB. The floor was not crossed during that stop.
 
-**3-year-old desktop gaming PC.** The 2,000 MB RAM guard pause-thrashed the 8 wave3 shards because free RAM while idle was only about 2,000–2,140 MB. At 23:40 the pause was lowered to 1,000 MB, with resume at 1,300 MB. That reduced the thrash, but later RAM pauses still happened, including 00:24:30 at 706 MB. The lowest supervisor `availRamMB` is 279 MB at 00:24:29. A PAUSE_ENTER at 00:24:30 recorded 706 MB, and a later low reading is 608 MB at 02:02:45. RAM pressure paused shards. It did not stop the node by itself.
+**3-year-old desktop gaming PC.** The 2,000 MB RAM guard pause-thrashed the 8 wave3 shards. At 23:40 the pause was lowered to 1,000 MB, with resume at 1,300 MB. Later RAM pauses still happened. RAM pressure paused shards. It did not stop the node by itself. Desktop C: reached 15.19 GB at 03:47:48. The disk guard began stopping desktop kaspad at 03:47:49 at 15.19 GB. The node log records the stop at 03:48:07, and the guard logged KASPAD_STOPPED at 03:48:10 at 15.23 GB.
 
-Desktop C: free space fell from 115.26 GB at 21:20:18 to 52.14 GB at 01:50:15, about 14 GB/h, then from 52.14 GB to 36.27 GB between 01:50 and 02:00. It reached 15.19 GB at 03:47:48. The wave3 disk guard paused shards from 03:33:56. Other desktop senders were stopped by 03:39:19. The disk guard began stopping desktop kaspad at 03:47:49 at 15.19 GB. The node log records the stop at 03:48:07, and the guard logged KASPAD_STOPPED at 03:48:10 at 15.23 GB.
+At 09:14 Brussels on 28 Dec, the desktop TN14 node data directory measured 175.86 GB. That is a size after the run, and after the desktop node had been started again at 09:09, so it is not a measurement taken at 03:48.
 
-At 09:14 Brussels on 28 Dec, the desktop TN14 node data directory measured **175.86 GB**. That is a size after the run, and after the desktop node had been started again at 09:09, so it is not a measurement taken at 03:48. It does show that the desktop consensus database had grown to a size that a consumer disk cannot keep absorbing indefinitely at the free-space burn seen overnight.
+### 4. What "AI-ready" would require, and why this run does not establish it
 
-No host was observed below 15 GB. No kaspad crash is logged in this run record. The stops were disk-floor protection, plus earlier RAM-guard pauses on the desktop shards.
+An AI-readiness claim would be a claim about unattended, adversarial, long-running agent traffic across the software people would actually deploy. This run tested one coordinated operator, on one public testnet build, for 6 h 24 min 7 s, with bespoke sender tooling. The gaps below are why the broad label is rejected.
 
-### 4. Honest caveats and what we do not conclude
+1. **Branch and environment boundary.** The node version recorded by telemetry is `2.3.0-tn14.1`, on public TN14. The result says nothing about mainnet, other branches, or later upgrades. A testnet result also does not carry mainnet fee pressure, mainnet peer mix, or mainnet operational constraints.
 
-- The fleet was one operator's three hosts. This does not show what happens if many independent AI-assisted fleets send at the same time.
-- Full-node data growth was the practical limit of this setup. Logged free-space burn was about 15 GiB/h on Linux early in the run, about 12.4–12.6 GB/h on the Mini PC, and about 14 GB/h on the desktop from 21:20 to 01:50, with a faster drop around 02:00. Unless storage headroom is larger, or pruning later stabilizes the database, a consumer SSD runs into the 15 GB floor before an 8-hour or 12-hour endurance window finishes.
-- Four private-triage advisories remain unpatched in the advisory record checked on 27 Dec, with no upstream reply recorded there. Their unpatched triggers were kept off public TN14. This run was legitimate heavy load, not a test of those triggers.
-- Public PRs #1150 and #1221 were recorded as open on 26 Dec. This wrap-up did not re-check their current upstream state.
+2. **24/7 storage and pruning.** Agentic workloads, if they became continuous, would not stop at 6 hours. At the free-space burn measured on these hosts, about 12–15 GB/h in the logged stretches, a consumer SSD can reach a 15 GB protection line within hours if it starts with limited free space. Time-to-floor depends on starting free space. One desktop interval, 01:50:15 to 02:00:16, fell faster, by 15.87 GB in about 10 minutes. This run measured time-to-floor on our hosts. It did not measure whether pruning stabilizes consensus database size over multiple days under sustained load.
+
+3. **Multi-operator and adversarial contention.** One coordinated operator with zero-overlap worker lanes is a different problem from many independent agents competing for block space. This run did not test conflicting spends, replacement races, orphan floods, malformed transactions, or mempool eviction under hostile competition. Those are the conditions an open agent ecosystem would create, and they were outside this run. Unpatched private-triage triggers were deliberately kept off public TN14.
+
+4. **Latency, tail latency, and fee predictability.** High raw tx/s is not the same as predictable settlement. Uses such as micropayments, API metering, or tool-call receipts would need confirmation-time percentiles, including p95 and p99, and fee estimates that stay usable under bursty competition. This run did not produce a verified p95/p99 confirmation or fee-predictability result, so it cannot support a readiness claim on that axis.
+
+5. **Security hardening.** Four upstream security advisories remain in triage in the advisory record checked on 27 Dec, with no upstream reply and no patched version recorded there. Their identifiers are omitted here. An autonomous agent ecosystem is adversarial by default. A throughput run that avoided those triggers does not show that the node is hardened for that setting.
+
+6. **Client, RPC, and wallet ergonomics.** The verified rates depended on custom sharding, pre-split UTXO pools, top-up daemons, and local RAM and disk supervisors. A readiness claim for agents would need simple, self-healing RPC and wallet behavior that an agent can use without an operator watching disk, RAM, and UTXO depth. That was not tested.
+
+7. **Workload and programmability fit.** The measured mix was UTXO transfers and wave3 P2SH lanes, alongside other lanes whose submitted totals are not cleanly separable here. It was not a scale test of complex covenant or contract-state contention, and it was not a scale test of layer-2 settlement verification.
+
+Taken together, the run is evidence that this build, on this public testnet, carried one operator's orchestrated mixed load across a 6 h 24 min 7 s span, with verified own-fleet mined rates in three 60 s Evidence A windows, until our own disks and desktop RAM forced stops. The span was not continuous on every host. It is not evidence for a general AI-readiness label.
+
+### 5. What we do not conclude
+
+- We do not conclude that Kaspa is AI-ready, or that TN14 is AI-ready.
+- We do not extend the result beyond `v2.3.0-tn14.1` on public TN14, beyond one operator, or beyond this 6 h 24 min 7 s span.
 - No network limit is claimed.
-- The accepted network samples are not own-fleet mined rates.
+- Accepted network samples are not own-fleet mined rates.
 - The recorded submitted totals are incomplete for the unclosed desktop cycle from 23:43:08 to 00:08:00.
-- Linux telemetry recorded some red blocks. "Zero red blocks" is not true for every sample.
-- The Linux node was unsynced for a period after the VM pause and then caught up. "No interruption" would be too strong. The accurate statement is that no kaspad crash was logged, and the later host stops were disk guards.
-- After this wrap-up stopped the idle run supervisors, the desktop node was started again at 09:09 and the desktop miner at 09:12. The Mini node was started again at 09:13 and a Mini miner at 09:13. Those later starts were left alone. They are not part of the 03:48 stop.
+- "Zero red blocks" is not true for every sample.
+- "No interruption" would be too strong, because the Linux node was unsynced after the VM pause and then caught up.
+- During the run, no host was observed below 15 GB. That statement is about the run. After the wrap-up, the Mini PC node was started again at 09:13. A later check at 09:35:08 Brussels, outside the run logs, found Mini C: at 13.405 GB free, below 15 GB, with that node still running. That later state is outside the run result and was not changed by this revision.
 
-### 5. Next-step recommendation
+### 6. What to test next
 
-Do not blindly repeat the same disk-bounded endurance run on the same tight disks. This run already showed that our local disk guards stopped each host above the 15 GB floor: Linux at 15.40 GiB, the Mini PC at 15.75–16.33 GB, and the desktop gaming PC at 15.19–15.23 GB. The desktop wave3 shards had already paused at 15.95 GB. After the desktop senders were stopped, the 03:43:30 desktop-node network sample was 372.85 tx/s, so that late sample is not evidence that the earlier multi-thousand tx/s load was still being accepted at the moment the node stopped. Repeating that without more disk headroom would mostly measure the same local storage limit again.
+Do not blindly repeat the same disk-bounded endurance run on the same tight disks. During the run, the local disk guards stopped each host above the 15 GB floor: Linux at about 15.40 GiB, the Mini PC at 15.75–16.33 GB, and the 3-year-old desktop gaming PC at 15.19–15.23 GB. Repeating that without more disk headroom would mostly measure the same local storage limit again.
 
-If a new run is started, make it purposeful and provision disk first:
+**Did this run test the security advisories at scale?** No. The 21:24–03:48 span tested clean high-TPS mixed load on public TN14. It did not exercise the four open security-advisory bug classes at scale on public TN14. Those four open advisories cover mempool dual-membership and eviction, ancestor-conflict replacement, and orphan and replacement churn. They were checked in isolated local devnet reproductions, not as at-scale public TN14 tests. The public scaled-load campaign is a separate question from those trigger tests. Unpatched triggers stay off public TN14 unless there is an explicit operator go-ahead.
 
-1. Free or add disk headroom, then hold a longer window and measure whether pruning stabilizes consensus database size, instead of only measuring time-to-floor.
-2. Or test fee-market and priority-lane confirmation latency under mixed AI-assisted load and normal traffic, which this run logged only as a supporting datapoint and did not make the primary result.
+The next tests should go beyond AI-readiness. Priority order:
 
-Otherwise, hold at modest public-node and CPU-miner participation, watch upstream for replies or fixes on the four private-triage advisories and on PRs #1150 and #1221, and run a targeted verification round after upstream changes land. Unpatched private-triage triggers stay off public TN14 unless core agrees to that test.
+1. **Multi-day steady-state pruning and disk stabilization.** With enough SSD headroom, hold sustained load for 24–72 hours and measure whether the consensus database and its storage flatten or keep growing linearly. This run only measured time until the 15 GB protection line on disks that were already tight.
 
-The recommendation is to hold the heavy endurance repeat, keep modest participation, and only start a new high-load run if it has a new question and enough disk to answer it.
+2. **Fee market, mempool eviction, and confirmation latency under real multi-sender contention.** Use independent senders that can conflict and compete on fees, not only zero-overlap lanes. Log confirmation latency at p50, p95, and p99, plus eviction, by fee tier. This run did not establish those percentiles.
 
+3. **At-scale testing of the open security-advisory bug classes.** This was not run at scale on public TN14. Before any such test, the operator should decide explicitly whether it belongs on a multi-node local TN14 devnet or on public TN14. Until that decision, keep those triggers off public TN14.
+
+4. **Live-load sync catch-up, node restart recovery, and public-peer resilience.** Measure how quickly a syncing node catches up while multi-thousand tx/s is live, and how anonymized public peers behave through that catch-up and through a node restart. The 22:00 Linux VM pause showed a temporary loss of sync, but it was not a designed catch-up or restart test.
+
+5. **Targeted upstream regression verification.** When PRs #1150 or #1221, or a new tn14 release, lands, rerun the relevant checks rather than repeating the same endurance shape.
+
+Otherwise, hold at modest public-node and CPU-miner participation while watching upstream for replies or fixes.
+
+The recommendation is to reject the broad AI-ready label, keep the result scoped to `v2.3.0-tn14.1` and this run, and choose the next test from the list above rather than repeating the disk-bounded endurance run.
 
 
 ## Independent Grok Build Cross-Audit
@@ -491,6 +517,14 @@ The second pass confirmed that the five earlier corrections were present in both
 
 - Desktop free space after the stop. The wrap-up had treated the morning 31.63 GB reading as the recovery from about 15.2 GB. The earlier stop entry already records 39.448 GB at 03:48:54 and 36.777 GB at 03:49:08. The wrap-up now says that, and says the later drop to 31.63 GB was not investigated.
 - Linux IBD time. The conclusion now keeps 22:30:43 as the earlier recovery-entry time, and adds that telemetry reports synced true at 22:29:05 and the first later 30 s window with blocks at 22:30:08.
+
+
+
+### Revised-conclusion audit, 28 Dec 2026
+
+A fresh read-only Grok Build pass audited the revised conclusion before the "What to test next" expansion. Exact verdict: **PASS WITH CORRECTIONS.** It confirmed that the revision rejects a broad AI-ready label, that the scoped figures match the logs, and that Rule 15 checks in the conclusion were clean. Applied corrections: call the three Evidence A windows 60 s windows; replace "about six and a half hours" with 6 h 24 min 7 s; narrow "absorbed ... for several hours"; qualify the 12–15 GB/h time-to-floor sentence by starting free space; drop the unsupported "supporting datapoints" clause; restore "about" on the Linux 15.40 GiB stop; and source the later Mini C: 13.405 GB reading as a 09:35:08 check outside the run logs.
+
+A second read-only pass audited the expanded "What to test next" section. Exact verdict: **PASS WITH CORRECTIONS.** It confirmed the AI-ready rejection, the statement that the 21:24–03:48 run did not test the four open security-advisory bug classes at scale on public TN14, the log-backed figures, and Rule 15 in both conclusions. Applied corrections: the bug-class sentence now says four open advisories cover those classes, instead of listing three phrases as if they were four; section 6 now says "about 15.40 GiB". The advisories report alone says the isolated local devnet reproductions are recorded in this repository, which matches the devnet-evidence directory there. "Remain in triage" is kept because the advisory summary records all four as still in triage, with no patched version. PRs #1150 and #1221 are public pull requests, not private advisory identifiers.
 
 
 ---

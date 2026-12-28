@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Experimental. We are just trying this. See [`DISCLAIMER.md`](../DISCLAIMER.md). Public Testnet-14 only. tKAS has no value. This is not a mainnet result and not advice. **Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning.
 
-- **When:** 28 December 2026, about 11:00–11:15 Europe/Brussels (UTC+1).
+- **When:** 28 December 2026, about 11:00–11:21 Europe/Brussels (UTC+1).
 - **Where:** the Mini PC, local Grok Build. The public TN14 node and its miner were already running and were left running. They were not restarted or reconfigured.
 - **Binary:** the already-running `kaspad 2.3.0-tn14.1`. Source read was `kaspanet/rusty-kaspa` branch `tn14` at `546fd3cd` (PR #1233 is in that commit). The running binary was not rebuilt, so byte-identity with that commit is not claimed.
 - **Wallet:** one new isolated sender, funded once from an idle testnet output that no other live sender was spending. The mining address was not spent.
@@ -40,7 +40,29 @@ Lock confirmations in the logged round were 416–441 ms for eight families and 
 
 ## Harness miss (A)
 
-The second copy of each family was locked to the same script hash as the first, because the redeem script did not carry a unique tag. The follow-up spend selected one UTXO per address and then built the same transaction again for the other job. The node rejected the duplicate with "already in the mempool". That is the duplicate check, not a script failure. The other output was still unspent and confirmed when submitted once, which is the second row in the table above. A later burst should put a unique dropped push in each redeem script so the addresses do not collide.
+The second copy of each family was locked to the same script hash as the first, because the redeem script did not carry a unique tag. The follow-up spend selected one UTXO per address and then built the same transaction again for the other job. The node rejected the duplicate with "already in the mempool". That is the duplicate check, not a script failure. The other output was still unspent and confirmed when submitted once, which is the second row in the table above.
+
+A first repair put the tag only in the signature script and a shared `OpDrop` in the redeem. The script hash did not change, so the two copies still shared an address. Nine spends confirmed (p50 229 ms) and the other nine outputs confirmed on a later submit (p50 227 ms, accepting DAA 2,546,984, mempool 0). The tag is now a dropped push at the front of each redeem script, so each copy has its own script hash.
+
+## Unique-address pair (A)
+
+Two copies of each family, each with its own dropped tag, from the same isolated sender. No new funding. 18 locks accepted on 18 addresses, 18 spends accepted, 18 spends confirmed, mempool 0 before and after. All 18 spends show accepting DAA 2,547,083. Virtual DAA moved from 2,547,071 to 2,547,083. The poll was 100 ms, and the 333–348 ms band is one poll bucket on an empty mempool. This is still one chain block, not a loaded rate.
+
+The extra 5 bytes are the tag push plus `OpDrop`. Fee stays `mass * 100` sompi. The mass is 5 above the untagged row in the first table.
+
+| Family | Copies | Signature script | SDK mass | Fee (sompi) |
+| --- | ---: | ---: | ---: | ---: |
+| M31 add | 2 | 56 B | 816 | 81,600 |
+| M31 sub | 2 | 56 B | 816 | 81,600 |
+| M31 inverse | 2 | 56 B | 816 | 81,600 |
+| QM31 inverse | 2 | 92 B | 852 | 85,200 |
+| Field switch | 2 | 114 B | 1,474 | 147,400 |
+| Blake2s of `abc` | 2 | 45 B | 705 | 70,500 |
+| Merkle fold, repeated hash | 2 | 79 B | 739 | 73,900 |
+| Merkle fold, one branch | 2 | 143 B | 803 | 80,300 |
+| Blake2s, then one Merkle-fold step | 2 | 51 B | 711 | 71,100 |
+
+Latency for these 18 spends: p50 338 ms, p95 348 ms, p99 348 ms, max 348 ms.
 
 ## QuHash read (A)
 
@@ -80,7 +102,7 @@ This host did not run `cargo test`. The desk log of the same morning reports `ca
 ## What is still open
 
 - A live signature for the eleven SPHINCS+ sets other than the morning's `Sha2_128s`, and a second WOTS+C spend from this sender. Both need a signer this SDK does not ship.
-- A public burst large enough that confirmation is not a single empty-mempool block. These 18 spends do not support a rate claim.
+- A public burst large enough that confirmation is not a single empty-mempool block. The pair above is 18 spends in one chain block. That does not support a rate claim.
 - Desk cross-audit of the nine redeem scripts and the mass table above.
 - A new closed devnet was not started. Free RAM was about 1.6–2.5 GB while the other closed pair and the public node were up.
 

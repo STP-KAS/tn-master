@@ -10,7 +10,7 @@ Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/st
 
 ## Mini public field, Merkle, and Blake2s round, 28 Dec 2026 (run with Grok Build)
 
-Nine P2SH families on the already-running public TN14 node: M31 add, sub, and inverse, a QM31 inverse, a field switch, Blake2s, two Merkle folds, and Blake2s followed by one Merkle step. Each was accepted twice and the spend output came back. Empty-mempool poll latency was 419–425 ms on the logged round and 673–681 ms on the second output. A duplicate submit of the same transaction was rejected as already in the mempool; that was the harness using one script hash for two outputs. The twelve-set SPHINCS+ table is a source model checked against the published `Sha2_128s` row. `Shake128s` and `Shake128f` come out compute-bound; the other ten come out transient-bound. No new signer, no new devnet, no advisory. Desk cross-audit of these spends is still open. [Run report](2026-12-28-tn14-quhash-pq-scale-mini.md).
+Nine P2SH families on the already-running public TN14 node: M31 add, sub, and inverse, a QM31 inverse, a field switch, Blake2s, two Merkle folds, and Blake2s followed by one Merkle step. Each was accepted twice and the spend output came back. A later pair put a dropped tag in each redeem script: 18 addresses, 18 spends, all in accepting DAA 2,547,083, empty-mempool p50 338 ms. The twelve-set SPHINCS+ table is a source model checked against the published `Sha2_128s` row. `Shake128s` and `Shake128f` come out compute-bound; the other ten come out transient-bound. No new signer, no new devnet, no advisory. Desk cross-audit of these spends is still open. [Run report](2026-12-28-tn14-quhash-pq-scale-mini.md).
 
 ## Desk closed devnet multi-rail, 28 Dec 2026 (run with Grok Build)
 

@@ -102,6 +102,12 @@ We have not measured holder cost basis. "Most holders are underwater" is his rea
 - Which axiom fails first if someone tries to sequence only the hunt's outcome on Kaspa and keep the pack's ciphertext off chain? A design question, not a result.
 - What evidence, other than price, would show "traction" in the sense stp means: fees by rail, names renewed, KSD minted from fresh KAS? [Draft 01](01-structural-fee-market-and-miner-incentives.md) is the fee half of that scoreboard, and it is still uncounted.
 
+## Update — 28 Dec 2026
+
+- A sign-in route is now reachable from the landing page at [staghunt.ai/signin](https://staghunt.ai/signin) (HTTP `200`, SPA bundle served with `last-modified: 28 Dec 2026 15:16` Brussels / `14:16:16 GMT`, title `"Staghunt — Collective agency, at work"`).
+- Sign-in with X currently fails from the landing page (appears to be a bug or not yet wired up). Google sign-in is also offered, which `stp` chose not to use.
+- **Follow-up:** Periodically check [staghunt.ai](https://staghunt.ai) and [staghunt.ai/signin](https://staghunt.ai/signin) to see whether X sign-in starts working and whether live background activity or early app functionality is already running.
+
 ## Sources
 
 Listed at the top. Desk cross-reads: Drafts [01](01-structural-fee-market-and-miner-incentives.md), [02](02-tor-2-extra-internet-layer-on-kaspa.md), [03](03-mined-kas-to-kaspa-dollar-and-hardware-decentralization.md), [04](04-kaspa-dollar-minting-timing-and-locked-collateral-pool.md), and [05](05-wechat-super-app-cross-os-censorship-resistance-and-ai.md). [Disclaimer](../../DISCLAIMER.md).

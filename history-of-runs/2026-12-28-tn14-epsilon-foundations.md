@@ -113,3 +113,24 @@ Free space was 49.31 GB at 15:24:04 and 49.29 GB at 15:25:14. Not a rate. The cl
 The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-twofold.md).
 
 **A** for the clocks, the accept counts, and the index rows. **B** for the 64-byte record charge. **C** for nothing in this section.
+
+## 29 December 2026, stock audit
+
+Same public node, still `kaspad 2.3.0-tn14.1`, still synced, still not restarted. Read-only. Desk clock, Europe/Brussels. Stock `audit 1` from each twofold round's pre-lock sink. The ranked path was not used. No transaction was submitted. A larger fan was not broadcast. The worker could not pay one without another top-up, and none was sent.
+
+| Start | Anchor | Exit | Wall ms | Removed | Added | Tx | Inputs | Ordinary | P2SH | Openings |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15:51:41 | x2 | 0 | 5,250 | 0 | 1,290 | 3,923 | 3,344 | 2,551 | 793 | 1,131 |
+| 15:51:46 | x16 | 0 | 5,267 | 0 | 1,282 | 3,907 | 3,419 | 2,631 | 788 | 1,124 |
+| 15:51:51 | x64 | 0 | 5,235 | 2 | 1,288 | 3,874 | 3,378 | 2,621 | 757 | 1,077 |
+| 15:51:56 | x256 | 0 | 5,186 | 0 | 1,283 | 3,671 | 3,163 | 2,535 | 628 | 884 |
+| 15:52:02 | fan 128 | 0 | 4,913 | 0 | 1,295 | 2,911 | 2,351 | 2,232 | 119 | 119 |
+| 15:52:07 | fan 512 | 0 | 4,828 | 1 | 1,299 | 2,890 | 2,298 | 2,181 | 117 | 117 |
+
+Every page printed `skipped=0` and `requests=0`. Ordinary plus P2SH equalled inputs. Paired lookups were 8, 4, 5, 5, 7, and 4, and the missing-containing count matched the paired count on each page. The pages overlap at about 1,290 added blocks and are not one total. P2SH inputs fell by 5, 31, 129, 509, and 2 as the anchor moved forward. Openings fell by 7, 47, 193, 765, and 2. The stock counter does not say which inputs are whose. The last page still has 117 P2SH inputs after a fan that spent one output.
+
+Free space was 37.49 GB at 15:51:41 and 37.49 GB at 15:52:11. Not a rate. A mempool reading after the pass was 0. The closed profile was not started.
+
+The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-stock-audit.md).
+
+**A** for the clocks and the page lines. **B** for the missing-containing reading carried forward from the morning ladder. **C** for nothing in this section.

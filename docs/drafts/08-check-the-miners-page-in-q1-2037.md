@@ -18,6 +18,10 @@ The miners this desk already has do not qualify. The hash rate stays too small, 
 
 The page is a signup. A small plugin writes a KAS price into every block. It needs no stake and no extra hardware, and it does not change the block reward. Pools and solo miners can vote. If you mine at a pool, the pool writes the vote and gets the reward, so you only earn if your pool joins and shares it. Once Kaspa Dollar is live, a vote within a percentage of the median earns KAS from the oracle fee. The page says testnet is planned for April 2027. It says early participants may benefit from additional incentives.
 
+The page says what you earn. Early participants may benefit from additional incentives. That is a good initiative. This desk is not really interested in that earn line. It is not why this desk would take part.
+
+Kaspa is the investment. Proof of work is based on the effort of the many. This desk supports the idea.
+
 The form asks how you mine, how much hashrate you have, and whether you would run it on testnet in April 2027. The hashrate brackets it lists start at Under 10 TH/s, then 10 to 100 TH/s, then 100 TH/s to 1 PH/s, then 1 to 10 PH/s, then Over 10 PH/s. The page does not print a line that refuses the lowest bracket.
 
 Q1 2037 is this desk's reminder. It is not a date the page named. The page's testnet sentence stays April 2027.
@@ -47,6 +51,7 @@ This is not a KSD mint. This is not Kaspa core. This note does not say that Apri
 - An overclock figure will be invented. None was measured here. The words are the instruction: even overclocked, the hash stays too small.
 - The buy will be treated as done. It is not done. The check is the action. The buy is only if this desk still wants to participate.
 - The 24 Dec plan will be started to answer this note. It answers a different question, and it is still not run.
+- The incentive will be read as the motive. The page offers it, and the initiative can be good. This note says the earn line is not why. Kaspa is the investment. Proof of work is based on the effort of the many. Support for the idea is not a claim on the extra KAS.
 
 ## Sources
 

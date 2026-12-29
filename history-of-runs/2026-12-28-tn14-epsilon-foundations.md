@@ -2,7 +2,7 @@
 
 # Epsilon foundations on TN14, 28 December 2026
 
-Read-only. No transaction was submitted. Not a rate. Not a coverage measurement. Not a public service.
+Not a rate. Not a coverage measurement. Not a public service. The 28 Dec probe and the 29 Dec morning ladder submitted nothing. The afternoon rounds on this page did submit, on the same public node.
 
 The study lives in [STP-KAS/kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note). This page is the run log. No issue, pull request, or comment was opened on [michaelsutton/kaspa-epsilon](https://github.com/michaelsutton/kaspa-epsilon).
 
@@ -59,3 +59,32 @@ The node was still the same process, still synced, when `follow 32` returned at 
 **A** for the command lines, the exits, the wall times, and the sums. **B** for the upstream sentence about the containing hash. **C** for nothing in this section.
 
 Same afternoon, offline, the library tests at `bc4a42f4` were run on this desk. They do not talk to a node. The library harness has 0 tests. The integration files passed 4, 1, 2, 7, 3, 5, and 5 tests, 27 in all, 0 failed. A shape ladder of the cache accounting is in the study repo under `datasets/2026-12-29-library-shapes.md`. The 65,536-row large shape was stopped before it printed a line, so it is not a result.
+
+## 29 December 2026, live rounds
+
+Same public node, still `kaspad 2.3.0-tn14.1`, still synced, still the process that had been up since the morning of 28 Dec. It was not restarted. This is not a closed chain and not an advisory. Nothing was opened on the upstream repository.
+
+An isolated worker, not the mining address, was funded twice with 500 tKAS from an idle output. It then broadcast the three cases, repeated, and two shared-lock fans. Desk clock, Europe/Brussels.
+
+| Round | Clock | What was accepted |
+| --- | --- | --- |
+| little | 13:25:59–13:26:02 | 1 lock set, 2 spends, 0 rejects |
+| small | 13:28:44–13:28:49 | 8 lock sets, 16 spends, 0 rejects |
+| medium | 13:30:53–13:30:57 | 32 lock sets, 64 spends, 0 rejects |
+| heavy | 13:33:43–13:33:52 | 128 lock sets, 256 spends, 0 rejects. Mempool reading 114 during the locks, 0 at 13:33:51 |
+| fan 64 | 13:34:55–13:35:01 | 64 outputs of one script, 1 spend, 63 left, 0 rejects |
+| fan 256 | 13:35:39–13:35:52 | 256 outputs of one script, 1 spend, 255 left, 0 rejects |
+
+Stock `follow` on the mixed rounds, started before each round's locks, matched those spends on page 0 and was 0 P2SH after that. Little `follow 8` page 0: P2SH 2, openings 3, wall 25,175 ms. Small `follow 4`: 16 and 24, wall 12,246 ms. Medium: 64 and 96, wall 12,146 ms. Heavy: 256 and 384, wall 12,265 ms. Two spends produce three openings for one set, because the successor spend records the `OpBlake2b` preimage as well as the parent redeem.
+
+The fan `follow 4` pages also contained other P2SH inputs (14 openings across the 64-output window, 16 across the 256-output window). The stock counter does not separate them. A projection of this lock only, through the library live index, stored one script and marked every remaining sibling known: 63 rows at 78 charged bytes, then 255 rows at 78 charged bytes. Mismatch 0.
+
+On a 1 MiB index the mixed rounds stored every sibling and every successor, and left every untouched output unknown. A late joiner, copied at the post-lock sink with openings cleared, matched the continuous index on every round. A 1,024-byte index stored 12 scripts in the small, medium, and heavy rounds (the small round kept 4 siblings; the medium and heavy rounds kept 12 successors and no siblings) and returned Full for the rest. The rows stayed. The scripts did not. Replay failures were 0. No stored script disagreed with its live lock.
+
+`csi-tn14` accepts a start hash on `follow` and `audit`. It does not accept a cache budget. The budgets above are the library index, not a flag on the binary.
+
+Free space was 56.57 GB at 13:24:09 and 56.35 GB at 13:35:52. Working set at the end of the fans was 3,529 MB. Not a rate. The closed post-pruning profile was not started.
+
+The study copy, with the per-index table, is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-live-rounds.md).
+
+**A** for the clocks, the accept counts, the `follow` lines, and the index rows. **B** for the 64-byte record charge. **C** for nothing in this section.

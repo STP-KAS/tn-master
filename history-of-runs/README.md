@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Epsilon page ladder on public TN14, 29 Dec 2026 (read-only, Grok Build)
+
+Same already-running public TN14 node, `kaspad 2.3.0-tn14.1`, synced, not restarted. No transaction was submitted. From 13:09:26 to 13:12:40 desk time: `control`, then `follow` 1, 4, 8, 16, and 32, and `audit` 1 and 2. Every command exited 0. The widest follow returned 32 pages, 532 added blocks, 1,103 transactions, 1,111 inputs, 0 P2SH, 0 openings, in 96.559 s of wall time including the tool's 3 s pause before each page. Audits executed every input on their pages and still saw 0 P2SH. Not a coverage measurement. [Run report](2026-12-28-tn14-epsilon-foundations.md). Study copy: [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-pages.md).
+
 ## Epsilon foundations on public TN14, 28 Dec 2026 (read-only, Grok Build)
 
 `csi-tn14` from [michaelsutton/kaspa-epsilon](https://github.com/michaelsutton/kaspa-epsilon) `bc4a42f4`, built against rusty-kaspa `e14645cb` (`v2.3.0-tn14.1`). Two read-only commands on the already-running public TN14 node at 17:47 Europe/Brussels. `control` exited 0 and verified a 35-byte synthetic successor against one real header. `follow 1` exited 0: 16 added blocks, 31 transactions, 25 inputs, 0 P2SH, 0 openings. No transaction was submitted. Not a rate. Not a coverage measurement. The study is [STP-KAS/kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note). [Run report](2026-12-28-tn14-epsilon-foundations.md).

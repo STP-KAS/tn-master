@@ -36,7 +36,7 @@ A measurement that would actually match this note:
 - Spend a coin that needs two keys. A signature from the key that lives on one machine is rejected. Both keys together are accepted.
 - Write the fee, the mass, and the confirmation times the standing rules already ask for. One desktop node is labeled as one desktop node.
 
-Until that log exists, this page is the voice note and the boundary. It is not the test.
+A first drill was run the same day, on one desktop node, still Schnorr, server `2.3.0-tn14.1`. One signature was rejected. Two signatures were accepted and the seal came back intact. The numbers, and the two earlier rejects that were only a bad stand-in signature, are in [the drill log](https://github.com/STP-KAS/extra-layer/blob/main/docs/tn14-2026-12-29.md). One sample is not a scale test, and a second key on the same machine is not a break-in defense. This page is still the boundary.
 
 ## What could break / honest pushback
 

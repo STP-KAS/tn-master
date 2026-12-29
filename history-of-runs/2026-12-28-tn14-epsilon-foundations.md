@@ -134,3 +134,27 @@ Free space was 37.49 GB at 15:51:41 and 37.49 GB at 15:52:11. Not a rate. A memp
 The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-stock-audit.md).
 
 **A** for the clocks and the page lines. **B** for the missing-containing reading carried forward from the morning ladder. **C** for nothing in this section.
+
+## 29 December 2026, selected-path headers
+
+Same public node, still `kaspad 2.3.0-tn14.1`, still synced, still the process that had been up since the morning of 28 Dec. It was not restarted. Read-only. Desk clock, Europe/Brussels, 16:10:11–16:10:22. No transaction was submitted. This pass is not a `follow`, not an `audit`, and not the morning ladder. It does not reopen the six twofold windows. The ranked path was not used. A larger fan was not broadcast, and the worker was not topped up.
+
+`tools/chain_sample.py` asks for selected-path hashes with accepted transaction ids left off. The desk curl does not support the prior-knowledge HTTP/2 flag that script passes, so the same protowire request was sent with the grpc library already on the desk. `libprotoc` was 3.21.10. Hashes are not copied. The byte counts below are protobuf payload lengths, not curl frames.
+
+The first info call took 16 ms. Each later RPC call was under 1 ms. Mempool was 0 before the samples and 0 after. Tips were 3 before and 3 after. Block count and header count were both 1,401,980 before and both 1,402,076 after. Virtual DAA score was 3,583,774 before and 3,583,870 after. Those two counters are not the selected-path rows below.
+
+The cursor started at the sink. Sample 0 ran at once. Samples 1 and 2 each waited 5 seconds. Accepted transaction ids were not requested and were not present. Nothing was removed. The cursor did not reset.
+
+| Sample | Added | Removed | Payload bytes |
+| --- | ---: | ---: | ---: |
+| 0 | 0 | 0 | 3 |
+| 1 | 26 | 0 | 1,720 |
+| 2 | 31 | 0 | 2,050 |
+
+Sample 0 is an empty step from the sink. The next two rows are only the selected-path hashes added since the previous cursor. They are not acceptance pages, not P2SH counts, and not this worker's remaining outputs. The fan 512 projection remains 511 siblings left.
+
+Free space was 38.49 GB at 16:10:11 and 38.48 GB at 16:10:22. Not a rate. The node stayed synced. This pass did not start a closed node.
+
+The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-selected-path.md).
+
+**A** for the clocks and the counts. **C** for nothing in this section.

@@ -1,4 +1,4 @@
-# Draft studies — 27 Dec 2026
+# Draft studies — 29 Dec 2026
 
 > **Experimental. We are just trying this.** These pages log real-time drafts and ideas that popped up in stp's mind, even if they are delusional. They are starting points for structured study. They are not finished research, not peer-reviewed papers, not financial advice, and not claims about what Kaspa core or any third party will ship. tKAS has no value. Testnet work stays on testnet.
 >
@@ -6,13 +6,13 @@
 >
 > **Certainty on these pages: C** — opinion, draft idea, or open question — unless a sentence names a public source. [Disclaimer](../../DISCLAIMER.md)
 
-Logged from stp's morning voice note on 27 Dec 2026 (about 28 minutes). We wrote the ideas down the same day, in plain language, so they can be studied with clear eyes. Each note has a "What could break / honest pushback" section. A public door to this folder sits at [sixpack.wtf/drafts](https://sixpack.wtf/drafts.html).
+Logged from stp's morning voice note on 27 Dec 2026 (about 28 minutes). We wrote the ideas down the same day, in plain language, so they can be studied with clear eyes. A seventh note was logged on 29 Dec 2026 from a later voice note. Each note has a "What could break / honest pushback" section. A public door to this folder sits at [sixpack.wtf/drafts](https://sixpack.wtf/drafts.html).
 
 ## Two jobs, kept apart
 
 This folder is a set of future-state pictures: fees, names, a dollar unit, hardware, an extra internet layer, coordination markets. Our measurement job is different. Load, stress, and mining-for-the-test stay on testnets (`TN10`, `TN13`, `TN14`, and closed environments) and follow [STANDING-RULES.md](../STANDING-RULES.md). We do not stress mainnet, and we do not mine mainnet for profit, in order to answer a question in this folder.
 
-## The six studies
+## The seven studies
 
 | | Draft | What it opens |
 | --- | --- | --- |
@@ -22,8 +22,9 @@ This folder is a set of future-state pictures: fees, names, a dollar unit, hardw
 | 04 | [Kaspa Dollar minting timing and a locked starting pool](04-kaspa-dollar-minting-timing-and-locked-collateral-pool.md) | When a 250% / 200% vault design should start minting, depressed market versus a bull run, and whether a locked pile of KAS can actually cushion those vaults. |
 | 05 | [A super-app on the extra layer](05-wechat-super-app-cross-os-censorship-resistance-and-ai.md) | One app for messages, payments, names, browsing, and tools. Ubuntu carries the least-censored build. macOS, Windows, Android, and iOS each trade something away. AI agents sit inside, with a person still in charge. |
 | 06 | [Project Staghunt, the Oxford Union talks, and a price-psychology check](06-project-staghunt-oxford-union-and-price-psychology.md) | Yonatan Sompolinsky's own pages: Azazel and Moloch, coordination markets, four axioms, real-time decentralization. Then stp's point that underwater holders do not spend. |
+| 07 | [An extra security layer, beside the locks already there](07-extra-security-layer-beside-the-locks.md) | AI on both sides of cybersecurity, in every industry that holds data. Kaspa as one more layer, not a replacement. PQAI only when a hash-based signature is the thing that was checked. The long reading is [extra-layer](https://github.com/STP-KAS/extra-layer). |
 
-Read them in that order if you want the thread: miner pay, then the layer that could pay fees, then the dollar and the hardware, then when the dollar mints, then the app, then the coordination theory and the market psychology underneath all of it.
+Read them in that order if you want the thread: miner pay, then the layer that could pay fees, then the dollar and the hardware, then when the dollar mints, then the app, then the coordination theory and the market psychology underneath all of it. Draft 07 is a later note. It is an extra lock beside locks that already exist. It is not Draft 02's internet layer.
 
 ## How to read a number
 

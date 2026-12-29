@@ -88,3 +88,28 @@ Free space was 56.57 GB at 13:24:09 and 56.35 GB at 13:35:52. Working set at the
 The study copy, with the per-index table, is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-live-rounds.md).
 
 **A** for the clocks, the accept counts, the `follow` lines, and the index rows. **B** for the 64-byte record charge. **C** for nothing in this section.
+
+## 29 December 2026, twofold
+
+Same public node, still `kaspad 2.3.0-tn14.1`, still synced, still not restarted. Desk clock, Europe/Brussels. One further 700 tKAS top-up, fee rate 100, from the same idle source, not the mining address, landed before the 256-set round.
+
+| Round | Clock | What was accepted |
+| --- | --- | --- |
+| x2 | 15:23:36–15:23:39 | 2 lock sets, 4 spends, 0 rejects |
+| x16 | 15:24:04–15:24:07 | 16 lock sets, 32 spends, 0 rejects |
+| x64 | 15:24:07–15:24:14 | 64 lock sets, 128 spends, 0 rejects |
+| x256 | 15:24:14–15:24:35 | 256 lock sets, 512 spends, 0 rejects. Mempool reading 72 during the locks, 0 at the end |
+| fan 128 | 15:24:35–15:24:44 | 128 outputs of one script, 1 spend, 127 left, 0 rejects |
+| fan 512 | 15:24:44–15:25:14 | 512 outputs of one script, 1 spend, 511 left, 0 rejects |
+
+Taken one round at a time, a 1 MiB index knew every sibling and every successor and left every untouched output unknown. A 1,024-byte index stored 12 scripts from x16 upward and knew none of the one-row siblings. A ranked admission, which replaces a stored script only when the new one covers strictly more live rows, matched that result. A leftover sibling and a successor each cover one row, so the rule does not choose between them. The fan script, 78 charged bytes, covered 127 rows and then 511 on both budgets.
+
+Walking the 256-set round and the 512-output fan into one index is the case the rule is for. Stock 1,024-byte admission knew 0 of 767 shared rows and 12 successors. Ranked admission knew the 511 fan rows, kept 11 successors, and charged 980 bytes instead of 984. Mismatch 0. Replay failures 0. The late joiner matched. The 256 one-row siblings stayed unknown.
+
+`follow 4` from each round's start returned a first page of about 1,100 added blocks and mixed other P2SH inputs into the counter. Those pages are not this worker's spend arithmetic. Wall time was 12.7 s to 14.0 s, exit 0.
+
+Free space was 49.31 GB at 15:24:04 and 49.29 GB at 15:25:14. Not a rate. The closed profile was not started. The ranked method is a local library change. It is not on the public `csi-tn14` binary, and it was not sent upstream.
+
+The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-twofold.md).
+
+**A** for the clocks, the accept counts, and the index rows. **B** for the 64-byte record charge. **C** for nothing in this section.

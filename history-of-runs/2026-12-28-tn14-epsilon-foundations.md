@@ -158,3 +158,31 @@ Free space was 38.49 GB at 16:10:11 and 38.48 GB at 16:10:22. Not a rate. The no
 The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-selected-path.md).
 
 **A** for the clocks and the counts. **C** for nothing in this section.
+
+## 29 December 2026, retention
+
+Same public node, still `kaspad 2.3.0-tn14.1`, still synced, still the process that had been up since the morning of 28 Dec. It was not restarted. Read-only. Desk clock, Europe/Brussels, 16:31:01. No transaction was submitted. This pass is not a `follow`, not an `audit`, not the morning ladder, and not the 16:10 selected-path header sample. It does not reopen the six twofold windows. It does not call `getVirtualChainFromBlock`. The ranked path was not used. A larger fan was not broadcast, and the worker was not topped up.
+
+One info call during the short wait read mempool 1. The next two, 0.3 seconds apart, read 0, and the call after the block reads also read 0. The node was synced on every info call. Tips were 2. Virtual parents were 1. The dag call took 2.454 ms. Block count and header count were both 1,414,080. Virtual DAA score was 3,595,874. Past median time was 1,798,558,105,816. Those two counts are the node's estimate from the retention root, not a census of stored bodies.
+
+The pruning-point header call took 9.468 ms and returned 62,957 bytes. Transactions were not requested, and the response had no transaction group. That header was not marked header-only. Its timestamp was 1,798,416,817,694, its DAA score was 2,181,794, and its blue score was 2,160,002. The sink header call took 0.723 ms and returned 3,599 bytes, also with no transaction group and not marked header-only. The sink timestamp was 1,798,558,260,964, its DAA score was 3,595,873, and its blue score was 3,572,225. Hashes are not copied. The byte counts are protobuf message lengths.
+
+| Gap | Value |
+| --- | ---: |
+| Virtual DAA minus pruning-point DAA | 1,414,080 |
+| Sink DAA minus pruning-point DAA | 1,414,079 |
+| Sink blue score minus pruning-point blue score | 1,412,223 |
+| Past median time minus pruning-point timestamp | 141,288,122 ms |
+| Sink timestamp minus pruning-point timestamp | 141,443,270 ms |
+
+The sink timestamp is 141,443.270 seconds after the pruning-point timestamp. The past-median gap is 141,288.122 seconds. The header-only flag on these two blocks does not say whether older blocks still have bodies.
+
+In the pinned rusty-kaspa tree `e14645cb`, the pruning duration constant is 108,000 seconds. At 10 per second that constant is 1,080,000 DAA scores. Multiplying the measured DAA gap by the 100 ms target interval gives 141,408 seconds. The sink timestamp gap is 35.270 seconds longer than that product. Not a rate. The constant is not this measurement.
+
+The node's block-count estimate is virtual DAA minus the retention-root DAA. It matched 1,414,080, so those two DAA scores were equal on this call. The estimate does not include non-DAA blocks, and it does not include headers kept only in the pruning proof. Equal header and block counts are not a count of header-only blocks.
+
+A metrics call took 3.102 ms and matched the dag counters, including mempool 0. The node-reported resident set was 3,109,490,688 bytes. The process working set was 2,968.1 MB. Free space was 38.47 GB. Not a rate. The fan 512 projection remains 511 siblings left. This pass did not start a closed node.
+
+The study copy is [kaspa-epsilon-note](https://github.com/STP-KAS/kaspa-epsilon-note/blob/main/runs/2026-12-29-tn14-retention.md).
+
+**A** for the clocks and the counts. **B** for the 108,000-second constant, the 100 ms target, and the meaning of the block-count estimate. **C** for nothing in this section.

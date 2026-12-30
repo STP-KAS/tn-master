@@ -177,3 +177,17 @@ The fresh process's one monitor window, ending 23:23:14.367, span 10.00s, counte
 Stores while the fresh process was up: both 2,579 level-0 rows, selected parents equal on all 2,579, difference 0, same histogram as run 7 (red-set 144 on 3 rows, blue-set 2 on 45, blue-set 50 on 1). The processed count 2,577 is not the row count. Datadir 17,464,932 bytes, deleted at 23:23:46. Free disk 39.40 GB with the copy and 39.48 GB after.
 
 Coloring selected parent equals topology selected parent on the fresh store as well. Highest observed under this setup: 1.696 seconds from IBD started to IBD completed.
+
+## Run 9, separate parameter set, short pruning depths
+
+Public copy: [run 9](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run9-prune.md). One host, two fresh processes. Not the pair from runs 1–8. That pair was left running and this pair did not dial it. Not two machines. Not a rate. No publicly-routable line.
+
+The pinned devnet 10-block-rate constants are merge depth 36,000, finality depth 432,000, and pruning depth 1,080,000. This run set those three fields to 400, 100, and 300. The other blockrate fields stayed at the devnet values, including ghostdag k 124 and coinbase maturity 1,000. DAG Knight activation value 0. Retention days was not set.
+
+Phase 1, 23:31:16–23:32:26 +01:00, one thread each: listener 220/220/0, joiner 205/205/0, sum 425. Each process's windows sum to 425 blocks, 425 transactions, and 422 chain-blocks. One completed line on each at 23:32:21.128: traversed 100, pruned 0. Store then: 427 level-0 rows, selected parents equal, 4 rows with blue-set length 2.
+
+Phase 2, 23:33:55–23:37:01, same processes: listener 549/549/0, joiner 510/510/0, sum 1,059. Each process's later windows sum to 1,059 blocks. Chain-blocks 1,052 on the listener and 1,050 on the joiner. Eleven completed lines in all. Traversed steps 100, 200, …, 1,100. Every pruned field is 0. The last stats line, same on both: proof size 16,595, unique headers 1,101, pruning points in history 11, anticone 1. Each ghostdag-update line says 0 blocks.
+
+Store after the eleventh pass: 1,486 level-0 rows on both, selected parents equal on all 1,486, 23 rows with blue-set length 2, max red-set 0. Phase 2 added 1,059 rows on top of 427. The two-row gap against submitted blocks (1,484) was already present after phase 1. Working set at 23:37:09: 548,626,432 and 534,069,248 bytes. Appdirs 18,314,807 and 18,311,835 bytes, deleted at 23:38:51. Free disk 39.27 GB after the delete.
+
+Coloring selected parent equals topology selected parent on all 1,486 rows. Highest observed under this setup: eleven completed lines, the last at traversed 1,100 and pruned 0.

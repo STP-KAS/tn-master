@@ -59,14 +59,14 @@ We pay fees in tKAS and count what our own synced nodes mine (Evidence A, [METRI
 - A fee market can pay miners and still be a bad product if ordinary payments get expensive. The study has to report the user's fee and the miner's revenue in the same table.
 - Nothing here asks Kaspa core to change the subsidy, the fee policy, or the block rate.
 
-## Addendum — 30 Dec 2026: KSD minting locks KAS (stp's idea, speculative)
+## Addendum — 30 Dec 2026: KSD collateral and the fiat value of block rewards (speculative)
 
 Logged from stp's voice note, 30 Dec 2026. **Certainty C**: a hypothesis to model, not a result.
 
-- **The idea:** When Kaspa Stable Dollar (KSD) is minted and people actually use it, the KAS posted as collateral is locked for as long as the position stays open. That takes part of the circulating supply out of the market.
-- **Why it might help the fee market:** Less KAS on the market could, all else equal, push the price up a little. stp's view is modestly, not exponentially. A higher KAS price raises the value of fees and of the block reward, measured in fiat, which is the side of the miner budget this draft cares about. KSD in use also means extra transactions, and those pay fees directly.
-- **Honest pushback to test:** Locked collateral is not burned. It comes back when positions close or are liquidated, and a falling price can force liquidations at the worst moment. Minters may also sell the KSD they mint for other assets, so the net buying pressure could be smaller than the locked amount suggests. The size of the effect depends on how much KAS ends up locked compared with the free float, and we have no measured numbers for that. Cross-read [Draft 04](04-kaspa-dollar-minting-timing-and-locked-collateral-pool.md) on the locked collateral pool.
-- **What would count as evidence:** The share of supply locked as KSD collateral over time, KSD transaction counts and the fees they pay, set beside the fee-to-reward ratio this draft already proposes to track. Price alone does not count.
+- **The idea:** When Kaspa Stable Dollar (KSD) is minted and actually used, the KAS posted as collateral stays locked while the position is open. That takes part of the circulating supply off the market.
+- **Why it might matter for miners:** With less KAS freely available, the price could, all else equal, rise modestly (not exponentially). The block reward is paid in a fixed, declining amount of KAS, so a higher KAS price raises what that reward is worth in fiat. That is the effect this addendum is about: support for the **block-reward** side of the miner budget, not a claim about fees.
+- **Honest pushback to test:** Locked collateral is not burned. It returns when positions close or are liquidated, and a falling price can force liquidations at the worst moment, adding sell pressure. Minters may also sell the KSD they mint, so net demand for KAS can be smaller than the locked amount suggests. Any price effect also depends on the share of supply locked compared with the free float, and we have no measured figure for that. Cross-read [Draft 04](04-kaspa-dollar-minting-timing-and-locked-collateral-pool.md) on the locked collateral pool.
+- **What would count as evidence:** The share of supply locked as KSD collateral over time, tracked beside the fiat value of the block reward. Price on its own is not evidence of cause.
 
 ## Open questions
 

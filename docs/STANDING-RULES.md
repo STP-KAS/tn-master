@@ -77,6 +77,9 @@ Use all available compute across our three-host fleet:
 ## 13. Crash-Evidence Preservation & Disk Floor
 - Even with CPU/RAM floors lifted, keep a hard `15 GB` disk-headroom floor (rotate/trim verbose logs before hitting it) and capture `kaspad` stderr/crash dumps *before* auto-restarting so a real crash never overwrites its own forensic proof.
 
+## 14. Public vs. Isolated-Local Disclosure Boundary
+- Follow `kaspanet/rusty-kaspa/SECURITY.md`. Never run unpatched crashers or private security repros on public networks; test stock-vs.-patched comparisons strictly on isolated local nodes with identical inputs and hardware, and keep unpatched private findings strictly off public repositories until coordinated disclosure completes.
+
 ## 15. Automated Public-Repo Sanitization Gate
 - Run an automated pre-commit check on every push to `STP-KAS/tn-master` or `STP-KAS/kaspa-master-file` blocking hostnames, usernames, IPs, ports, wallet addresses, raw 64-hex txids, secrets, usage limits, and unpatched private advisory identifiers.
 

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes on the joiner host, 00:13:14–00:13:42 +01:00. The solo joiner and the public node stayed up. Sides 13, 11, and 11, sum 35. One merge block, blue score 36. Coloring selected parent blue work 5470586 against a direct parent at 6465238. Same verdict on all three processes. Red list length 0. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run2.md). Study: [Mini run 2](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run2-loopback-split.md).
+
 ## Mini joiner, Applied DAG Knight, 30 Dec 2026 (Grok Build)
 
 Closed lab on the joiner host. Same pins as the desk study (`2e53dd7` and `9e266408`). The public node was left running. Idle from 23:34:42 +01:00: genesis RPC, one outbound SYN_SENT at 23:52:13, no handshake. Debug mine 23:56:08–23:57:18: two miner threads, 270 blocks, 268 chain-blocks, 1080 `dk::sp`, 12 rank-0 tie-breaks, equal blue work on all 12. Five transport-error dials through 00:05:10 on 31 Dec. Peer list stayed empty. Not two machines. Not an ordering result. Not a rate. [Run report](2026-12-30-dagknight-mini-node-b.md). Study: [Mini run 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-30-run1-solo-debug.md), commit `b6c519c`.

@@ -218,6 +218,14 @@ Store reads at 23:55:09 and 23:58:03 agree. All three processes: 668 level-0 row
 
 Coloring selected parent differs from topology selected parent on 8 level-0 rows. That is the first stored difference this desk has read. The probe does not report blue scores of those parents. Highest observed under this setup: those 8 rows, with coloring max red-set 225 and topology max red-set 188.
 
+## Run 12, fresh datadir, initial block download of the run 11 chain
+
+Public copy: [run 12](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run12-ibd.md). One host. Not two machines. Not a rate. A fresh process dialed only the run 11 listener. IBD started 2026-12-31 00:00:39.727 +01:00 and completed 00:00:44.861. Difference 5.134 seconds. Headers reached 666 at 00:00:43.879. Blocks reached 666 at 00:00:44.861. The monitor window ending 00:00:49.731 counted 666 blocks, 666 transactions, and 582 chain-blocks. Processed 666 is not the row count.
+
+Store at 00:00:47: 668 level-0 rows, 8 selected-parent differences, length-differ count 5, coloring max red-set 225, topology max red-set 188, and the same three shapes as run 11 (4 rows, 3 rows, and 1 row). No error-level line. No panic line. No disqualified line. No publicly-routable line. Datadir 154,978,427 bytes, deleted at 00:01:18.700. Free disk after the delete: 41,366,704,128 bytes.
+
+The fresh store reproduced the 8 differences. Highest observed under this setup: 5.134 seconds from IBD started to IBD completed on this chain.
+
 ## Other host, study commit b5c186c
 
 Not this desk's measurement. Linux run 04 reports three loopback nodes agreeing at 3,668 blocks, 14,669 `dk::sp` lines, 4,947 tie-break lines, max winning rank 1, and 0 coloring-versus-max-blue-work differences on the last 500 chain blocks, 40 of which had more than one parent. Linux run 05 reports a different short-depth parameter set, including ghostdag k 20, two pruning-point movements, 192 pruned on the second movement, and a fresh-node IBD. Linux run 06 reports the same 10-block-rate `simpa --test-pruning` panic on a GHOSTDAG control build and attributes it to simpa's parameter clamp. This desk has not built simpa and has not reproduced those figures.

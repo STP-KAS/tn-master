@@ -191,3 +191,7 @@ Phase 2, 23:33:55–23:37:01, same processes: listener 549/549/0, joiner 510/510
 Store after the eleventh pass: 1,486 level-0 rows on both, selected parents equal on all 1,486, 23 rows with blue-set length 2, max red-set 0. Phase 2 added 1,059 rows on top of 427. The two-row gap against submitted blocks (1,484) was already present after phase 1. Working set at 23:37:09: 548,626,432 and 534,069,248 bytes. Appdirs 18,314,807 and 18,311,835 bytes, deleted at 23:38:51. Free disk 39.27 GB after the delete.
 
 Coloring selected parent equals topology selected parent on all 1,486 rows. Highest observed under this setup: eleven completed lines, the last at traversed 1,100 and pruned 0.
+
+## Other host, already in the study repo
+
+Study commit `eabb459` landed before this desk's run 9 page. It adds Linux pages this desk did not produce. Linux run 02 reports a tie-break at rank 42 that selected the tip with blue score 62 rather than the tip with blue score 72. That page does not report a level-0 store comparison. This desk has not reproduced that split. Linux run 03 reports `simpa --test-pruning` exit 0 at 1 block per second, and a panic `InsufficientDaaWindowSize` at 10 blocks per second. Not this desk's measurement.

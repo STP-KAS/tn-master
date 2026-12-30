@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini side-31 loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes, 00:38:44–00:39:31 +01:00. Listener target 30 stopped at 31. Sides 31, 26, and 26, sum 83. Merge block blue score 84, red list 0, blue list 58. Coloring selected parent blue score 26, blue work 12930476, under a parent at blue score 31, blue work 15417106. Search log: `m = 29`, `g = 5`, `ell = 14`, sides 2, both witness scores 32, winning rank 29. Two following blocks have one parent each. Lower-work at largest side 31, max-work at largest side 40, red list empty on both. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run6.md). Study: [Mini run 6](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run6-side-31.md).
+
 ## Mini lower-work loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Three loopback processes, 00:34:38–00:35:15 +01:00. Listener target 20 stopped at 21. Sides 21, 18, and 18, sum 57. Merge block blue score 58, red list 0, blue list 40. Coloring selected parent blue score 18, blue work 8951868, under a parent at blue score 21, blue work 10443846. Search log at 00:35:12: `m = 19`, `g = 4`, `ell = 9`, sides 2, both witness scores 22, winning rank 19. A second block has one parent and blue score 59. Largest side 13 and largest side 21 stored a lower-work parent. Largest side 40 stored the max-work parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run5.md). Study: [Mini run 5](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run5-lower-again.md).

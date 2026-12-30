@@ -8,6 +8,10 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.
 
+## Public TN14 one-hour scale mix, 30 Dec 2026 (Grok Build)
+
+Same already-running public TN14 node, `kaspad 2.3.0-tn14.1`, synced, not restarted. One paced hour, 12:10:30 to 13:10:45. Regular rails: `p2pk` 55,651, `priority_5x` 55,684, `priority_25x` 55,508, `churn` 171, 167,014 submitted, 0 rejected. SilverScript families, each submitted, accepted, and confirmed, 0 rejected: `argent` 6,194, `ksd_swap` 6,176, `tictactoe` 5,075, `ksd_mint` 6,156, `agenc` 680, total 24,281. Counted total 191,295. Mempool samples 0 to 49, ended at 0. Free disk samples 42.23 GB to 50.06 GB. `payload_64k` and the PQ rails were not in this hour. Not a rate. [Run report](2026-12-30-tn14-scale-hour.md).
+
 ## Public TN14 scale mix, 30 Dec 2026 (Grok Build)
 
 Same already-running public TN14 node, `kaspad 2.3.0-tn14.1`, synced, not restarted. Two paced 40-second windows. Regular rails from 10:45:55 to 10:46:35: `p2pk` 619, `priority_5x` 619, `priority_25x` 616, `churn` 151, 2,005 submitted, 0 rejected. Mempool samples 3 to 39, then 0 again. SilverScript families from 10:47:16 to 10:47:56: `argent` 70, `ksd_swap` 70, `tictactoe` 69, `ksd_mint` 66, `agenc` 12, each submitted, accepted, and confirmed, 0 rejected. Mempool samples 0 to 7, ended at 0. Counted total 2,292. Family submits in the first window were not saved and stay outside that total. `payload_64k` and the PQ rails were not in this pass. Not a rate. [Run report](2026-12-30-tn14-scale-1500.md).

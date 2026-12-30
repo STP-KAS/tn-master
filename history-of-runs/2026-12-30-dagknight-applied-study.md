@@ -50,3 +50,56 @@ At 22:28:32 +01:00 the replacement process bound the private LAN address. The lo
 ## Not in this page
 
 No miner was attached. No wallet was created. No transaction was submitted. No second node was started. Highest observed under this setup: the process reached its listen sockets, and one of those starts wrote public interface addresses into a datadir that was then deleted. That is not a consensus measurement.
+
+The paragraphs above are the window before 22:36 +01:00. They are not rewritten. Run 1 is the next section.
+
+## Run 1, one node, linear chain
+
+Closed devnet, same pin `9e266408ab010890f31fb47a17571628010686e4`, same override file (`dagknight_activation` = `0`). One process. No peer. Not a rate. Not a DAG Knight ordering result. The public copy is [run 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run1-linear.md).
+
+At 22:36:53 +01:00 `rothschild` from that pin connected to the closed node's loopback RPC, wrote one new lab key, and exited. The key is not in this repo.
+
+At 22:37:20 through 22:37:26 +01:00 an external miner (`kaspa-miner` 0.2.6, 1 CPU thread) found 13 blocks. The node rejected all 13 with "node is not synced". That miner had one RPC connection, to this closed node. It was stopped. No block from that probe was accepted. The node was then restarted at 22:39:07 +01:00 with the pinned testing switch `--enable-unsynced-mining`. The log after that banner has no publicly-routable line. The already-running public-testnet processes were not restarted.
+
+Mine window 22:39:42 through 22:40:28 +01:00. Same miner binary, 1 CPU thread, `--mine-when-not-synced`. Miner log: 129 found, 129 submitted successfully, 0 failures. Node accept lines from 22:39:44.192 through 22:40:28.859: 33 lines, sum 129. Processed block counts: 19 + 24 + 28 + 23 + 30 + 5 = 129. The last 5 are inside that 129. The miner connection closed at 22:40:28.258. One accept line of 3 blocks landed at 22:40:28.859.
+
+| Window end (+01:00) | Span | Blocks | Parents | Mergeset |
+| --- | --- | --- | --- | --- |
+| 22:39:47.325 | 10.00s | 19 | 1.00 | 1.00 |
+| 22:39:57.334 | 10.01s | 24 | 1.00 | 1.00 |
+| 22:40:07.345 | 10.01s | 28 | 1.00 | 1.00 |
+| 22:40:17.349 | 10.00s | 23 | 1.00 | 1.00 |
+| 22:40:27.364 | 10.02s | 30 | 1.00 | 1.00 |
+| 22:40:37.378 | 10.01s | 5 | 1.00 | 1.00 |
+
+The first window started after the miner, at 22:39:42. The miner was stopped at 22:40:28, so the 5-block window is the tail of this run. Every window in the table has 1.00 transactions per block. Coinbase only. No ordinary transaction. No second node. Later sections are later runs.
+
+Highest observed under this setup: 30 blocks processed in the 10.02s window ending 22:40:27 +01:00. One node, one CPU thread, no peer, linear chain. Not a network rate.
+
+A single-parent chain is what GHOSTDAG would also produce. There is still no info log that the v2 sink search is on. The process staying up shows that the override file parsed. The ordering check was not observed: no block in this run was shown to have a coloring selected parent different from its topology selected parent.
+
+Visible datadir files summed to 194965 bytes at both ends of the miner window. That delta is not the block count. Free disk 40.92 GB at 22:40:28 +01:00 and 40.89 GB at 22:43:18 +01:00.
+
+## Run 2, one host, two processes, one merge
+
+The public copy is [run 2](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run2-partition.md). Same pin, same override, same `--devnet`. One host, two processes. Not two machines. The private-profile firewall allow is still refused. The cut is a process stop, not a packet filter. Not a rate. Not a DAG Knight ordering result.
+
+The log's "UTXO-validated blocks" field is `chain_block_counts`. This section calls it chain-blocks.
+
+Joiner started 22:49:26 +01:00 and both logs show the peer at 22:49:26.237. Joiner window ending 22:49:36.234: 129 blocks, 1.00 parents, 1.00 mergeset, 129 chain-blocks. Detail: orphaned 100, orphaned 28, unorphaned 128, one accepted via relay. No publicly-routable line on the joiner.
+
+Listener connection reset at 22:50:22.631. Joiner stopped at 22:50:23.
+
+Listener alone, 1 CPU thread, 22:50:43–22:51:03: miner 49/49/0. Accept sum 49. Windows 14 + 27 + 8 = 49, each 1.00 parents and 1.00 mergeset.
+
+Joiner restarted 22:51:24 with no dial. No peer. No publicly-routable line. A second lab key, not written here. Miner 1 thread, 22:51:41–22:52:01: 66/66/0. Accept sum 66. Windows 12 + 35 + 19 = 66, each 1.00 parents and 1.00 mergeset.
+
+Isolated process stopped 22:52:25. Dial again at 22:52:27. Peer timestamp on both logs 22:52:27.613. At 22:52:28.630 the listener logged 1 relay accept, 65 orphaned, 65 unorphaned, and its processed line at 22:52:27.993 says 66 chain-blocks. The joiner logged 1 relay accept, 48 orphaned, 48 unorphaned, and the window ending 22:52:37.611 says 49 blocks and 0 chain-blocks. The joiner kept its own selected chain. Relay detail lines are 1.017s after the dial. That is one host, including a process that had just opened its datadir.
+
+Read-only store pass after the heal, before the next miner: 246 level-0 rows on each process, in both the topology store and the coloring store. Selected parents equal on all 246. No blue-set length above 1.
+
+Merge mine on the listener, peer connected, 1 thread, 22:53:49–22:53:58: miner 23/23/0. Listener window ending 22:53:58.058: 20 blocks, 1.05 parents, 3.45 mergeset, 20 chain-blocks. Next window: 3 blocks at 1.00. 20 + 3 = 23. 1.05 over 20 headers is 21 direct parents, so one block has 2 parents. 3.45 over 20 is a mergeset-size sum of 69, so that block's mergeset size is 50 if the other 19 are size 1. Joiner window ending 22:53:57.670: 19 blocks, 1.05 parents, 3.58 mergeset. Next window: 4 at 1.00. 19 + 4 = 23. Those printed averages match 20 parents and mergeset sum 68, the same size-50 block.
+
+Store pass after the mine, both processes: 269 rows, 269 selected parents equal, 0 different. One row with blue-set length above 1. Max blue-set length 50 in the coloring store and 50 in the topology store. Max red-set length 0. No row whose lengths differ between the two stores. 269 - 246 = 23.
+
+Coloring selected parent equals topology selected parent on every level-0 row read, including the merge block. Highest observed under this setup: that one block, 2 parents, mergeset size 50, both processes. Free disk 39.71 GB at 22:54:51 +01:00.

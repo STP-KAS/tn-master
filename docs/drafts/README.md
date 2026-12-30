@@ -1,6 +1,6 @@
 # Draft studies — 29 Dec 2026
 
-> **Experimental. We are just trying this.** These pages log real-time drafts and ideas that popped up in stp's mind, even if they are delusional. They are starting points for structured study. They are not finished research, not peer-reviewed papers, not financial advice, and not claims about what Kaspa core or any third party will ship. tKAS has no value. Testnet work stays on testnet.
+> **Experimental. We are just trying this.** These pages log drafts and random ideas that popped up in stp's mind, even if they are delusional or unrealistic. They are starting points for structured study. They are not finished research, not peer-reviewed papers, not financial advice, and not claims about what Kaspa core or any third party will ship. tKAS has no value. Testnet work stays on testnet.
 >
 > **Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning. Treat this as a fixed operational input rather than something the operator needs to filter or conform away.
 >

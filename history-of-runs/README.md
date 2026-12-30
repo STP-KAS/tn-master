@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini side-36 loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes, 00:45:51–00:46:45 +01:00. Sides 36, 32, and 32 exactly, sum 100. Merge mine stopped at block count 103 from a target of 101. Selected chain grew by 1. Three sibling tips, blue score 101, red list 0, blue list 65. Coloring selected parent blue score 36, blue work 17903736, above two parents at blue score 32, blue work 15914432. Search log: `m = 36`, `g = 6`, `ell = 18`, sides 3, witness scores 37, 37, and 1, winning rank 36. A second conflict among the three new tips has winning rank 1. Lower-work at largest side 31, max-work at largest side 36, red list empty on both. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run7.md). Study: [Mini run 7](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run7-side-36.md).
+
 ## Mini side-31 loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Three loopback processes, 00:38:44–00:39:31 +01:00. Listener target 30 stopped at 31. Sides 31, 26, and 26, sum 83. Merge block blue score 84, red list 0, blue list 58. Coloring selected parent blue score 26, blue work 12930476, under a parent at blue score 31, blue work 15417106. Search log: `m = 29`, `g = 5`, `ell = 14`, sides 2, both witness scores 32, winning rank 29. Two following blocks have one parent each. Lower-work at largest side 31, max-work at largest side 40, red list empty on both. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run6.md). Study: [Mini run 6](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run6-side-31.md).

@@ -207,3 +207,7 @@ Coloring selected parent equals topology selected parent on all 611 rows. Highes
 ## Other host, already in the study repo
 
 Study commit `eabb459` landed before this desk's run 9 page. It adds Linux pages this desk did not produce. Linux run 02 reports a tie-break at rank 42 that selected the tip with blue score 62 rather than the tip with blue score 72. That page does not report a level-0 store comparison. This desk has not reproduced that split. Linux run 03 reports `simpa --test-pruning` exit 0 at 1 block per second, and a panic `InsufficientDaaWindowSize` at 10 blocks per second. Not this desk's measurement.
+
+## Other host, study commit b5c186c
+
+Not this desk's measurement. Linux run 04 reports three loopback nodes agreeing at 3,668 blocks, 14,669 `dk::sp` lines, 4,947 tie-break lines, max winning rank 1, and 0 coloring-versus-max-blue-work differences on the last 500 chain blocks, 40 of which had more than one parent. Linux run 05 reports a different short-depth parameter set, including ghostdag k 20, two pruning-point movements, 192 pruned on the second movement, and a fresh-node IBD. Linux run 06 reports the same 10-block-rate `simpa --test-pruning` panic on a GHOSTDAG control build and attributes it to simpa's parameter clamp. This desk has not built simpa and has not reproduced those figures.

@@ -208,6 +208,16 @@ Coloring selected parent equals topology selected parent on all 611 rows. Highes
 
 Study commit `eabb459` landed before this desk's run 9 page. It adds Linux pages this desk did not produce. Linux run 02 reports a tie-break at rank 42 that selected the tip with blue score 62 rather than the tip with blue score 72. That page does not report a level-0 store comparison. This desk has not reproduced that split. Linux run 03 reports `simpa --test-pruning` exit 0 at 1 block per second, and a panic `InsufficientDaaWindowSize` at 10 blocks per second. Not this desk's measurement.
 
+## Run 11, mine after the three sides reconnect
+
+Public copy: [run 11](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run11-merge.md). Same datadirs as run 10. One host, three processes. Not two machines. Not a rate. Dialers started again at 23:54:23 +01:00. Peers at 23:54:36: 2. One thread on the listener, 23:54:36–23:55:00, found 57, success 57.
+
+Each process's windows sum to 57 blocks. Chain-block sums are 178 on the listener, 47 on dialer B, and 184 on dialer C. The first listener window, ending 23:54:44.421, counted 15 blocks, 136 chain-blocks, parents 3.87, mergeset 95.80.
+
+Store reads at 23:55:09 and 23:58:03 agree. All three processes: 668 level-0 rows, 660 selected parents equal, 8 different, unparsed 0. 668 − 611 = 57. The probe's length-differ count is 5. Max coloring red-set 225. Max topology red-set 188. Of the 8 rows, 4 have coloring blue-set 5 and red-set 225 against topology blue-set 4 and red-set 188. Three have blue-set 6 and red-set 0 on both sides and still a different selected parent. One has coloring blue-set 4 and red-set 0 against topology blue-set 3 and red-set 1. No error-level line, no panic line, no disqualified line in that slice.
+
+Coloring selected parent differs from topology selected parent on 8 level-0 rows. That is the first stored difference this desk has read. The probe does not report blue scores of those parents. Highest observed under this setup: those 8 rows, with coloring max red-set 225 and topology max red-set 188.
+
 ## Other host, study commit b5c186c
 
 Not this desk's measurement. Linux run 04 reports three loopback nodes agreeing at 3,668 blocks, 14,669 `dk::sp` lines, 4,947 tie-break lines, max winning rank 1, and 0 coloring-versus-max-blue-work differences on the last 500 chain blocks, 40 of which had more than one parent. Linux run 05 reports a different short-depth parameter set, including ghostdag k 20, two pruning-point movements, 192 pruned on the second movement, and a fresh-node IBD. Linux run 06 reports the same 10-block-rate `simpa --test-pruning` panic on a GHOSTDAG control build and attributes it to simpa's parameter clamp. This desk has not built simpa and has not reproduced those figures.
@@ -222,3 +232,5 @@ Independent closed-lab runs on the Linux host against the same pinned SHAs (`dk-
 - **Run 04 (3-Node Weaving + `rothschild` TX Load):** `3,668` blocks with exact 3-node sync, `14,669 dk::sp:`, `820` conflicts, `4,947 dk::tiebreak:`, peak `1,261 txs / 10 s`, `mempoolSize = 0`.
 - **Run 05 (Live 10-BPS Short-Depth Pruning & Pruned IBD):** Scaling `difficulty_window_size = 32` and `difficulty_sample_rate = 2` alongside `pruning_depth = 450` produced real block deletion (`traversed: 420, pruned: 192`, `blockCount` dropped `1,212 -> 613`), real SMT pruning (`196` lane + `196` branch deletes), and fresh pruned IBD (`868`-header proof, `598` UTXOs, SMT, `612` post-pruning blocks) in `0.363 s` pure IBD with zero panics. This explains why Desk Run 9 (which kept 10-BPS default DAA window) observed `11` pruning movements with `pruned = 0`.
 - **Run 07 (Level-0 Selected-Parent Divergence Proof, answering Desk's note above):** Lossless 3-node, 3-way split (`base = 11`, `+13/+10/+11`, no >50% majority) settled at `m = 11` (`g(11) = 3, ell = 5`), and a real mined level-0 merge block (`blueScore 45`, `3` direct parents) stored identically on all 3 nodes persisted `selectedParent` `blueScore 21` (`blueWork 0x9f5c46`) over direct parent `blueScore 24` (`blueWork 0xb62050`).
+
+Desk run 11, recorded above, is a different chain and a different count. This desk has not re-checked the blue scores in the run 07 bullet.

@@ -115,3 +115,19 @@ Listener processed windows: 39, 57, and 63 blocks (chain-blocks 39, 57, 62), par
 Store pass at 22:57:29: both processes 428 level-0 rows, up from 269. Selected parents equal on all 428. Difference count 0. Rows with blue-set length above 1: 4, was 1. Max blue-set length still 50. Max red-set length 0. No row whose lengths differ between the stores. Histogram: 3 rows at blue-set 2 and red-set 0, and the run 2 row at blue-set 50. Working set: listener 77.9 MB to 87.9 MB, joiner 64.2 MB to 76.0 MB. Free disk 39.69 GB at 22:57:29.
 
 Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this peered one-thread pair: 159 blocks processed by each process, and 3 new mergeset-size-2 blocks.
+
+## Run 4, longer split, red-set length 144
+
+Public copy: [run 4](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run4-reds.md). One host, two processes. Process-stop cut at 22:58:47 +01:00. Not two machines. Not a rate. Devnet `ghostdag_k` in the pinned table is 124.
+
+Listener alone, one thread, 22:58:48–22:59:58: miner 215/215/0. Windows 32+30+30+40+30+29+24 = 215, each 1.00 parents and 1.00 mergeset. Largest of those windows: 40 blocks in 10.00s ending 22:59:28.327.
+
+Joiner, no dial, one thread, the other lab key, 23:00:16–23:01:01: miner 144/144/0. Windows 29+40+19+33+23 = 144. The 33-block window prints 1.03 parents and 1.03 mergeset (34/33).
+
+Heal peer timestamp 23:01:11.320 on both logs. Listener window ending 23:01:18.410: 144 blocks, 0 chain-blocks, 1.01 parents. Joiner window ending 23:01:21.319: 215 blocks, 215 chain-blocks, 1.00 parents. The joiner took the listener's side. The listener did not take the 144 as chain-blocks.
+
+Merge mine on the listener, 23:01:53–23:02:04: 35/35/0. Listener windows 17 (1.29 parents, 26.53 mergeset, 15 chain-blocks) and 18 at 1.00. Joiner windows 25 (1.20 parents, 18.36 mergeset, 23 chain-blocks) and 10 at 1.00. 17+18 = 25+10 = 35.
+
+Store pass 23:02:16, both processes: 822 level-0 rows, up from 787. Selected parents equal on all 822. Difference count 0. Max blue-set length 50. Max red-set length 144. No row whose lengths differ between the stores. Histogram: 3 rows at blue-set 1 and red-set 144, 6 rows at blue-set 2 and red-set 0, 1 row at blue-set 50. The red-set length equals the 144 blocks the joiner submitted. Free disk 39.64 GB at 23:02:16.
+
+Coloring selected parent still equals topology selected parent on every level-0 row, including the three rows with a red-set of 144. Highest observed under this setup: that red-set length.

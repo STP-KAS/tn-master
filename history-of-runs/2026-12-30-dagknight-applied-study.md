@@ -226,6 +226,12 @@ Store at 00:00:47: 668 level-0 rows, 8 selected-parent differences, length-diffe
 
 The fresh store reproduced the 8 differences. Highest observed under this setup: 5.134 seconds from IBD started to IBD completed on this chain.
 
+## Run 13, topology blue score of the eight parents
+
+Public copy: [run 13](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run13-equal-work.md). Same databases, read at 2026-12-31 00:03:56 +01:00. No new blocks. All three processes: the coloring parent's topology blue work equals the topology parent's topology blue work on all 8 rows. Upper work limbs are 0. Four rows: both parents blue score 346, work 172074796, coloring set 5 and 225, topology set 4 and 188. Three rows: both parents blue score 350, work 174064100, blue-set 6 and red-set 0 on both sides. One row: both parents blue score 356, work 177048056, coloring set 4 and 0, topology set 3 and 1.
+
+This read does not show a lower-work choice. Highest observed under this setup: those 8 equal-work differences.
+
 ## Other host, study commit b5c186c
 
 Not this desk's measurement. Linux run 04 reports three loopback nodes agreeing at 3,668 blocks, 14,669 `dk::sp` lines, 4,947 tie-break lines, max winning rank 1, and 0 coloring-versus-max-blue-work differences on the last 500 chain blocks, 40 of which had more than one parent. Linux run 05 reports a different short-depth parameter set, including ghostdag k 20, two pruning-point movements, 192 pruned on the second movement, and a fresh-node IBD. Linux run 06 reports the same 10-block-rate `simpa --test-pruning` panic on a GHOSTDAG control build and attributes it to simpa's parameter clamp. This desk has not built simpa and has not reproduced those figures.

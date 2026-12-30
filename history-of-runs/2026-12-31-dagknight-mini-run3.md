@@ -12,7 +12,7 @@ Same pin `9e266408ab010890f31fb47a17571628010686e4`. Window 2026-12-31 00:17:37�
 
 Sides 90, 80, and 80. Sum 250. Largest side 90, other two 160. Peered by 00:19:38, block count 250, three tips, same sink, loopback, under 5 seconds.
 
-One new block. All three processes: 3 parents, blue score 158, DAA 250, merge-set blues 68, merge-set reds 93. Coloring selected parent blue score 90, blue work 44759340. The other two direct parents are blue score 80, blue work 39786080. 44759340 = 497326 × 90. 39786080 = 497326 × 80. 90 + 68 = 158. Verdict: max work, on all three. The listener re-read matches those integers.
+One new block. The script recorded block count 251 during 00:19:38. The listener UTXO-validated that block at 00:19:38.452. The submit-accept info line is 00:19:39.461. All three processes: 3 parents, blue score 158, DAA 250, merge-set blues 68, merge-set reds 93. Coloring selected parent blue score 90, blue work 44759340. The other two direct parents are blue score 80, blue work 39786080. 44759340 = 497326 × 90. 39786080 = 497326 × 80. 90 + 68 = 158. Verdict: max work, on all three. The listener re-read matches those integers.
 
 At 00:19:38 each log has `m = 94`, `g(m) = 9`, `ell = 47`, sides 3, reference F of 91, horizon 91, winning rank 94. Logged `g(94) = 9` is `floor(sqrt(94))`. The dyadic width whose square reaches 94 is 16. The heal-second m-lines are not the same list on each process.
 

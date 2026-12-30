@@ -167,3 +167,13 @@ After the mine the joiner log, counted from the 23:19:16 banner, has 584 `dk::sp
 Store pass, both processes: 2,579 level-0 rows, up from 2,433. Selected parents equal on all 2,579. Difference count 0. One new blue-set-length-2 row (45, was 44). Max red-set still 144. Free disk 39.43 GB after the mine. Joiner returned to info at the 23:21:45 start banner.
 
 The `dagknight` function ran, including 24 tie-breaks, and the stored selected parents still matched. Highest observed under this setup: that tie-break count during the 146-block mine.
+
+## Run 8, fresh datadir, initial block download
+
+Public copy: [run 8](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run8-ibd.md). One host. The usual joiner was stopped at 23:23:00 +01:00. A fresh process dialed only the listener. Peer lines 23:23:04.368 and 23:23:04.369. IBD started 23:23:04.371, completed 23:23:06.067. Difference 1.696 seconds. Not two machines. Not a rate. No publicly-routable line.
+
+The fresh process's one monitor window, ending 23:23:14.367, span 10.00s, counted 2,577 blocks, 2,725 transactions, 2,340 chain-blocks, 1.02 parents, 1.20 mergeset. The 10-second span includes idle time after 23:23:06.067. 2,725 − 2,577 = 148, equal to run 6's 147 above the one-per-block baseline plus run 7's 1.
+
+Stores while the fresh process was up: both 2,579 level-0 rows, selected parents equal on all 2,579, difference 0, same histogram as run 7 (red-set 144 on 3 rows, blue-set 2 on 45, blue-set 50 on 1). The processed count 2,577 is not the row count. Datadir 17,464,932 bytes, deleted at 23:23:46. Free disk 39.40 GB with the copy and 39.48 GB after.
+
+Coloring selected parent equals topology selected parent on the fresh store as well. Highest observed under this setup: 1.696 seconds from IBD started to IBD completed.

@@ -155,3 +155,15 @@ Phase 2, 23:16:21–23:17:06. Listener miner 111/111/0. Joiner miner 136/136/0. 
 Store pass after the stop, both processes: 2,433 level-0 rows, up from 2,186. Selected parents equal on all 2,433. Difference count 0. Max blue-set 50. Max red-set 144. Four new blue-set-length-2 rows (44, was 40). Free disk 39.48 GB at 23:17:08.
 
 Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this setup: those 147 transactions above the one-per-block baseline, inside the same 247 blocks on both processes.
+
+## Run 7, debug restart, then 146 blocks
+
+Public copy: [run 7](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run7-debug.md). One host. Joiner stopped 23:19:12 +01:00 and started at debug 23:19:16 on the same datadir. The log says genesis was already in the consensus database. No publicly-routable line. Before any new block, `dk::sp:` lines were 0 while other debug lines were present.
+
+Mine 23:20:30–23:20:53, one thread each. Listener 77/77/0. Joiner 69/69/0. Sum 146. Each process's windows sum to 146 blocks, 147 transactions, 145 chain-blocks. One window on each process prints parents above 1.00, and that figure equals the mergeset figure.
+
+After the mine the joiner log, counted from the 23:19:16 banner, has 584 `dk::sp:` lines, 146 `Dagknight selected candidate` lines, 150 `Dagknight conflict` lines, and 24 `dk::tiebreak:` lines. The selected-candidate count equals the block count.
+
+Store pass, both processes: 2,579 level-0 rows, up from 2,433. Selected parents equal on all 2,579. Difference count 0. One new blue-set-length-2 row (45, was 44). Max red-set still 144. Free disk 39.43 GB after the mine. Joiner returned to info at the 23:21:45 start banner.
+
+The `dagknight` function ran, including 24 tie-breaks, and the stored selected parents still matched. Highest observed under this setup: that tie-break count during the 146-block mine.

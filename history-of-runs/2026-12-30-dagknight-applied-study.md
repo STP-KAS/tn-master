@@ -143,3 +143,15 @@ Listener processed windows sum to 1,364 blocks and 1,349 chain-blocks. Largest w
 Store pass after the stop, both processes: 2,186 level-0 rows, up from 822. Selected parents equal on all 2,186. Difference count 0. Max blue-set length still 50. Max red-set length still 144. Histogram: 3 rows at blue-set 1 and red-set 144, 40 rows at blue-set 2 and red-set 0, 1 row at blue-set 50. That is 34 new mergeset-size-2 rows. No row whose lengths differ between the stores. Working set: listener 127.1 MB to 193.6 MB, joiner 93.1 MB to 160.5 MB. Free disk 39.59 GB before and 39.53 GB after.
 
 Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this peered one-against-four setup: the 167-block window, and 34 new mergeset-size-2 blocks.
+
+## Run 6, two keys, then inclusion
+
+Public copy: [run 6](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run6-tx.md). One host, two processes, peer up. Not two machines. Not a rate. Distinct keys. Each generator spent only its own outputs.
+
+Phase 1, 23:14:59–23:15:24 +01:00, no miner. Both generators read devnet, block count 2,184, header count 2,184, DAA 2,184, one tip. Each printed 1.1 then 1.0 submits per second. No processed-block line, so inclusion was not measured in this phase.
+
+Phase 2, 23:16:21–23:17:06. Listener miner 111/111/0. Joiner miner 136/136/0. Sum 247. Each process's windows sum to 247 blocks, 394 transactions, and 244 chain-blocks. 394 − 247 = 147 transactions above the one-per-block baseline that run 5 showed for coinbase-only blocks. Parents equal mergeset on every window. No disqualified-block line. The joiner generator printed one "not enough funds" line; its samples stayed near one per second.
+
+Store pass after the stop, both processes: 2,433 level-0 rows, up from 2,186. Selected parents equal on all 2,433. Difference count 0. Max blue-set 50. Max red-set 144. Four new blue-set-length-2 rows (44, was 40). Free disk 39.48 GB at 23:17:08.
+
+Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this setup: those 147 transactions above the one-per-block baseline, inside the same 247 blocks on both processes.

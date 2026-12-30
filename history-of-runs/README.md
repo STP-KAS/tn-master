@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini joiner, Applied DAG Knight, 30 Dec 2026 (Grok Build)
+
+Closed lab on the joiner host. Same pins as the desk study (`2e53dd7` and `9e266408`). The public node was left running. Idle from 23:34:42 +01:00: genesis RPC, one outbound SYN_SENT at 23:52:13, no handshake. Debug mine 23:56:08–23:57:18: two miner threads, 270 blocks, 268 chain-blocks, 1080 `dk::sp`, 12 rank-0 tie-breaks, equal blue work on all 12. Five transport-error dials through 00:05:10 on 31 Dec. Peer list stayed empty. Not two machines. Not an ordering result. Not a rate. [Run report](2026-12-30-dagknight-mini-node-b.md). Study: [Mini run 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-30-run1-solo-debug.md), commit `b6c519c`.
+
 ## Where run reports live
 
 Our runs from 18 Sep to 3 Dec 2026 were first called "storms", so [../history/storms/](../history/storms/README.md) keeps that folder name and the `tn10-storm-…` repo names stay as they are, so links do not break. From now on, `history-of-runs/` is the single folder for all new run reports, and [../docs/](../docs/NEURON.md) is kept for playbooks and reference pages ([LESSONS.md](../docs/LESSONS.md), [NEURON.md](../docs/NEURON.md), [PUBLIC-NODE.md](../docs/PUBLIC-NODE.md) and similar). The 20 Dec 2026 reports already in `docs/` stay there for link stability.

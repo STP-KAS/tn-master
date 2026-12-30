@@ -192,6 +192,18 @@ Store after the eleventh pass: 1,486 level-0 rows on both, selected parents equa
 
 Coloring selected parent equals topology selected parent on all 1,486 rows. Highest observed under this setup: eleven completed lines, the last at traversed 1,100 and pruned 0.
 
+## Run 10, three processes, even split, no mine after reconnect
+
+Public copy: [run 10](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run10-trio.md). One host, three fresh processes. Not two machines. Not the pair from runs 1–8, and not run 9's parameter set. Stock devnet blockrate, DAG Knight activation value 0. The trio did not dial the long-running pair. No publicly-routable line. No error-level line. No panic line. No disqualified line.
+
+Base mine 23:44:54–23:45:17 +01:00, one thread each: listener 72/72, dialer B 67/67, dialer C 72/72, sum 211. Partition at 23:45:19. Peers during the partition: 0. Side mine 23:45:23–23:46:07: listener 134/134, dialer B 131/131, dialer C 133/133, sum 398. Submitted across both phases: 609.
+
+The listener was not restarted. Its windows sum to 609 blocks, 609 transactions, and 477 chain-blocks. The reconnect window ending 23:46:13 counted 274 bodies, 10 chain-blocks, and 1.00 parents. The next window counted 0 bodies and 133 chain-blocks. Dialer windows are incomplete because those processes restarted twice. Their window sums are 571 and 564 blocks. Do not add those sums to 609.
+
+Store read at 23:46:27, all three databases: 611 level-0 rows, selected parents equal on all 611, difference 0, five rows with blue-set length 2, max red-set 0. Submitted 609 against 611 rows. The same two-row gap appeared on run 9. Miners were already stopped, so this run did not mine a block after the sides reconnected. The listener recorded two peer connection resets at 23:46:27.657. The dialers were not running at 23:49:11. No panic line.
+
+Coloring selected parent equals topology selected parent on all 611 rows. Highest observed under this setup: that store, with max red-set 0.
+
 ## Other host, already in the study repo
 
 Study commit `eabb459` landed before this desk's run 9 page. It adds Linux pages this desk did not produce. Linux run 02 reports a tie-break at rank 42 that selected the tip with blue score 62 rather than the tip with blue score 72. That page does not report a level-0 store comparison. This desk has not reproduced that split. Linux run 03 reports `simpa --test-pruning` exit 0 at 1 block per second, and a panic `InsufficientDaaWindowSize` at 10 blocks per second. Not this desk's measurement.

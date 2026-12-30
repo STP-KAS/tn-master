@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini boundary loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes, 00:21:58–00:23:00 +01:00. Sides 40, 35, and 35, sum 110. One merge block, blue score 111, red list 0, blue list 71. Coloring selected parent is the max-work parent, blue score 40, blue work 19893040. Search log at 00:22:57: `m = 39`, `g = 6`, `ell = 19`, sides 3, winning rank 40, witness score 1 on the winning side. The shorter three-way split on this host stored a lower-work parent. The longer one stored 93 reds and the max-work parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run4.md). Study: [Mini run 4](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run4-boundary.md).
+
 ## Mini longer loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Three loopback processes, 00:17:37–00:19:41 +01:00. Sides 90, 80, and 80, sum 250. One merge block, blue score 158, red list 93, blue list 68. Coloring selected parent is the max-work parent, blue score 90, blue work 44759340. Search log at 00:19:38: `m = 94`, `g = 9`, `ell = 47`, sides 3, on all three processes. The shorter three-way split on this host stored a lower-work parent and no reds. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run3.md). Study: [Mini run 3](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run3-longer-split.md).

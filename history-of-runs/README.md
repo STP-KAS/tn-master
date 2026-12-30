@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini longer loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes, 00:17:37–00:19:41 +01:00. Sides 90, 80, and 80, sum 250. One merge block, blue score 158, red list 93, blue list 68. Coloring selected parent is the max-work parent, blue score 90, blue work 44759340. Search log at 00:19:38: `m = 94`, `g = 9`, `ell = 47`, sides 3, on all three processes. The shorter three-way split on this host stored a lower-work parent and no reds. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run3.md). Study: [Mini run 3](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run3-longer-split.md).
+
 ## Mini loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Three loopback processes on the joiner host, 00:13:14–00:13:42 +01:00. The solo joiner and the public node stayed up. Sides 13, 11, and 11, sum 35. One merge block, blue score 36. Coloring selected parent blue work 5470586 against a direct parent at 6465238. Same verdict on all three processes. Red list length 0. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run2.md). Study: [Mini run 2](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run2-loopback-split.md).

@@ -131,3 +131,15 @@ Merge mine on the listener, 23:01:53–23:02:04: 35/35/0. Listener windows 17 (1
 Store pass 23:02:16, both processes: 822 level-0 rows, up from 787. Selected parents equal on all 822. Difference count 0. Max blue-set length 50. Max red-set length 144. No row whose lengths differ between the stores. Histogram: 3 rows at blue-set 1 and red-set 144, 6 rows at blue-set 2 and red-set 0, 1 row at blue-set 50. The red-set length equals the 144 blocks the joiner submitted. Free disk 39.64 GB at 23:02:16.
 
 Coloring selected parent still equals topology selected parent on every level-0 row, including the three rows with a red-set of 144. Highest observed under this setup: that red-set length.
+
+## Run 5, peered weave, one thread against four
+
+Public copy: [run 5](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run5-skew.md). One host, two processes, peer already up. Not two machines. Not a rate. Distinct lab keys. No user transaction.
+
+Listener miner, one thread, 23:09:34–23:11:09 +01:00: 265/265/0. Joiner miner, four threads, same clock: 1,099/1,099/0. Sum 1,364. Miner-printed hashrate samples: 1.34–1.40 Mhash/s on the one thread, 5.42–5.55 Mhash/s on the four.
+
+Listener processed windows sum to 1,364 blocks and 1,349 chain-blocks. Largest window: 167 blocks in 10.01s ending 23:10:28.845. A 6-block tail ends 23:11:18.888. Joiner windows sum to 1,364 blocks and 1,347 chain-blocks. Largest joiner window: 160 blocks in 10.01s ending 23:10:21.786. On every window of both logs, the parents figure equals the mergeset figure, and the transaction count equals the block count. No disqualified-block line in the window.
+
+Store pass after the stop, both processes: 2,186 level-0 rows, up from 822. Selected parents equal on all 2,186. Difference count 0. Max blue-set length still 50. Max red-set length still 144. Histogram: 3 rows at blue-set 1 and red-set 144, 40 rows at blue-set 2 and red-set 0, 1 row at blue-set 50. That is 34 new mergeset-size-2 rows. No row whose lengths differ between the stores. Working set: listener 127.1 MB to 193.6 MB, joiner 93.1 MB to 160.5 MB. Free disk 39.59 GB before and 39.53 GB after.
+
+Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this peered one-against-four setup: the 167-block window, and 34 new mergeset-size-2 blocks.

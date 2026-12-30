@@ -103,3 +103,15 @@ Merge mine on the listener, peer connected, 1 thread, 22:53:49–22:53:58: miner
 Store pass after the mine, both processes: 269 rows, 269 selected parents equal, 0 different. One row with blue-set length above 1. Max blue-set length 50 in the coloring store and 50 in the topology store. Max red-set length 0. No row whose lengths differ between the two stores. 269 - 246 = 23.
 
 Coloring selected parent equals topology selected parent on every level-0 row read, including the merge block. Highest observed under this setup: that one block, 2 parents, mergeset size 50, both processes. Free disk 39.71 GB at 22:54:51 +01:00.
+
+## Run 3, both processes mining while peered
+
+Public copy: [run 3](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-30-run3-weave.md). Same two processes, peer still up. One host. Not two machines. Not a rate.
+
+Two miners, one thread each, different lab keys, 22:56:52–22:57:17 +01:00. Listener miner 72/72/0. Joiner miner 87/87/0. Sum 159.
+
+Listener processed windows: 39, 57, and 63 blocks (chain-blocks 39, 57, 62), parents 1.00, 1.02, 1.03, mergeset the same three figures. Sum 159. Joiner: 36, 57, and 66 blocks (chain-blocks 36, 57, 65), parents 1.00, 1.02, 1.03. Sum 159. The tables are not added; each process counts relayed blocks too. Chain-blocks sum to 158 on each process.
+
+Store pass at 22:57:29: both processes 428 level-0 rows, up from 269. Selected parents equal on all 428. Difference count 0. Rows with blue-set length above 1: 4, was 1. Max blue-set length still 50. Max red-set length 0. No row whose lengths differ between the stores. Histogram: 3 rows at blue-set 2 and red-set 0, and the run 2 row at blue-set 50. Working set: listener 77.9 MB to 87.9 MB, joiner 64.2 MB to 76.0 MB. Free disk 39.69 GB at 22:57:29.
+
+Coloring selected parent still equals topology selected parent on every level-0 row. Highest observed under this peered one-thread pair: 159 blocks processed by each process, and 3 new mergeset-size-2 blocks.

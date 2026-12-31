@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini trio, largest side 32, equal sink, lower-work parent, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. One host. A fresh datadir. Recorded at 06:52:28 +01:00. Attempt 1 isolated 32, 26, and 26. The healed read had block count 84 on all three processes and the sink flag was true. Virtual-parent blue scores were 26, 26, and 32. One later block was LOWER_WORK, selected-parent blue score 26, max parent blue score 32. Two parents shared that score, and the script recorded the smaller hash. Run 6, shorts 26 and 26 and largest side 31, also stored a lower-work parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-side-32.md). Study: [Mini trio side 32](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-side-32.md).
+
 ## Mini reading, largest side 33 is not one stored parent, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. One host. Recorded at 06:52:20 +01:00. Runs 8 and 9 stored the max-work parent at largest side 33 with one sink. The run recorded at 06:15:25 logged LOWER_WORK against a max parent blue score of 33 after a false sink comparison. That read does not move the equal-sink bracket from runs 6, 8, and 9. A side of length 32 on an equal-sink heal is still unmeasured here. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-side-33-classes.md). Study: [Mini side 33 classes](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-side-33-classes.md).

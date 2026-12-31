@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini method challenge, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Written at 04:20 +01:00. The 149 gap-free lines are repeated log copies of the stored merges, not 149 parents. Largest side 32 is unmeasured because stop-on-target mining overshot the aims around it. The 31 and 33 points are different lighter sides, and run 9's work gap is four units of 497326 against run 8's two. Winning rank is not the search return on the 27 lines already counted. A voting-deficit line is not an acceptance. Mini has not run the fresh-peer relay, so the four-row gap stays a desk measurement. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-method-challenge.md). Study: [Mini method challenge](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/audits/mini-method-challenge.md).
+
 ## Mini rank span, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 04:16:09 +01:00. Every gap-free tie-break in Mini runs 2 through 9 numbers 149. Every logged side rank is `m` or `m + 1`. 83 stanzas have every side at `m`. 66 have a side at `m + 1`. Those groups are not the scan classes. The cross is 15, 68, 51, and 15. The next winning-rank line is `m + 1` on 27 stanzas, the same counts already logged one above the returned rank, and it stays `m` on the other 39. An independent read at 04:17:36 agreed with the 149, the 83 and 66, and that cross. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-rank-span.md). Study: [Mini rank span](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-span.md).

@@ -6,7 +6,7 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 ## Mini logged g(m), Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 03:40:02 +01:00. Every `m =` line in Mini runs 2 through 9 numbers 180, including incomplete lines. Logged `g` is the integer square root on all 180. 111 are smaller by 1 than the smallest integer whose square is at least `m`. Logged `ell` matches on all 180. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-g-of-m.md). Study: [Mini logged g(m)](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-g-of-m.md).
+Closed lab. No new mine. Counted at 03:40:02 +01:00. Every `m =` line in Mini runs 2 through 9 numbers 180, including incomplete lines. Logged `g` is the integer square root on all 180. 111 are smaller by 1 than the smallest integer whose square is at least `m`. Logged `ell` matches on all 180. An independent read at 03:44:06 agreed with that count. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-g-of-m.md). Study: [Mini logged g(m)](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-g-of-m.md).
 
 ## Desk run 33, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
@@ -14,7 +14,7 @@ Closed lab. A new copy of the 41-row listener. One miner logged 231 submitted bl
 
 ## Mini scan classes, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 03:35:13 +01:00. 149 gap-free tie-breaks in Mini runs 2 through 9. 66 stop at `ell + 2` with every score at the horizon. 83 scan the whole horizon and have a score below it. No other shape. The three negative scores are outside that set. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-scan-classes.md). Study: [Mini scan classes](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-scan-classes.md).
+Closed lab. No new mine. Counted at 03:35:13 +01:00. 149 gap-free tie-breaks in Mini runs 2 through 9. 66 stop at `ell + 2` with every score at the horizon. 83 scan the whole horizon and have a score below it. No other shape. The three negative scores are outside that set. An independent read at 03:43:19 agreed with those class counts. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-scan-classes.md). Study: [Mini scan classes](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-scan-classes.md).
 
 ## Desk run 32, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

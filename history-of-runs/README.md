@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading, equal shorts at largest side 33, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 07:21:31 +01:00. Four equal-sink heals, one at each equal short length, largest side 33. Shorts 26 and 27 stored a lower-work parent. Shorts 28 and 29 stored the max-work parent. This page does not say the short length caused the class. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-equal-shorts-bracket.md). Study: [Equal shorts at largest side 33](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-equal-shorts-bracket.md).
+
 ## Mini reading of desk run 60, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. Read at 07:20:18 +01:00. Both stores connected, then the listener mined with 4 threads and the dialer mined with 1 thread. Both had 301 coloring rows before launch and 322 after. The miner stops recorded 10 and 11 submitted blocks. Each summary logged 21 blocks. Neither log had an IBD-started line. 10 + 11 = 21 and 301 + 21 = 322. This page does not say those sums are the blocks or the rows. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run60.md). Study: [Mini desk run 60](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run60.md).

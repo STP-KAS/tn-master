@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini winning-rank steps, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 05:44:34 +01:00. On each of the 24 files the winning-rank histogram matches the returned ranks with a step of at most one. 27 steps are one above. Seventeen files need none. Not a pairing. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank-steps.md). Study: [Mini winning-rank steps](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank-steps.md).
+
 ## Mini winning-rank lines, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 05:37:31 +01:00. 378 lines log a winning rank. On each of the 24 files that count equals the found-upper lines. 180 lines log `m =`. For sixteen integers the `m =` count equals the returned-rank count. Winning ranks 27 and 40 are in neither list. These counts are not a pairing. An independent read, written up at 05:42:16, agreed with 378, both histograms, the per-file match, and the 24 pairs. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank-lines.md). Study: [Mini winning-rank lines](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank-lines.md).

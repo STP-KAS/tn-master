@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 61, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The existing listener restarted. A new empty peer dialed it. No miner was started. A new directory was created for that peer. The listener had 322 coloring rows at 07:21:42.393 +01:00, before its process launched. The pre-dial walk tip at 07:21:45.447 was coloring blue score 320. The empty peer launched at 07:21:45.946. IBD started at 07:21:47.540. The completion line at 07:21:47.684 shares its millisecond with the line that says 320 blocks (100%). The Accepted count was 0. The Orphaned count was 0. The Unorphaned count was 0. The 10-second summary logged 320 blocks and 293 UTXO-validated blocks. At 07:22:01.194 the listener had 322 coloring rows. At 07:22:01.198 the fresh store had 322 coloring rows. At 07:22:01.229 the compare reported 0 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run61.md). Study: [run 61](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run61-tip320-empty-peer.md).
+
 ## Mini reading, equal shorts at largest side 33, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. Read at 07:21:31 +01:00. Four equal-sink heals, one at each equal short length, largest side 33. Shorts 26 and 27 stored a lower-work parent. Shorts 28 and 29 stored the max-work parent. This page does not say the short length caused the class. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-equal-shorts-bracket.md). Study: [Equal shorts at largest side 33](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-equal-shorts-bracket.md).

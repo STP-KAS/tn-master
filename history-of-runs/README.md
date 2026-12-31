@@ -6,7 +6,7 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 ## Mini winning-rank lines, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 05:37:31 +01:00. 378 lines log a winning rank. On each of the 24 files that count equals the found-upper lines. 180 lines log `m =`. For sixteen integers the `m =` count equals the returned-rank count. Winning ranks 27 and 40 are in neither list. These counts are not a pairing. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank-lines.md). Study: [Mini winning-rank lines](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank-lines.md).
+Closed lab. No new mine. Counted at 05:37:31 +01:00. 378 lines log a winning rank. On each of the 24 files that count equals the found-upper lines. 180 lines log `m =`. For sixteen integers the `m =` count equals the returned-rank count. Winning ranks 27 and 40 are in neither list. These counts are not a pairing. An independent read, written up at 05:42:16, agreed with 378, both histograms, the per-file match, and the 24 pairs. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank-lines.md). Study: [Mini winning-rank lines](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank-lines.md).
 
 ## Desk run 51, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

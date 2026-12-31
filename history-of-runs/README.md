@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 21, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The original listener restarted by run 20 at 02:33:33 +01:00. Not the deleted copy. No new mine. One empty datadir dialed it at 02:35:38. At 02:35:40.701 the peer accepted 3, orphaned 36, and unorphaned 32. Processed window 35 blocks, 11 UTXO-validated. Compare at 02:35:51: source 41 level-0 rows, fresh 37, 0 selected-parent differences, max blue-set 1. The four absent rows match run 19. No IBD line. Not a rate. Run 20's unorphan 36 was the other attempt. [Run report](2026-12-31-dagknight-desk-run21.md). Study: [run 21](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run21-restarted-listener.md).
+
 ## Desk run 20, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Same chain as run 15. The listener was stopped at 02:33:32.819 +01:00, copied, and was back at 02:33:35 with 41 level-0 rows and 2 selected-parent differences. One empty datadir dialed the copy. At 02:33:38.610 it accepted 3, orphaned 36, and unorphaned 36. A compare at 02:33:50 was 41 and 41. One later block was stored by both sides: 42 and 42, fresh side still 2 selected-parent differences, max coloring blue-set 25. The original listener stayed at 41 and 2. No IBD line. Not a rate. Runs 17 through 19 unorphaned 32 on their attempts. [Run report](2026-12-31-dagknight-desk-run20.md). Study: [run 20](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run20-unorphan-36.md).

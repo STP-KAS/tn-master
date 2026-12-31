@@ -10,7 +10,7 @@ Closed lab. A new copy of the 41-row listener. The mark's first line records the
 
 ## Mini returned ranks, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 05:25:37 +01:00. 378 searches parse from the rank-search lines. 210 return 0, 18 return 1, and 3 return 4. The other 147 return 9 or higher, and each leaves 5 unprobed. These logs do not return 8. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-returned-ranks.md). Study: [Mini returned ranks](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-returned-ranks.md).
+Closed lab. No new mine. Counted at 05:25:37 +01:00. Re-measured at 05:30:43. 378 searches parse from the rank-search lines. 210 return 0, 18 return 1, and 3 return 4. The other 147 return 9 or higher and leave 3873 unprobed pairs. Within one returned rank the unprobed set is the same on every search. The 05:25 sentence that said each left 5 unprobed was wrong. These logs do not return 8. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-returned-ranks.md). Study: [Mini returned ranks](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-returned-ranks.md).
 
 ## Desk run 49, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

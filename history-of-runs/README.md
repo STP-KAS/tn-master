@@ -10,7 +10,7 @@ Closed lab. Three loopback processes, 01:49:23–01:50:19 +01:00. Targets 32, 29
 
 ## Mini side-33 loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. Three loopback processes, 01:37:05–01:37:54 +01:00. Targets 33, 30, and 30. Dialer C stopped at 31. Sum 94. One merge block, blue score 95, red list 0, blue list 62. Coloring selected parent blue score 33. Search `m = 34`, sides 3, scores 34, 34, and 1, winning rank 34. Tip count went from 3 to 1. Lower-work at largest side 31, max-work at largest side 33. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run8.md). Study: [Mini run 8](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run8-side-33.md).
+Closed lab. Three loopback processes, 01:37:05–01:37:54 +01:00. Targets 33, 30, and 30. Dialer C stopped at 31. Sum 94. One merge block, blue score 95, red list 0, blue list 62. Coloring selected parent blue score 33, blue work 16411758, against parents at 15417106 and 14919780. Three earlier two-parent blocks at blue scores 9, 12, and 13 have equal parent blue work. Search `m = 34`, sides 3, scores 34, 34, and 1, winning rank 34. Tip count went from 3 to 1. Lower-work at largest side 31, max-work at largest side 33. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run8.md). Study: [Mini run 8](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run8-side-33.md).
 
 ## Mini tie-break side identity, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

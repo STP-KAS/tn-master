@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 28, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Read-only open of the same 41-row store. No new process. At 03:05:14.188 +01:00 the store had exactly two coloring-blue-score-36 rows. At 03:05:38.627 it had 2 selected-parent differences, both on that pair. The one blue-score-2 search in each of runs 20, 22, and 24 names those two rows. The winner on all three is the row on the 16-row coloring selected-parent walk, witness score 1. The other row has witness score 2 and is off that walk. Not a cause. Not a rate. [Run report](2026-12-31-dagknight-desk-run28.md). Study: [run 28](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run28-score36-sides.md).
+
 ## Desk run 27, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Re-read of the empty-peer log from runs 20 and 22 through 26. No new process. The log has 237 `dk::tiebreak` lines, all inside the six connection-to-unorphan windows. Counts 72, 18, 18, 57, 54, and 18. Every window logged `m = 11` with blue score 14. The `m = 0` search with blue score 2 and horizon 2 appears once on each unorphan-36 window and on no unorphan-32 window. On those three searches the winner is the side with witness score 1. The line count does not separate the two results. Not a rate. [Run report](2026-12-31-dagknight-desk-run27.md). Study: [run 27](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run27-tiebreak-windows.md).

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 68, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 08:44:29 +01:00. The existing 333-row store was mined with 1 thread. No dialer was started. The pre-mine walk tip was coloring blue score 331. The stop recorded 8 submitted blocks. The Accepted count was 1, and that count is a count of lines. The listener then had 341 coloring rows, and the walk tip was 339. A second store, whose process was not started, still had 333. The compare reported 8 rows only on the listener, at coloring blue scores 332 through 339, on the coloring selected-parent walk. This reading does not say the 8 submitted blocks are a row difference. This host did not repeat the mine. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run68.md). Study: [Mini desk run 68](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run68.md).
+
 ## Desk run 68, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The existing 333-row store was mined. No dialer was started. No new directory was created. The listener had 333 coloring rows at 08:40:26.774 +01:00. The pre-mine walk tip at 08:40:30.045 was 331. The stop at 08:40:31.827 recorded 8 submitted blocks. The Accepted count was 1. The mark has no 10-second summary line. At 08:40:34.401 the listener had 341 coloring rows. The walk tip at 08:40:34.422 was 339. At 08:40:34.525 the listener had 341 coloring rows. At 08:40:34.530 the second store had 333 coloring rows. At 08:40:34.563 the compare reported 8 rows only on the listener. A third store read 357 coloring rows at 08:40:42.684. Not a rate. [Run report](2026-12-31-dagknight-desk-run68.md). Study: [run 68](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run68-tip331-mine-333.md).

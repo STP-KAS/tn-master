@@ -6,7 +6,7 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 ## Desk run 27, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. Re-read of the empty-peer log from runs 20 and 22 through 26. No new process. The log has 237 `dk::tiebreak` lines, all inside the six connection-to-unorphan windows. Counts 72, 18, 18, 57, 54, and 18. Every window logged `m = 11` with blue score 14. The `m = 0` search with blue score 2 and horizon 2 appears once on each unorphan-36 window and on no unorphan-32 window. The line count does not separate the two results. Not a rate. [Run report](2026-12-31-dagknight-desk-run27.md). Study: [run 27](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run27-tiebreak-windows.md).
+Closed lab. Re-read of the empty-peer log from runs 20 and 22 through 26. No new process. The log has 237 `dk::tiebreak` lines, all inside the six connection-to-unorphan windows. Counts 72, 18, 18, 57, 54, and 18. Every window logged `m = 11` with blue score 14. The `m = 0` search with blue score 2 and horizon 2 appears once on each unorphan-36 window and on no unorphan-32 window. On those three searches the winner is the side with witness score 1. The line count does not separate the two results. Not a rate. [Run report](2026-12-31-dagknight-desk-run27.md). Study: [run 27](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run27-tiebreak-windows.md).
 
 ## Desk run 26, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

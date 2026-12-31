@@ -16,4 +16,4 @@ Every window logged the search `m = 11`, `g(m) = 3`, `ell = 5`, `sides = 2`, wit
 
 The `m = 0` search with blue score 2 and horizon 2 appears once on each attempt that unorphaned 36, and it appears on none of the attempts that unorphaned 32. Run 25 unorphaned 32 and logged three `m = 0` searches with blue score 4 and horizon 4. Runs 23 and 26 logged no `m = 0` search.
 
-The line count does not separate the two unorphan results. Witness score -1 appears only in runs 20 and 24. Run 22 unorphaned 36 with none. This page does not say the blue-score-2 search caused the unorphan count.
+The line count does not separate the two unorphan results. On each blue-score-2 search both sides are rank 0, the witness scores are 1 and 2, and the winner is the side with score 1. Witness score -1 appears only in runs 20 and 24. Run 22 unorphaned 36 with none. This page does not say the blue-score-2 search caused the unorphan count.

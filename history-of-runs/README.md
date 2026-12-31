@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 32, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. A new copy of the 41-row listener. One miner logged 285 submitted blocks and was stopped at 03:32:40.015 +01:00. At 03:33:17.693 the copy had 327 rows and a coloring selected-parent walk tip at blue score 325. An empty peer logged IBD started at 03:33:21.318 and completed at 03:33:21.503, 185 ms, 325 headers and 325 blocks. The 10-second summary logged 325 blocks and 306 UTXO-validated blocks. At 03:33:35 both stores had 327 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:33:51.312 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run32.md). Study: [run 32](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run32-past-span.md).
+
 ## Mini score 1, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Written at 03:31:00 +01:00. On this pin score 1 is the second-to-last scanned position. Every complete max-m stanza on runs 3, 4, 7, 8, and 9 scanned the whole reference and has one score of 1, so the last scanned block did not witness for that side. The lower-work merges stop earlier and have no score of 1. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-score-one.md). Study: [Mini score 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-score-one.md).

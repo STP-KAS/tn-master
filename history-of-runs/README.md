@@ -698,3 +698,4 @@ Counters differ between periods; read [../METRICS.md](../METRICS.md) before comp
 - [2026-12-31 — Applied DAG Knight Study: Linux Stage 7 (Runs 20–21 & Refreshed SUMMARY.md)](2026-12-31-dagknight-linux-stage7.md)
 - [2026-12-31 — Applied DAG Knight Study: Linux Stage 8 (Run 20 audit, Run 22)](2026-12-31-dagknight-linux-stage8.md)
 - [2026-12-31 — Applied DAG Knight Study: Linux Stage 9 (Run 24 tip-storm investigation)](2026-12-31-dagknight-linux-stage9.md)
+- [2026-12-31 — Applied DAG Knight Study: Linux Stage 10 (Run 25)](2026-12-31-dagknight-linux-stage10.md)

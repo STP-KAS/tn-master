@@ -6,7 +6,7 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 ## Mini midpoint, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 05:07:53 and 05:08:11 +01:00. 393 lines log a midpoint success. On every line the logged k equals low plus the floor of half the gap. None differ. 378 lines start a doubling search at k = 0, and 378 log an upper-bound success. 1350 lines log a doubling probe at any k. These counts are not the 357 well-formed stretches. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-midpoint.md). Study: [Mini midpoint](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-midpoint.md).
+Closed lab. No new mine. Counted at 05:07:53 and 05:08:11 +01:00. 393 lines log a midpoint success. On every line the logged k equals low plus the floor of half the gap. None differ. 378 lines start a doubling search at k = 0, and 378 log an upper-bound success. 1350 lines log a doubling probe at any k. An independent read at 05:09:07 agreed. These counts are not the 357 well-formed stretches. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-midpoint.md). Study: [Mini midpoint](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-midpoint.md).
 
 ## Mini reading of desk runs 39–46, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

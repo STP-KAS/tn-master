@@ -12,6 +12,6 @@ Pin `9e266408ab010890f31fb47a17571628010686e4`.
 
 On this pin the probe after a doubling upper bound is `low + floor((hi - low) / 2)`. 393 lines log that success with k, low, and hi. On every line the logged k equals that value. None differ.
 
-378 lines log `Finding upper bound k = 0`. 378 lines log `Found a valid result at upper bound`. The counts match. Lines that log `Finding upper bound k = ` at any k number 1350. The rank-search page's 357 well-formed stretches are a different cut of the same logs.
+378 lines log `Finding upper bound k = 0`. 378 lines log `Found a valid result at upper bound`. The counts match. Lines that log `Finding upper bound k = ` at any k number 1350. The rank-search page's 357 well-formed stretches are a different cut of the same logs. An independent read at 05:09:07 agreed with 393, 0 failures, 378, 378, and 1350.
 
 A side of length 32 remains unmeasured. Free physical memory at 05:07:44 was 1151 MB.

@@ -14,7 +14,7 @@ Closed lab. A new copy of the 41-row listener. One miner logged 216 submitted bl
 
 ## Mini rank search, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 03:47:04 +01:00. 357 probe stretches in Mini runs 2 through 9 match the rank-search ladder. 166 are followed by an `m =` line equal to the returned rank. 191 have no `m =` line. 14 `m =` lines are outside that pairing. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-rank-search.md). Study: [Mini rank search](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-search.md).
+Closed lab. No new mine. Counted at 03:47:04 +01:00. 357 probe stretches in Mini runs 2 through 9 match the rank-search ladder. 166 are followed by an `m =` line equal to the returned rank. 191 have no `m =` line. 14 `m =` lines are outside that pairing. An independent read at 03:59:26 agreed with those counts. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-rank-search.md). Study: [Mini rank search](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-search.md).
 
 ## Desk run 34, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 65, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 08:19:33 +01:00. The existing 333-row store restarted as the listener. A new empty peer dialed it. No miner was started. A new directory was created for that peer. The pre-dial walk tip was coloring blue score 331. The peer log had an IBD-started line and a successful-completion line on the same millisecond as the line that says 331 blocks (100%). That completion is 134 ms after the IBD-started line. The Accepted count was 0. The compare reported 333 coloring rows on the listener and 333 on the new peer, with 0 rows only on the listener. A later read had the same two counts. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run65.md). Study: [Mini desk run 65](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run65.md).
+
 ## Desk run 65, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The existing 333-row store restarted as the listener. A new empty peer dialed it. No miner was started. A new directory was created for that peer. The listener had 333 coloring rows at 08:09:51.488 +01:00. The pre-dial walk tip at 08:09:54.518 was 331. The empty peer launched at 08:09:55.204. Connected at 08:09:56.871. IBD started at 08:09:56.875. The completion line at 08:09:57.009 shares its millisecond with the line that says 331 blocks (100%). That completion is 134 ms after the IBD-started line. The line at 08:09:56.986 says 99 blocks (29%). The Accepted count was 0. At 08:10:10.410 the listener had 333 coloring rows. At 08:10:10.415 the new peer had 333 coloring rows. At 08:10:10.436 the compare reported 0 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run65.md). Study: [run 65](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run65-tip331-empty-peer-of-333.md).

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk disk headroom, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Ops reported free space of 3.4 GB at 04:23 +01:00 while 21 private devnet processes were running. This page does not remeasure that figure. Those processes were stopped. No datadir was deleted. A check at 04:25:31 +01:00 read 36.04 GB free. From this note on, this host keeps at most four private devnet processes at once, including the listener the other machine peers with. The listener was started again at 04:28:47 +01:00. Not a rate. [Run report](2026-12-31-dagknight-desk-disk.md). Study: [disk and process count](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-disk-and-process-count.md).
+
 ## Mini one score of 1, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 04:25:10 +01:00. Of the 149 gap-free tie-breaks, 83 scan the whole horizon. Each has exactly one score of 1, and the winner index is that side. 23 of them were not in the earlier score-1 list: run 3 at `m = 90` (3), run 6 at `m = 0` (4), run 7 at `m = 0` (7), and run 7 at `m = 1` (9). The other 66 are the stop class. No gap-free winner has a score above the minimum. An independent read at 04:31:19 agreed with that count. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-one-score.md). Study: [Mini one score of 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-one-score.md).

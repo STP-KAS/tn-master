@@ -603,3 +603,4 @@ Full detail: [consolidated field report, Sections 1–21](../docs/2026-12-20-tn1
 
 Counters differ between periods; read [../METRICS.md](../METRICS.md) before comparing numbers.
 - [2026-12-31 — Applied DAG Knight Study: Linux Stage 6 (Runs 17–19, Method Challenge & SUMMARY.md)](2026-12-31-dagknight-linux-stage6-summary.md)
+- [2026-12-31 — Applied DAG Knight Study: Linux Stage 7 (Runs 20–21 & Refreshed SUMMARY.md)](2026-12-31-dagknight-linux-stage7.md)

@@ -6,7 +6,7 @@ One index for every TN10 run we logged, newest first. Older pages stay where the
 
 ## Mini voting deficit, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 04:08:51 +01:00. Every voting-deficit line in Mini runs 2 through 9 numbers 6102. Every logged work is 497326. Every deficit is that work times the integer square root of `k`. None differ. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-voting-deficit.md). Study: [Mini voting deficit](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-voting-deficit.md).
+Closed lab. No new mine. Counted at 04:08:51 +01:00. Every voting-deficit line in Mini runs 2 through 9 numbers 6102. Every logged work is 497326. Every deficit is that work times the integer square root of `k`. None differ. 1002 lines have `k = 0` and a deficit of 0. An independent read at 04:11:46 agreed with that count. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-voting-deficit.md). Study: [Mini voting deficit](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-voting-deficit.md).
 
 ## Desk run 38, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

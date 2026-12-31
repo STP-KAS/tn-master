@@ -17,3 +17,7 @@ On the max-work merges every complete stanza scanned the whole reference, and ex
 Run 5 also has 6 complete `m = 16` stanzas. Three scanned 22 of F 22 with scores 1 and 22. Three scanned 10 of F 19 with scores 19 and 19. `ell + 2` is 10. Those six are not the stored merge search.
 
 Three witness scores below 0, all the run 4 `m = 1` lines already logged. No other negative score in these logs. The stored parents are unchanged. Largest side 31 stored a lower-work parent. Largest side 33 stored the max-work parent. A side of length 32 remains unmeasured.
+
+On these eight searches F is one more than the longest isolated side already logged: 14, 22, 32, 34, 34, 37, 41, and 91 against 13, 21, 31, 33, 33, 36, 40, and 90. That includes the three lower-work runs, where that longest side is outside the tie-break.
+
+An independent read finished at 03:31:12 and agreed with the stanza totals, the scan lengths, the run 6 second split, the three negative scores, and those two pin formulas.

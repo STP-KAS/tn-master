@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 70, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 09:07:58 +01:00. The existing 333-row store was mined with 1 thread. No dialer was started. The pre-mine walk tip was coloring blue score 331. The stop recorded 12 submitted blocks. The Accepted count was 2, and that count is a count of lines. The listener then had 345 coloring rows, and the walk tip was 343. A second store, whose process was not started, had 365. The compare reported 12 rows only on the listener and 32 rows only on that second store. This reading does not say the 12 submitted blocks are a row difference. This host did not repeat the mine. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run70.md). Study: [Mini desk run 70](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run70.md).
+
 ## Desk run 70, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The existing 333-row store was mined. No dialer was started. No new directory was created. The listener had 333 coloring rows at 09:04:23.015 +01:00. The pre-mine walk tip at 09:04:26.203 was 331. The stop at 09:04:29.259 recorded 12 submitted blocks. The Accepted count was 2. The mark has no 10-second summary line. At 09:04:31.842 the listener had 345 coloring rows. The walk tip at 09:04:31.863 was 343. At 09:04:31.958 the listener had 345 coloring rows. At 09:04:31.964 the second store had 365 coloring rows. At 09:04:31.994 the compare reported 12 rows only on the listener. At 09:04:31.999 it reported 32 rows only on the second store. A third store read 365 coloring rows at 09:04:40.298. Not a rate. [Run report](2026-12-31-dagknight-desk-run70.md). Study: [run 70](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run70-tip331-mine-held-333.md).

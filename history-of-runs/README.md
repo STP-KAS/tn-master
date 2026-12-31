@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini side-33 loopback split, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Three loopback processes, 01:37:05–01:37:54 +01:00. Targets 33, 30, and 30. Dialer C stopped at 31. Sum 94. One merge block, blue score 95, red list 0, blue list 62. Coloring selected parent blue score 33. Search `m = 34`, sides 3, scores 34, 34, and 1, winning rank 34. Tip count went from 3 to 1. Lower-work at largest side 31, max-work at largest side 33. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run8.md). Study: [Mini run 8](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run8-side-33.md).
+
 ## Mini tie-break side identity, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Re-read at 01:29 +01:00 of Mini runs 2 through 7. On the count-exact runs, largest side 13 and 21 leave the longest chain out of the tie-break and select a shorter chain's tip. Largest side 40 keeps all three chains and the score-1 side is the longest chain. Runs 6, 7, and 3 match those two shapes, each with one UTXO line missing on one process. The bracket stays between 31 and 36. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-side-identity.md). Study: [Mini side identity](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-side-identity.md).

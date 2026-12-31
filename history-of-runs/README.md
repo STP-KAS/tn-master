@@ -10,7 +10,7 @@ Closed lab. A new copy of the 41-row listener. One miner logged 223 submitted bl
 
 ## Mini winning rank, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. No new mine. Counted at 2026-12-31 04:03:19 +01:00. On the 357 well-formed stretches, 343 have a winning-rank line before the next search. 27 multi-side lines are one above the returned rank. 14 stretches that return 0 have no such line. No attached line is anything else. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank.md). Study: [Mini winning rank](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank.md).
+Closed lab. No new mine. Counted at 2026-12-31 04:03:19 +01:00. On the 357 well-formed stretches, 343 have a winning-rank line before the next search. 27 multi-side lines are one above the returned rank. 14 stretches that return 0 have no such line. No attached line is anything else. An independent read at 04:08:24 agreed with those counts. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winning-rank.md). Study: [Mini winning rank](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winning-rank.md).
 
 ## Desk run 37, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

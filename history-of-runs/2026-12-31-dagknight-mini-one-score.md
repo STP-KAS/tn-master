@@ -13,3 +13,7 @@ Of the 149 gap-free tie-breaks, 83 scan the whole horizon. Each has exactly one 
 An independent read finished at 2026-12-31 04:31:19 +01:00. It agreed with the 83 stanzas, the run and `m` table, the 66 stop-class ties, and that no gap-free winner has a score above the minimum. It was not asked to separate the next split.
 
 On 74 of those 83, every other score equals the horizon. The other nine are run 7 at `m = 1`. Each logs reference F of 3, horizon 3, scanned 3, scores 1, 2, and 3, and the winner at score 1. Two sides were witnessed. The lower score wins. Counted at 2026-12-31 04:32:23 +01:00.
+
+A second independent read finished at 2026-12-31 04:35:18 +01:00. It agreed with the 74 and the nine.
+
+Counted at 2026-12-31 04:36:31 +01:00, twenty of the 83 full-horizon stanzas have a scan length of `ell + 2` because F has only that many blocks. Eleven are at `m = 0`, four in run 6 and seven in run 7, with F of 2, scanned 2, and scores 1 and 2. The other nine are the run 7 `m = 1` stanzas. The remaining 63 scanned more than `ell + 2` blocks. All 66 stop-class stanzas have a horizon longer than the scan.

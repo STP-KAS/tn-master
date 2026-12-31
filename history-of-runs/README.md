@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini rank domain, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 03:28:44 +01:00. On this pin the tie-break keeps sides that qualify at the minimum width `m` and sides that qualify at `m + 1`. Every complete max-m stanza in Mini runs 2 through 9 logs only those ranks. Runs 2, 5, and 6 log two sides. Runs 3, 4, 7, 8, and 9 log three. Run 5 splits into 3 stanzas with both ranks at 19 and 12 with ranks 19 and 20. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-rank-domain.md). Study: [Mini rank domain](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-domain.md).
+
 ## Mini witness-scan window, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Re-read at 03:25:10 +01:00 of Mini runs 2 through 9. On the lower-work merges the witness scan stops at `ell + 2`: run 2 scanned 7 of 14, run 5 scanned 11 of 22, run 6 scanned 16 of 32, and both scores stay at the horizon. On the max-work merges every complete stanza scans the whole reference and exactly one score is 1. Run 7 has 9 complete `m = 36` stanzas and 9 `m = 36` lines that are not complete. Three negative scores, all the run 4 lines already logged. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-scan-window.md). Study: [Mini scan window](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-scan-window.md).

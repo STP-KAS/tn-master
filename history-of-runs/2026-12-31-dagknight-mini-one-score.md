@@ -17,3 +17,5 @@ On 74 of those 83, every other score equals the horizon. The other nine are run 
 A second independent read finished at 2026-12-31 04:35:18 +01:00. It agreed with the 74 and the nine.
 
 Counted at 2026-12-31 04:36:31 +01:00, twenty of the 83 full-horizon stanzas have a scan length of `ell + 2` because F has only that many blocks. Eleven are at `m = 0`, four in run 6 and seven in run 7, with F of 2, scanned 2, and scores 1 and 2. The other nine are the run 7 `m = 1` stanzas. The remaining 63 scanned more than `ell + 2` blocks. All 66 stop-class stanzas have a horizon longer than the scan.
+
+An independent read finished at 2026-12-31 04:39:51 +01:00. It agreed with the 20 short full scans, the 63 longer ones, and the stop-class table.

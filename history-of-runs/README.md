@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 29, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The original 41-row listener was copied and restarted, still 41 rows and 2 differences at 03:15:29.964 +01:00. The copy was mined to 478 rows by 03:15:30.028, still 2 differences, max coloring blue-set 25. An empty peer logged IBD started at 03:15:31.162 and completed at 03:15:31.343, 476 headers and 476 blocks, no error line. At 03:16:19 both stores had 478 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. Not a rate. [Run report](2026-12-31-dagknight-desk-run29.md). Study: [run 29](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run29-ibd-extended.md).
+
 ## Desk run 28, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Read-only open of the same 41-row store. No new process. At 03:05:14.188 +01:00 the store had exactly two coloring-blue-score-36 rows. At 03:05:38.627 it had 2 selected-parent differences, both on that pair. The one blue-score-2 search in each of runs 20, 22, and 24 names those two rows. The winner on all three is the row on the 16-row coloring selected-parent walk, witness score 1. The other row has witness score 2 and is off that walk. Not a cause. Not a rate. [Run report](2026-12-31-dagknight-desk-run28.md). Study: [run 28](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run28-score36-sides.md).

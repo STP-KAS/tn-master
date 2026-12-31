@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 59, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 07:07:30 +01:00. Both stores had 282 coloring rows before launch and 301 after. The miner stops recorded 8 and 11 submitted blocks. Each summary logged 19 blocks. Neither log had an IBD line. 8 + 11 = 19 and 282 + 19 = 301. This page does not say those sums are the blocks or the rows. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run59.md). Study: [Mini desk run 59](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run59.md).
+
 ## Mini trio, largest side 33 with shorts 29, equal sink, max-work parent, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. One host. A fresh datadir. Recorded at 07:02:42 +01:00. Attempt 1 isolated 33, 29, and 29. The healed read had block count 91 on all three processes and the sink flag was true. Virtual-parent blue scores were 29, 29, and 33. One later block was MAX_WORK, selected-parent blue score 33, with 59 blues and 0 reds. The run at 06:58:56 used the same largest side and shorts 26 and 26 and stored a lower-work parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-side-33-shorts-29.md). Study: [Mini trio side 33 shorts 29](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-side-33-shorts-29.md).

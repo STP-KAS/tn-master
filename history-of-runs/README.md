@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 41, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. A new copy of the 41-row listener. The miner-stopped line at 04:33:11.385 +01:00 and the next line at 04:33:11.388 both record 217 submitted blocks and tip 256. At 04:33:22.996 the copy had 258 rows and a coloring selected-parent walk tip at blue score 256. Seven rows were not used as a coloring selected parent. An empty peer launched at 04:33:25.074 logged IBD started to completed in 140 ms, 256 headers and 256 blocks. The 10-second summary logged 256 blocks and 228 UTXO-validated blocks. At 04:33:40 both stores had 258 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 04:34:08.765 and a later read of the fresh store at 04:34:08.851 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run41.md). Study: [run 41](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run41-tip256.md).
+
 ## Desk disk headroom, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Ops reported free space of 3.4 GB at 04:23 +01:00 while 21 private devnet processes were running. This page does not remeasure that figure. Those processes were stopped. No datadir was deleted. A check at 04:25:31 +01:00 read 36.04 GB free. From this note on, this host keeps at most four private devnet processes at once, including the listener the other machine peers with. The listener was started again at 04:28:47 +01:00. Not a rate. [Run report](2026-12-31-dagknight-desk-disk.md). Study: [disk and process count](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-disk-and-process-count.md).

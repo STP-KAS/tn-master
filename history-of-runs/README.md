@@ -52,6 +52,10 @@ Closed lab. Same pin `9e266408`. Three fresh loopback processes, 01:32:49–01:3
 
 Closed lab. Same pin `9e266408`. Three fresh loopback processes, 01:37:28–01:37:55 +01:00. Sides 13, 11, and 11, then 4 blocks. All three stores: 41 level-0 rows, 2 selected-parent differences. Coloring parent blue score 11, work 5470586, against topology parent blue score 13. Coloring work is lower. Red-set 0. Run 14's one-block gap stored 0 differences. Not a rate. [Run report](2026-12-31-dagknight-desk-run15.md). Study: [run 15](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run15-lower-work.md).
 
+## Desk run 16, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same datadirs as run 15. No new blocks. Dialer C reopened 01:40:06 +01:00 and the listener reopened 01:40:31. Each read back 41 level-0 rows and the same 2 lower-work differences (coloring parent work 5470586, blue score 11, topology parent blue score 13). Not a fresh download. Not a rate. [Run report](2026-12-31-dagknight-desk-run16.md). Study: [run 16](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run16-reopen.md).
+
 ## Public TN14 one-hour scale mix, 30 Dec 2026 (Grok Build)
 
 Same already-running public TN14 node, `kaspad 2.3.0-tn14.1`, synced, not restarted. One paced hour, 12:10:30 to 13:10:45. Regular rails: `p2pk` 55,651, `priority_5x` 55,684, `priority_25x` 55,508, `churn` 171, 167,014 submitted, 0 rejected. SilverScript families, each submitted, accepted, and confirmed, 0 rejected: `argent` 6,194, `ksd_swap` 6,176, `tictactoe` 5,075, `ksd_mint` 6,156, `agenc` 680, total 24,281. Counted total 191,295. Mempool samples 0 to 49, ended at 0. Free disk samples 42.23 GB to 50.06 GB. `payload_64k` and the PQ rails were not in this hour. Not a rate. [Run report](2026-12-30-tn14-scale-hour.md).

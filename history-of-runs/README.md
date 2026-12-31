@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 37, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. A new copy of the 41-row listener. One miner logged 213 submitted blocks and was stopped at 03:59:19.197 +01:00. At 03:59:28.551 the copy had 254 rows and a coloring selected-parent walk tip at blue score 252. Six rows were not used as a coloring selected parent. An empty peer launched at 03:59:30.680 logged no IBD line. It logged orphaned 100, then orphaned 100, then at 03:59:33.036 accepted 3, orphaned 49, and unorphaned 249. The 10-second summary logged 252 blocks and 226 UTXO-validated blocks. At 03:59:53 both stores had 254 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 04:00:17.216 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run37.md). Study: [run 37](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run37-tip252.md).
+
 ## Desk run 36, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. A new copy of the 41-row listener. One miner logged 208 submitted blocks and was stopped at 03:55:21.922 +01:00. At 03:55:35.442 the copy had 250 rows and a coloring selected-parent walk tip at blue score 248. An empty peer launched at 03:55:37.577 logged no IBD line. It logged orphaned 100, then orphaned 100, then at 03:55:39.889 accepted 3, orphaned 45, and unorphaned 245. The 10-second summary logged 248 blocks and 222 UTXO-validated blocks. At 03:56:00 both stores had 250 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:56:23.672 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run36.md). Study: [run 36](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run36-tip248.md).

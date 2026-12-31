@@ -1,0 +1,11 @@
+> [tn-master](../README.md) · **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md)
+
+# Mini one score of 1, Applied DAG Knight, 31 Dec 2026
+
+**Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning.
+
+Closed lab. No new mine. Counted at 2026-12-31 04:25:10 +01:00. Not two machines. Not a rate.
+
+Public copy: [Mini one score of 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-one-score.md).
+
+Of the 149 gap-free tie-breaks, 83 scan the whole horizon. Each has exactly one score of 1, and the winner index is that side. 60 of those 83 were already described as having a score of 1. The other 23 are run 3 at `m = 90` (3), run 6 at `m = 0` (4), run 7 at `m = 0` (7), and run 7 at `m = 1` (9). The other 66 are the stop class, with every side at the horizon. No gap-free winner has a score above the minimum. The stored parents are unchanged. A side of length 32 remains unmeasured. Free physical memory at 04:22:57 was 1673 MB.

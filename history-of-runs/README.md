@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 61, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 07:28:26 +01:00. The listener restarted. A new empty peer dialed it. No miner was started. The listener had 322 coloring rows before launch and the walk tip was coloring blue score 320. The 320-block line shares its millisecond with the successful-completion line. Both stores then had 322 coloring rows. This page does not say the 320 processed blocks are the rows. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run61.md). Study: [Mini desk run 61](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run61.md).
+
 ## Mini reading of the selected-parent function, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. Read at 07:27:09 +01:00. On this pin, `dagknight` returns the last remaining parent. `tie_break` picks the lowest witness score, then the smaller chain-ancestor hash. This page does not say that order is the hash flag on the measured blocks. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-selected-parent-function.md). Study: [Selected-parent function](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-selected-parent-function.md).

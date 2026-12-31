@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini witness-scan window, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Re-read at 03:25:10 +01:00 of Mini runs 2 through 9. On the lower-work merges the witness scan stops at `ell + 2`: run 2 scanned 7 of 14, run 5 scanned 11 of 22, run 6 scanned 16 of 32, and both scores stay at the horizon. On the max-work merges every complete stanza scans the whole reference and exactly one score is 1. Run 7 has 9 complete `m = 36` stanzas and 9 `m = 36` lines that are not complete. Three negative scores, all the run 4 lines already logged. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-scan-window.md). Study: [Mini scan window](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-scan-window.md).
+
 ## Desk run 30, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Same copy as run 29. No new mine. At 03:18:43.563 +01:00 the copy still had 478 rows and 2 differences. A second empty peer logged IBD started at 03:18:44.869 and completed at 03:18:45.026, 157 ms. Same logged counts as run 29: 476 headers, 476 blocks, 450 UTXO-validated in the 10-second summary. At 03:19:06 both stores had 478 coloring rows and 0 rows on only one side. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run30.md). Study: [run 30](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run30-ibd-repeat.md).

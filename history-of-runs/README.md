@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini rank search, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 03:47:04 +01:00. 357 probe stretches in Mini runs 2 through 9 match the rank-search ladder. 166 are followed by an `m =` line equal to the returned rank. 191 have no `m =` line. 14 `m =` lines are outside that pairing. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-rank-search.md). Study: [Mini rank search](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-search.md).
+
 ## Desk run 34, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. A new copy of the 41-row listener. One miner logged 195 submitted blocks and was stopped at 03:41:12.521 +01:00. At 03:41:41.873 the copy had 236 rows and a coloring selected-parent walk tip at blue score 234. An empty peer launched at 03:41:44.021 logged no IBD line. It logged orphaned 100, then orphaned 100, then orphaned 31, accepted 3, and unorphaned 231. The 10-second summary logged 234 blocks and 208 UTXO-validated blocks. At 03:42:07 both stores had 236 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:42:20.424 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run34.md). Study: [run 34](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run34-tip234.md).

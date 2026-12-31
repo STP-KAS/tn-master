@@ -13,3 +13,5 @@ On this pin a witness score is `horizon - 1 - position`. Score 1 is the second-t
 Every complete max-m stanza on runs 3, 4, 7, 8, and 9 scanned the whole reference and has exactly one score of 1. On those lines the last scanned block did not witness for the winning side. Run 5 has 3 earlier `m = 16` stanzas with the same score-1 shape, scanned 22 of 22. The lower-work merges stop at `ell + 2` and do not have a score of 1.
 
 This page does not name that block. The stored parents are unchanged. A side of length 32 remains unmeasured.
+
+An independent read finished at 03:34:04 and agreed with those score-1 counts, the three run 5 `m = 16` stanzas, and the pin formulas.

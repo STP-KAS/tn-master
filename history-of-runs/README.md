@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 63, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The existing listener restarted. A new empty peer dialed it. No miner was started. A new directory was created for that peer. The listener had 342 coloring rows at 07:45:15.516 +01:00, before its process launched. The pre-dial walk tip at 07:45:18.591 was coloring blue score 331. The empty peer launched at 07:45:19.140. IBD started at 07:45:20.851. The completion line at 07:45:20.990 shares its millisecond with the line that says 331 blocks (100%). That completion is 139 ms after the IBD-started line. The line at 07:45:20.973 says 99 blocks (29%). The Accepted count was 0. The Orphaned count was 0. The Unorphaned count was 0. The 10-second summary logged 331 blocks and 304 UTXO-validated blocks. At 07:45:34.426 the listener had 342 coloring rows. At 07:45:34.431 the fresh store had 333 coloring rows. At 07:45:34.461 the compare reported 9 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run63.md). Study: [run 63](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run63-tip331-empty-peer.md).
+
 ## Mini reading of desk run 62, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. Read at 07:41:36 +01:00. Each store mined while the other process was down, then the second store dialed the listener. Both had 322 coloring rows and walk tip 320 before launch. The stops recorded 11 and 9 submitted blocks. No IBD-started line. The orphaned lines share one timestamp and say 8 and 10. Both stores then had 342 coloring rows. This page does not say 11 + 9 is the row difference. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run62.md). Study: [Mini desk run 62](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run62.md).

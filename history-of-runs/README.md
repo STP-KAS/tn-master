@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini voting deficit, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 04:08:51 +01:00. Every voting-deficit line in Mini runs 2 through 9 numbers 6102. Every logged work is 497326. Every deficit is that work times the integer square root of `k`. None differ. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-voting-deficit.md). Study: [Mini voting deficit](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-voting-deficit.md).
+
 ## Desk run 38, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. A new copy of the 41-row listener. One miner logged 223 submitted blocks and was stopped at 04:03:45.793 +01:00. The stop was set for a coloring selected-parent walk tip of at least 254. The read that stopped the miner reported tip 262. At 04:04:24.024 the copy had 264 rows and walk tip 262. No empty peer was launched. The original listener at 04:04:45.818 still had 41 rows and 2 differences. Not a rate. [Run report](2026-12-31-dagknight-desk-run38.md). Study: [run 38](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run38-tip262.md).

@@ -1,0 +1,19 @@
+> [tn-master](../README.md) · **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md)
+
+# Mini probe k values, Applied DAG Knight, 31 Dec 2026
+
+**Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning.
+
+Closed lab. No new mine. Counted at 05:18:18 +01:00. Mini runs 2 through 9. One host. Not two machines. Not a rate.
+
+Public copy: [Mini probe k values](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-probe-ks.md).
+
+Pin `9e266408ab010890f31fb47a17571628010686e4`.
+
+393 lines log a midpoint success. On every line the logged k equals low plus the floor of half the gap. None differ. The logged k values and their counts are 9 (6), 10 (9), 11 (12), 12 (21), 19 (15), 20 (15), 24 (15), 25 (6), 26 (12), 28 (15), 29 (12), 30 (15), 31 (3), 33 (12), 34 (24), 36 (42), 39 (12), 40 (54), 48 (54), 80 (3), 90 (3), 92 (3), 94 (12), and 96 (18).
+
+378 lines log an upper-bound success. The counts are k = 0 (210), 1 (18), 4 (3), 16 (27), 32 (48), 64 (54), and 128 (18). None of those 378 is at k = 2 or k = 8.
+
+1350 lines log a doubling probe. The counts are k = 0 (378), 1 (168), 2 (150), 4 (150), 8 (147), 16 (147), 32 (120), 64 (72), and 128 (18). Those 1350 include the 378 starts at k = 0. By run the mid counts are 39, 39, 39, 45, 45, 72, 51, and 63. The upper-bound counts are 39, 55, 36, 39, 54, 71, 45, and 39. The finding counts are 129, 199, 141, 159, 180, 242, 159, and 141.
+
+These counts are not the 357 well-formed stretches. A side of length 32 remains unmeasured. The watcher sample at 05:17:53 was 1222 MB free.

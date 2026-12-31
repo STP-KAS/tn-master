@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini probe k values, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 05:18:18 +01:00. 393 midpoint lines. On every line the logged k equals low plus the floor of half the gap. 378 upper-bound successes use only k = 0 (210), 1 (18), 4 (3), 16 (27), 32 (48), 64 (54), and 128 (18). None is at k = 2 or k = 8. 1350 doubling-probe lines include 150 at k = 2 and 147 at k = 8. These counts are not the 357 well-formed stretches. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-probe-ks.md). Study: [Mini probe k values](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-probe-ks.md).
+
 ## Mini dk::sp lists, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 05:09:47 +01:00. 2105 `dk::sp` lines. 1730 log an empty conflict-ordered parent list. 375 do not. By run the empty counts are 79, 505, 229, 135, 193, 207, 191, and 191. These lines are not the 142 sink-search comparisons. An independent read, written up at 05:16:35, agreed: 1730 empty, 375 non-empty, and every line one of those two forms. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-dksp-lists.md). Study: [Mini dk::sp lists](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-dksp-lists.md).

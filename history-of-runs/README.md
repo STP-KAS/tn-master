@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 25, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same order as run 24. No new mine. The original listener was stopped at 02:47:00.666 +01:00, copied, and was back at 02:47:03.434. The empty peer started at 02:47:03.750 while the copy port was closed. The copy started at 02:47:07.897. Server line 02:47:09.248. Connection line 02:47:35.866, 26.618 seconds later. At 02:47:36.881 the peer accepted 3, orphaned 36, and unorphaned 32. Processed window 35 blocks in 10.02s, 11 UTXO-validated. Compare at 02:47:48: copy 41 level-0 rows, fresh 37, same four absent groups as run 19. The original listener stayed at 41 and 2 selected-parent differences. No IBD line. Not a rate. Run 24 unorphaned 36 on this order. [Run report](2026-12-31-dagknight-desk-run25.md). Study: [run 25](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run25-dial-first-repeat.md).
+
 ## Desk run 24, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. The original listener was stopped at 02:44:22.709 +01:00, copied, and was back at 02:44:25.474. The empty peer started at 02:44:25.745 while the copy port was closed. The copy started at 02:44:29.848. Server line 02:44:31.137. Connection line 02:44:57.906, 26.769 seconds later. At 02:44:58.919 the peer accepted 3, orphaned 36, and unorphaned 36. Processed window 39 blocks, 14 UTXO-validated. Compare at 02:45:10: 41 level-0 rows on each side, 0 rows on only one side. The original listener stayed at 41 and 2 selected-parent differences. No IBD line. Not a rate. [Run report](2026-12-31-dagknight-desk-run24.md). Study: [run 24](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run24-dial-first.md).

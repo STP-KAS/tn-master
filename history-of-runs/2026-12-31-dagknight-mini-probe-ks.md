@@ -10,7 +10,7 @@ Public copy: [Mini probe k values](https://github.com/STP-KAS/kaspa-dagknight-st
 
 Pin `9e266408ab010890f31fb47a17571628010686e4`.
 
-393 lines log a midpoint success. On every line the logged k equals low plus the floor of half the gap. None differ. A second pass at 05:19:33 found that every `hi - low` is 1, 3, 7, 15, 31, or 63, with counts 78, 75, 96, 69, 57, and 18. On the 78 lines with difference 1, k equals low. On the other 315, k is strictly between low and hi. The logged k values and their counts are 9 (6), 10 (9), 11 (12), 12 (21), 19 (15), 20 (15), 24 (15), 25 (6), 26 (12), 28 (15), 29 (12), 30 (15), 31 (3), 33 (12), 34 (24), 36 (42), 39 (12), 40 (54), 48 (54), 80 (3), 90 (3), 92 (3), 94 (12), and 96 (18).
+393 lines log a midpoint success. On every line the logged k equals low plus the floor of half the gap. None differ. An independent read agreed. This sentence was written at 2026-12-31 05:20:32 +01:00. It agreed with the 393, the 0 formula failures, the mid k counts, the 378 upper-bound counts, the 1350 finding counts, and the by-run totals. That read did not recount the gaps. A second pass at 05:19:33 found that every `hi - low` is 1, 3, 7, 15, 31, or 63, with counts 78, 75, 96, 69, 57, and 18. On the 78 lines with difference 1, k equals low. On the other 315, k is strictly between low and hi. The logged k values and their counts are 9 (6), 10 (9), 11 (12), 12 (21), 19 (15), 20 (15), 24 (15), 25 (6), 26 (12), 28 (15), 29 (12), 30 (15), 31 (3), 33 (12), 34 (24), 36 (42), 39 (12), 40 (54), 48 (54), 80 (3), 90 (3), 92 (3), 94 (12), and 96 (18).
 
 378 lines log an upper-bound success. The counts are k = 0 (210), 1 (18), 4 (3), 16 (27), 32 (48), 64 (54), and 128 (18). None of those 378 is at k = 2 or k = 8.
 

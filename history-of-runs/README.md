@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 26, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same order as runs 24 and 25. No new mine. The original listener was stopped at 02:49:07.151 +01:00, copied, and was back at 02:49:09.804. The empty peer started at 02:49:10.065 while the copy port was closed. The copy started at 02:49:14.217. Server line 02:49:15.592. Connection line 02:49:42.216, 26.624 seconds later. Accepted 3 at 02:49:43.233. Orphaned 36 and unorphaned 32 at 02:49:43.234. Processed window 35 blocks in 10.01s, 17 UTXO-validated. Compare at 02:49:55: copy 41 level-0 rows, fresh 37, same four absent groups as run 19. The original listener stayed at 41 and 2 selected-parent differences. No IBD line. Not a rate. Of the three empty-peer-first attempts, one unorphaned 36 and two unorphaned 32. [Run report](2026-12-31-dagknight-desk-run26.md). Study: [run 26](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run26-dial-first-third.md).
+
 ## Desk run 25, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Same order as run 24. No new mine. The original listener was stopped at 02:47:00.666 +01:00, copied, and was back at 02:47:03.434. The empty peer started at 02:47:03.750 while the copy port was closed. The copy started at 02:47:07.897. Server line 02:47:09.248. Connection line 02:47:35.866, 26.618 seconds later. At 02:47:36.881 the peer accepted 3, orphaned 36, and unorphaned 32. Processed window 35 blocks in 10.02s, 11 UTXO-validated. Compare at 02:47:48: copy 41 level-0 rows, fresh 37, same four absent groups as run 19. The original listener stayed at 41 and 2 selected-parent differences. No IBD line. Not a rate. Run 24 unorphaned 36 on this order. [Run report](2026-12-31-dagknight-desk-run25.md). Study: [run 25](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run25-dial-first-repeat.md).

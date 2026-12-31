@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 66, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The existing 333-row store dialed the existing 342-row listener. No miner was started. No new directory was created. The listener had 342 coloring rows at 08:20:17.812 +01:00. The dialer had 333 coloring rows at 08:20:17.879. The listener walk tip at 08:20:20.994 was 331. The dialer walk tip at 08:20:21.066 was 331. The dialer launched at 08:20:22.164. Connected at 08:20:23.784. The IBD-started count was 0. The Accepted count was 0. At 08:21:18.056 the listener had 342 coloring rows. At 08:21:18.062 the dialer had 333 coloring rows. At 08:21:18.084 the compare reported 9 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run66.md). Study: [run 66](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run66-tip331-existing-333-dials-342.md).
+
 ## Mini reading of desk run 65, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 No new mine. Read at 08:19:33 +01:00. The existing 333-row store restarted as the listener. A new empty peer dialed it. No miner was started. A new directory was created for that peer. The pre-dial walk tip was coloring blue score 331. The peer log had an IBD-started line and a successful-completion line on the same millisecond as the line that says 331 blocks (100%). That completion is 134 ms after the IBD-started line. The Accepted count was 0. The compare reported 333 coloring rows on the listener and 333 on the new peer, with 0 rows only on the listener. A later read had the same two counts. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run65.md). Study: [Mini desk run 65](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run65.md).

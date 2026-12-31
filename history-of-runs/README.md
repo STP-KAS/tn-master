@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 20, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same chain as run 15. The listener was stopped at 02:33:32.819 +01:00, copied, and was back at 02:33:35 with 41 level-0 rows and 2 selected-parent differences. One empty datadir dialed the copy. At 02:33:38.610 it accepted 3, orphaned 36, and unorphaned 36. A compare at 02:33:50 was 41 and 41. One later block was stored by both sides: 42 and 42, fresh side still 2 selected-parent differences, max coloring blue-set 25. The original listener stayed at 41 and 2. No IBD line. Not a rate. Runs 17 through 19 unorphaned 32 on their attempts. [Run report](2026-12-31-dagknight-desk-run20.md). Study: [run 20](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run20-unorphan-36.md).
+
 ## Desk run 19, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Same chain as run 15. No new mine. One empty datadir dialed the listener at 02:26:26 +01:00. At 02:26:28.416 the log accepted 3 blocks via relay, orphaned 36, and unorphaned 32. The processed window is 35 blocks. Reads at 02:28:09 and 02:30:02: fresh store 37 level-0 rows, 0 selected-parent differences, max blue-set 1, every fresh row present in the source. The four absent rows are two blue-score-36 merges whose three direct parents are already in the fresh store, then blue scores 38 and 39. Three of the four are on a 16-row coloring selected-parent walk. No IBD line. The peer was still up at 02:30:02. Not a rate. This page does not say those four blocks cannot be downloaded. [Run report](2026-12-31-dagknight-desk-run19.md). Study: [run 19](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run19-missing-four.md).

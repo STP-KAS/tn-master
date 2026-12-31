@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini parent set, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 05:00:56 +01:00. 142 sink-search lines log `ne: false`. By run the counts are 15, 19, 14, 18, 23, 23, 15, and 15. Zero lines log `ne: true`, a parent-change retry, an invalid UTXO candidate, or a finality violation. On each run that count equals the selected-candidate count and the split-point count. 33 ordered-parent lines are the empty list. The other 109 open a list. These lines are not the 149 gap-free tie-breaks. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-parent-set.md). Study: [Mini parent set](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-parent-set.md).
+
 ## Mini winner hash, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 04:57:38 +01:00. On all 149 gap-free tie-breaks the logged winner is the lower witness score, then the smaller side hash. The logged index is that side's place in the side list. None differ. 83 have a unique minimum, and on 80 of those the winner is not the smallest hash. The other 66 are the stop class. The smaller hash wins on all 66, listed first on 46 and listed second on 20. All 180 reference lines log a horizon equal to the smaller of F and `(ell + 2)` squared. On 3 run-4 lines at `m = 1` that square is 9, F is 36, the scan covers 9, and the winner is the side scored -1. Those 3 are outside the 149. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-winner-hash.md). Study: [Mini winner hash](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-winner-hash.md).

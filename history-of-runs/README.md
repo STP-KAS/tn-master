@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 69, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 09:00:41 +01:00. The existing 341-row store dialed the existing 357-row listener. No miner was started. The listener walk tip was coloring blue score 355. The dialer walk tip was 339. The IBD-started count was 0. The Accepted count, the Orphaned count, and the Unorphaned count were each 1, and each is a count of lines. Both reads then had 365 coloring rows, with 0 rows only on the listener. An unstarted store still had 333. This reading does not say the dial caused those counts. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run69.md). Study: [Mini desk run 69](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run69.md).
+
 ## Desk run 69, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The existing 357-row store was restarted as the listener. The existing 341-row store dialed it. No miner was started. No new directory was created. The listener had 357 coloring rows at 08:52:03.744 +01:00. The dialer had 341 coloring rows at 08:52:03.810. The listener walk tip at 08:52:06.982 was 355. The dialer walk tip at 08:52:07.048 was 339. The dialer launched at 08:52:08.323. The dialer log says connected at 08:52:09.972. The IBD-started count was 0. The Accepted count was 1. The mark has a 10-second summary line. At 08:52:31.280 the listener had 365 coloring rows. At 08:52:31.283 the dialer had 365 coloring rows. At 08:52:31.310 the compare reported 0 rows only on the listener. A store whose process was not started read 333 coloring rows at 08:52:46.696. Not a rate. [Run report](2026-12-31-dagknight-desk-run69.md). Study: [run 69](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run69-tip355-dial-341.md).

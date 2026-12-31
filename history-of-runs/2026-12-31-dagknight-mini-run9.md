@@ -18,4 +18,6 @@ The listener database was opened again at 01:52:52. Block count still 92. Select
 
 Search at 01:50:16: `m = 33`, `g = 5`, `ell = 16`, sides 3, F of 34, scores 1, 34, and 34, winning rank 33. The score-1 side won on all three processes. That side is the listener chain, and the selected parent is that chain's tip. Logged `g(33) = 5` is `floor(sqrt(33))`. The dyadic width is 8. Logged `ell` is 16, which matches `floor(33/2)` and the dyadic `ell`. No side is logged at rank 34. Each process has four `m = 33` lines, three of them while the chains were joining.
 
-Lower-work at largest side 31, max-work at largest side 33 on run 8 and on this run, red list empty on each. A side of length 32 remains unmeasured. This page does not walk every level-0 row.
+A parent walk of the listener database at 02:07:07, block count still 92, reached 93 blocks: 1 with no parents, 91 with one parent, and 1 with three parents. The three-parent block has blue score 92, a red list of length 0, and the unique max-work coloring parent. No reached block has a lower-work coloring parent or a red list. The same counts were read at 02:06:47.
+
+Lower-work at largest side 31, max-work at largest side 33 on run 8 and on this run, red list empty on each. A side of length 32 remains unmeasured.

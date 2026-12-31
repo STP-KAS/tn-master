@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 30, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same copy as run 29. No new mine. At 03:18:43.563 +01:00 the copy still had 478 rows and 2 differences. A second empty peer logged IBD started at 03:18:44.869 and completed at 03:18:45.026, 157 ms. Same logged counts as run 29: 476 headers, 476 blocks, 450 UTXO-validated in the 10-second summary. At 03:19:06 both stores had 478 coloring rows and 0 rows on only one side. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run30.md). Study: [run 30](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run30-ibd-repeat.md).
+
 ## Desk run 29, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The original 41-row listener was copied and restarted, still 41 rows and 2 differences at 03:15:29.964 +01:00. The copy was mined to 478 rows by 03:15:30.028, still 2 differences, max coloring blue-set 25. An empty peer logged IBD started at 03:15:31.162 and completed at 03:15:31.343, 476 headers and 476 blocks, no error line. At 03:16:19 both stores had 478 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. Not a rate. [Run report](2026-12-31-dagknight-desk-run29.md). Study: [run 29](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run29-ibd-extended.md).

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 54, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. The existing copy was restarted. The existing peer store was restarted. No new directory was created. No miner was started. The mark's first line records the aim as a walk tip of 255. The peer store at 06:11:11.748 +01:00 had 37 coloring rows and, at 06:11:11.754, 0 selected-parent differences. The copy restart was launched at 06:11:12.286. At 06:11:14.863 the copy had 257 coloring rows. The walk tip at 06:11:14.892 was coloring blue score 255. The peer process launched at 06:11:15.111 and logged no IBD line. It logged orphaned 100 queued 100 at 06:11:16.709, then orphaned 100 queued 100 at 06:11:16.753, then accepted 2 at 06:11:17.760, then at 06:11:17.761 orphaned 18 and unorphaned 218. The 10-second summary logged 220 blocks and 219 UTXO-validated blocks. At 06:11:39.448 the fresh store had 257 coloring rows. At 06:11:39.485 the compare reported 0 rows only on the copy. The fresh store at 06:11:39.528 had 2 selected-parent differences. A later read at 06:11:54.739 had 257 coloring rows. Not a rate. [Run report](2026-12-31-dagknight-desk-run54.md). Study: [run 54](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run54-tip255-existing-peer.md).
+
 ## Mini trio targets 31, 27, and 27, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. One host. Recorded at 06:09:34 +01:00. A throttled attempt stopped at blockCount 0. The unthrottled attempt isolated block counts 31, 28, and 27. The healed sink was equal at block counts 86, 59, and 86. The highest virtual-parent blue score was 31. One later block was MAX_WORK on all three processes, selected-parent blue score 31. No blue score of 32 was recorded. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-r13.md). Study: [Mini trio r13](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-r13.md).

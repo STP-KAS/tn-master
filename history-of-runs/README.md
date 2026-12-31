@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini score 1, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Written at 03:31:00 +01:00. On this pin score 1 is the second-to-last scanned position. Every complete max-m stanza on runs 3, 4, 7, 8, and 9 scanned the whole reference and has one score of 1, so the last scanned block did not witness for that side. The lower-work merges stop earlier and have no score of 1. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-score-one.md). Study: [Mini score 1](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-score-one.md).
+
 ## Mini rank domain, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 03:28:44 +01:00. On this pin the tie-break keeps sides that qualify at the minimum width `m` and sides that qualify at `m + 1`. Every complete max-m stanza in Mini runs 2 through 9 logs only those ranks. Runs 2, 5, and 6 log two sides. Runs 3, 4, 7, 8, and 9 log three. Run 5 splits into 3 stanzas with both ranks at 19 and 12 with ranks 19 and 20. The stored parents are unchanged. A side of length 32 remains unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-rank-domain.md). Study: [Mini rank domain](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-rank-domain.md).

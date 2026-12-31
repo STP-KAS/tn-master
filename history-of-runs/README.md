@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini trio, largest side 33 with equal shorts 27, equal sink, lower-work parent, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. One host. A fresh datadir. Recorded at 07:18:01 +01:00. Attempt 1 isolated 33, 27, and 27. There is no miss line. The healed read had block count 87 on all three processes and the sink flag was true. Virtual-parent blue scores were 33, 27, and 27. One later block was LOWER_WORK, selected-parent blue score 27, max parent blue score 33, with 61 blues and 0 reds. Two parents shared that score, and the selected hash was not the smaller one. The 07:15:14 run, equal shorts 28 and 28, stored the max-work parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-side-33-shorts-27.md). Study: [Mini trio side 33 shorts 27](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-side-33-shorts-27.md).
+
 ## Mini trio, largest side 33 with equal shorts 28, equal sink, max-work parent, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. One host. A fresh datadir. Recorded at 07:15:14 +01:00. Attempt 1 isolated 33, 28, and 28. There is no miss line. The healed read had block count 89 on all three processes and the sink flag was true. Virtual-parent blue scores were 33, 28, and 28. One later block was MAX_WORK, selected-parent blue score 33, with 57 blues and 0 reds. The 06:58:56 run, equal shorts 26 and 26, stored a lower-work parent. Equal shorts of 27 and 27 remain unmeasured. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-side-33-shorts-28.md). Study: [Mini trio side 33 shorts 28](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-side-33-shorts-28.md).

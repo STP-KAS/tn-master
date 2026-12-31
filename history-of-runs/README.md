@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of getBlockDagInfo, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Recorded at 06:38:59 +01:00. On this pin, block count, header count, and virtual DAA come from one stats result. Tips and the sink are other calls, joined with that stats call. Virtual parents are read after the join. The healed read at 06:36:45 had block counts 69, 47, and 69 and one sink string. This page does not say the separate calls caused the 47. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-daginfo-fields.md). Study: [Mini getBlockDagInfo fields](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-daginfo-fields.md).
+
 ## Mini trio, one sink string and block counts 69, 47, and 69, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. One host. Recorded at 06:36:45 +01:00. Targets 22, 25, and 22. Isolated block counts 22, 25, and 22. The healed read had block counts 69, 47, and 69, and the script's sink flag was true. That flag compares sink strings. One later block was MAX_WORK on all three, selected-parent blue score 25, max parent blue score 25. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-counts-69-47.md). Study: [Mini trio counts 69 and 47](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-counts-69-47.md).

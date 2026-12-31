@@ -68,6 +68,10 @@ Closed lab. Same datadirs as run 15. No new blocks. Dialer C reopened 01:40:06 +
 
 Closed lab. Same listener as run 15. No new mine. Three empty datadirs, 01:41:39, 01:43:00, and 01:47:50 +01:00. Each stored 37 level-0 rows and 0 selected-parent differences. Each log accepted 3, orphaned 36, and unorphaned 32. The source stayed at 41 rows and the same 2 lower-work differences. The third attempt kept its peer up through 01:51:35. Not a rate. This page does not say the 4 orphaned blocks cannot be downloaded. [Run report](2026-12-31-dagknight-desk-run17.md). Study: [run 17](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run17-fresh-peer.md).
 
+## Desk run 18, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same chain as run 15. No new mine. The listener was stopped at 01:57:11 +01:00, copied, and was back at 01:57:14. A new process opened the copy. One empty datadir dialed only that copy. The copy read 41 level-0 rows and the same 2 lower-work differences. The fresh peer stored 37 rows and 0 differences. Log: accepted 3, orphaned 36, unorphaned 32, no IBD line. The peer was still up at 01:57:43. Not a rate. This page does not say the 4 orphaned blocks cannot be downloaded. [Run report](2026-12-31-dagknight-desk-run18.md). Study: [run 18](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run18-cold-copy.md).
+
 ## Public TN14 one-hour scale mix, 30 Dec 2026 (Grok Build)
 
 Same already-running public TN14 node, `kaspad 2.3.0-tn14.1`, synced, not restarted. One paced hour, 12:10:30 to 13:10:45. Regular rails: `p2pk` 55,651, `priority_5x` 55,684, `priority_25x` 55,508, `churn` 171, 167,014 submitted, 0 rejected. SilverScript families, each submitted, accepted, and confirmed, 0 rejected: `argent` 6,194, `ksd_swap` 6,176, `tictactoe` 5,075, `ksd_mint` 6,156, `agenc` 680, total 24,281. Counted total 191,295. Mempool samples 0 to 49, ended at 0. Free disk samples 42.23 GB to 50.06 GB. `payload_64k` and the PQ rails were not in this hour. Not a rate. [Run report](2026-12-30-tn14-scale-hour.md).

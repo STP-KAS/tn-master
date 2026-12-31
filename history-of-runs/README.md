@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini trio targets 31, 27, and 27, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. One host. Recorded at 06:09:34 +01:00. A throttled attempt stopped at blockCount 0. The unthrottled attempt isolated block counts 31, 28, and 27. The healed sink was equal at block counts 86, 59, and 86. The highest virtual-parent blue score was 31. One later block was MAX_WORK on all three processes, selected-parent blue score 31. No blue score of 32 was recorded. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-r13.md). Study: [Mini trio r13](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-r13.md).
+
 ## Mini one-above steps and m= counts, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Compared at 06:04:25 +01:00 from two published tables. On each of the seven files that need a one-above step, the source rank has equal returned-rank and `m =` counts. Those larger counts at 1, 4, 9, and 25 are on six other files, and those six need no one-above step. Equal counts are not a pairing. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-step-versus-m.md). Study: [Mini step versus m](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-step-versus-m.md).

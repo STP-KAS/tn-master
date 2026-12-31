@@ -490,3 +490,4 @@ Full detail: [consolidated field report, Sections 1–21](../docs/2026-12-20-tn1
 - [../repos/INDEX.md](../repos/INDEX.md): every run repo.
 
 Counters differ between periods; read [../METRICS.md](../METRICS.md) before comparing numbers.
+- [2026-12-31 — Applied DAG Knight Study: Linux Stage 6 (Runs 17–19, Method Challenge & SUMMARY.md)](2026-12-31-dagknight-linux-stage6-summary.md)

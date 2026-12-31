@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Desk run 19, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. Same chain as run 15. No new mine. One empty datadir dialed the listener at 02:26:26 +01:00. At 02:26:28.416 the log accepted 3 blocks via relay, orphaned 36, and unorphaned 32. The processed window is 35 blocks. Reads at 02:28:09 and 02:30:02: fresh store 37 level-0 rows, 0 selected-parent differences, max blue-set 1, every fresh row present in the source. The four absent rows are two blue-score-36 merges whose three direct parents are already in the fresh store, then blue scores 38 and 39. Three of the four are on a 16-row coloring selected-parent walk. No IBD line. The peer was still up at 02:30:02. Not a rate. This page does not say those four blocks cannot be downloaded. [Run report](2026-12-31-dagknight-desk-run19.md). Study: [run 19](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run19-missing-four.md).
+
 ## Mini side-33 loopback split, lighter sides 29, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Three loopback processes, 01:49:23–01:50:19 +01:00. Targets 32, 29, and 29. The listener stopped at 33. Both dialers stopped at 29. Sum 91. One merge block, blue score 92, red list 0, blue list 59. Coloring selected parent blue score 33, blue work 16411758, against two parents at 14422454. Search `m = 33`, sides 3, scores 1, 34, and 34, winning rank 33. Tip count went from 3 to 1. A side of length 32 was not measured. A later parent walk reached 93 blocks and found one three-parent block, blue score 92, the unique max-work parent, and no red list on any reached block. Lower-work at largest side 31, max-work at largest side 33. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-run9.md). Study: [Mini run 9](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-run9-side-33-gap4.md).

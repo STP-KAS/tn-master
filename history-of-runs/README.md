@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini returned ranks, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. No new mine. Counted at 05:25:37 +01:00. 378 searches parse from the rank-search lines. 210 return 0, 18 return 1, and 3 return 4. The other 147 return 9 or higher, and each leaves 5 unprobed. These logs do not return 8. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-returned-ranks.md). Study: [Mini returned ranks](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-returned-ranks.md).
+
 ## Desk run 49, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. A new copy of the 41-row listener. The mark's first line records the aim as a walk tip of 255. The miner was stopped at 05:22:36.732 +01:00 on a read of 215 submitted blocks and tip 254. The reread at 05:22:36.766 was still tip 254. Pulse 1's read at 05:22:37.006 recorded pulse-submitted 1 and tip 255. At 05:22:37.011 the copy had 257 coloring rows. The walk tip at 05:22:37.031 was coloring blue score 255. A quiet-log wait ended at 05:22:39.809 with quiet=True. The reread at 05:22:39.841 was still tip 255. The empty peer launched at 05:22:40.090 and logged no IBD line. It logged orphaned 100 queued 100 at 05:22:41.500, then orphaned 100 queued 100 at 05:22:41.542, then at 05:22:42.554 accepted 3, orphaned 52, and unorphaned 32. The 10-second summary logged 35 blocks and 11 UTXO-validated blocks. At 05:23:01.908 the fresh store had 37 coloring rows. At 05:23:01.932 the compare reported 220 rows only on the copy. The only missing score from 36 through 255 is 37. The fresh store at 05:23:02.883 had 0 selected-parent differences. A later read at 05:23:18.039 had 37 coloring rows. Not a rate. [Run report](2026-12-31-dagknight-desk-run49.md). Study: [run 49](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run49-tip255-quiet-hold.md).

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini trio, selected parent blue score 25, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. One host. Recorded at 06:31:56 +01:00. Targets 24, 24, and 24. Isolated block counts 24, 25, and 24. The healed sink was equal at block count 73 on all three processes. Virtual-parent blue scores were 24, 24, and 25. The first added block was MAX_WORK on all three, selected-parent blue score 25, max parent blue score 25. The second added block had one parent. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-score-25.md). Study: [Mini trio score 25](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-score-25.md).
+
 ## Mini trio, selected parent blue score 20 again, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. One host. Recorded at 06:27:07 +01:00. Targets 30, 30, and 20. Isolated block counts 30, 30, and 20. The healed sink was equal at block count 80 on all three processes. Virtual-parent blue scores were 30, 20, and 30. One later block was LOWER_WORK on all three, selected-parent blue score 20, max parent blue score 30. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-trio-score-20-repeat.md). Study: [Mini trio score 20 repeat](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-trio-score-20-repeat.md).

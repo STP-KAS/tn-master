@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 62, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 07:41:36 +01:00. Each store mined while the other process was down, then the second store dialed the listener. Both had 322 coloring rows and walk tip 320 before launch. The stops recorded 11 and 9 submitted blocks. No IBD-started line. The orphaned lines share one timestamp and say 8 and 10. Both stores then had 342 coloring rows. This page does not say 11 + 9 is the row difference. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run62.md). Study: [Mini desk run 62](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run62.md).
+
 ## Desk run 62, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. Each existing store mined while the other process was down. The second store then dialed the listener. No new directory was created. Both stores had 322 coloring rows and walk tip 320 before either process launched. The listener stop at 07:35:02.544 +01:00 recorded 11 submitted blocks. The listener then had 333 coloring rows at 07:35:02.692 and walk tip 331 at 07:35:02.713. The second stop at 07:35:09.981 recorded 9 submitted blocks. The second store then had 331 coloring rows at 07:35:10.142 and walk tip 329 at 07:35:10.163. The dial launched at 07:35:14.901. No IBD line on either log. The listener summary at 07:35:23.034 logged 9 blocks and 0 UTXO-validated blocks. The second summary at 07:35:26.481 logged 11 blocks and 11 UTXO-validated blocks. At 07:35:37.119 the listener had 342 coloring rows. At 07:35:37.125 the second store had 342 coloring rows. At 07:35:37.150 the compare reported 0 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run62.md). Study: [run 62](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run62-tip320-mine-apart.md).

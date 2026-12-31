@@ -4,15 +4,17 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
-<<<<<<< Updated upstream
-## Desk run 32, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+## Desk run 33, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
-Closed lab. A new copy of the 41-row listener. One miner logged 285 submitted blocks and was stopped at 03:32:40.015 +01:00. At 03:33:17.693 the copy had 327 rows and a coloring selected-parent walk tip at blue score 325. An empty peer logged IBD started at 03:33:21.318 and completed at 03:33:21.503, 185 ms, 325 headers and 325 blocks. The 10-second summary logged 325 blocks and 306 UTXO-validated blocks. At 03:33:35 both stores had 327 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:33:51.312 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run32.md). Study: [run 32](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run32-past-span.md).
-=======
+Closed lab. A new copy of the 41-row listener. One miner logged 231 submitted blocks and was stopped at 03:36:43.949 +01:00. At 03:37:17.593 the copy had 273 rows and a coloring selected-parent walk tip at blue score 271. An empty peer logged IBD started at 03:37:20.939 and completed at 03:37:21.048, 109 ms, 271 headers and 271 blocks. The 10-second summary logged 271 blocks and 245 UTXO-validated blocks. At 03:37:34 both stores had 273 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:37:47.783 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run33.md). Study: [run 33](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run33-mid-span.md).
+
 ## Mini scan classes, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. No new mine. Counted at 03:35:13 +01:00. 149 gap-free tie-breaks in Mini runs 2 through 9. 66 stop at `ell + 2` with every score at the horizon. 83 scan the whole horizon and have a score below it. No other shape. The three negative scores are outside that set. Not two machines. Not a rate. A side of length 32 remains unmeasured. [Run report](2026-12-31-dagknight-mini-scan-classes.md). Study: [Mini scan classes](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-scan-classes.md).
->>>>>>> Stashed changes
+
+## Desk run 32, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+Closed lab. A new copy of the 41-row listener. One miner logged 285 submitted blocks and was stopped at 03:32:40.015 +01:00. At 03:33:17.693 the copy had 327 rows and a coloring selected-parent walk tip at blue score 325. An empty peer logged IBD started at 03:33:21.318 and completed at 03:33:21.503, 185 ms, 325 headers and 325 blocks. The 10-second summary logged 325 blocks and 306 UTXO-validated blocks. At 03:33:35 both stores had 327 coloring rows and 0 rows on only one side. The fresh store's 2 differences are the lower-work pair. A later read of the copy at 03:33:51.312 still had 2 differences. The original listener stayed at 41 and 2. Not a rate. [Run report](2026-12-31-dagknight-desk-run32.md). Study: [run 32](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run32-past-span.md).
 
 ## Mini score 1, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 

@@ -4,6 +4,10 @@
 
 One index for every TN10 run we logged, newest first. Older pages stay where they were ([../history/](../history/README.md), [../history/storms/](../history/storms/README.md)) so existing links keep working. This page does not arm a run.
 
+## Mini reading of desk run 66, Applied DAG Knight, 31 Dec 2026 (Grok Build)
+
+No new mine. Read at 08:27:19 +01:00. The existing 333-row store dialed the existing 342-row listener. No miner was started. No new directory was created. Both walk tips were coloring blue score 331. The dialer log had a connected line and an IBD-started count of 0. The compare reported 342 and 333, with 9 rows only on the listener, at coloring blue scores 321 through 329, off the coloring selected-parent walk. A later read had the same two counts. This host did not repeat the dial. Not two machines. Not a rate. [Run report](2026-12-31-dagknight-mini-desk-run66.md). Study: [Mini desk run 66](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/mini/2026-12-31-desk-run66.md).
+
 ## Desk run 66, Applied DAG Knight, 31 Dec 2026 (Grok Build)
 
 Closed lab. The existing 333-row store dialed the existing 342-row listener. No miner was started. No new directory was created. The listener had 342 coloring rows at 08:20:17.812 +01:00. The dialer had 333 coloring rows at 08:20:17.879. The listener walk tip at 08:20:20.994 was 331. The dialer walk tip at 08:20:21.066 was 331. The dialer launched at 08:20:22.164. Connected at 08:20:23.784. The IBD-started count was 0. The Accepted count was 0. At 08:21:18.056 the listener had 342 coloring rows. At 08:21:18.062 the dialer had 333 coloring rows. At 08:21:18.084 the compare reported 9 rows only on the listener. Not a rate. [Run report](2026-12-31-dagknight-desk-run66.md). Study: [run 66](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2026-12-31-run66-tip331-existing-333-dials-342.md).

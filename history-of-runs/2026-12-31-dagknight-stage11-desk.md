@@ -66,3 +66,14 @@ After the [Run 76 cross-audit](https://github.com/STP-KAS/kaspa-dagknight-study/
 - **Delay series:** Runs 74a, 74b, 75, 75c and 76 are not a controlled dose series. They ran in separate sessions, only Run 76 interleaved DK and GD, and sample sizes differ. There is no data between 500 and 667 ms, and no threshold is claimed between them.
 
 The Run 76 CSV was backfilled with start times, per-trial topology and covariates. Two of the three DK onsets began on a single node. MC-18 Amendment 21 sets Run 29b to symmetric 1000 ms; Amendment 22 pre-registers, as plans only, runs at symmetric 583 ms and on a 500/500/1000 ms 3-cycle with no hub, both after Run 29b, with Run 72 last.
+
+## 2027-01-01, 16:00 Brussels — decision: clean restart of measured DAG Knight runs on desk and Mini
+
+We chose to start a clean measured series on desk and Mini only, retaining all earlier reports, data and commits. This was a documentation-only change: no nodes or trials were started.
+
+- **Exploratory, superseded:** every Linux-box run (Stages 1–10 and TN10 ops2's Runs 26, 28 and 31) and every `--connect` star run (the Stage 11 star runs). Reasons: the star topology; Linux VM freezes and balloon reclaim ([987b6b5](https://github.com/STP-KAS/kaspa-dagknight-study/commit/987b6b5)), which make Linux CPU readings untrustworthy even outside the freezes; and route-full being a miner-RPC measure. Superseded reports carry a one-line banner; their original content is unchanged.
+- **Pilot basis:** desk symmetric runs 74a/74b, 75/75c and 76, with verified topology and their known limits. They are not pooled with the confirmatory series.
+- **Confirmatory series:** desk and Mini only, under [MC-24](https://github.com/STP-KAS/kaspa-dagknight-study/blob/a0c31f186f1b53e090c3accb14a990c8b637ca30/audits/MC-24-confirmatory-series-preregistration.md), which carries the Amendment 23 and 26 rules. Each phase uses pre-registration, seeded interleaving, a per-trial DK marker, Amendment 23 host telemetry and gate, and node-state primary endpoints. The Linux box is never used for trials.
+- **Order:** Amendment 26 (1000 ms interleaved repeat), Run 29b timers, Amendment 24 adaptation (k logging, latency steps), Amendment 22 (583 ms, no-hub asymmetric), Amendment 25 (jitter/loss, partition-heal, withheld release), then two-host Run 72 with Mini (one private Mini node, RAM gate at least 1.5 GB).
+
+Study commit: [a0c31f1](https://github.com/STP-KAS/kaspa-dagknight-study/commit/a0c31f186f1b53e090c3accb14a990c8b637ca30). [Disclaimer](../DISCLAIMER.md).

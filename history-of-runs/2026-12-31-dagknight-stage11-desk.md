@@ -42,3 +42,13 @@ The delay-dependent DAG Knight backlog or storm results recorded here hold only 
 "Rule not met" means no storms were observed (0/10, exact 95% upper bound 30.8%), not no effect. Symmetric 500 ms DK still showed 2.2x the CPU, about 10x the steady-state lag (30.25 vs 3.00 blocks) and about 18x the settle time (12.1 vs 0.65 s). 74b changed two factors together (it removed the hub and halved the maximum pairwise delay), so Run 75 is what separates them.
 
 - **Run 75, symmetric desk4 DK, 1000 ms per link, 5 trials** (`kaspa-dagknight-study` [`4ea85ae`](https://github.com/STP-KAS/kaspa-dagknight-study/commit/4ea85ae4db8613e66fc46ca71a4942c9645ec3ab), [report](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2027-01-01-run75-stage11-sym-1000ms.md)): Amendment 16 descriptive cross-check, no added arm. Onset 5/5, route-full rejects 5/5 (median 516), storms 4/5, converged 0/5. Median CPU 129 ms/block, median max tips 69. Symmetric 1000 ms reproduces the backlog that symmetric 500 ms did not. Run 29b delay set to 1000 ms.
+
+## Follow-up correction (2027-01-01, 09:55 Brussels)
+
+This dated follow-up narrows three sentences in the correction note above. The earlier text is left in place.
+
+- The earlier delay-dependent DAG Knight backlog and storm results were obtained on the star topology (`--connect`, `inbound_limit = 0`), with an effective delay of about twice the link delay on the node 2 to node 3 pair. They were not reproduced at 500 ms per link on the symmetric 3-cycle (Run 74b). Run 75 shows that backlog also occurs on the symmetric 3-cycle at 1000 ms per link.
+- In Run 74b, among the four pre-registered primary endpoints, only CPU ms/block differed (median 9.485 vs 4.32). Steady-state lag and settle time, which are not primary endpoints, also differed.
+- Run 74b changed two factors together (it removed the hub and halved the maximum pairwise delay). Run 75 shows that a hub is not necessary for backlog at 1000 ms per link. Run 75 does not separate the two factors at 500 ms: it set all three links to 1000 ms, so its mean pairwise delay is about 1000 ms, against about 667 ms in the 500 ms star, and it had no GHOSTDAG arm. Run 75c is the pre-registered GHOSTDAG control at symmetric 1000 ms.
+
+See [audits/grok-bot-cross-audit-run75.md](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/audits/grok-bot-cross-audit-run75.md) (`4c75368`).

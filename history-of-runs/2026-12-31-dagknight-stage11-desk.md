@@ -33,3 +33,8 @@
 
 - **MC-18 Amendment 17** (`kaspa-dagknight-study` [`5d883e4`](https://github.com/STP-KAS/kaspa-dagknight-study/commit/5d883e40a4fc76a268d8b669f567b7064b366ff6)): deviation record for the mid-run addPeer retry in Run 74b; two h2 handshake failures logged as an open harness issue.
 - **Run 74b symmetric desk4 DK 500 vs 300 ms** (`kaspa-dagknight-study` [`bcb7ba2`](https://github.com/STP-KAS/kaspa-dagknight-study/commit/bcb7ba2ab714d5e72a4764f4c157f13f90e379de)): 20/20. Amendment 9 rule not met. Only CPU ms/block differs (median 9.485 vs 4.32, Holm 4.33e-5). Route-full and found-minus-realized BPS are 0 in every trial; max tips Holm 0.418; onset 0/10 and 0/10. Debug marker trial logged Dagknight selected candidate lines (145/145/126).
+
+
+## Correction note (2027-01-01, 09:20 Brussels)
+
+The delay-dependent DAG Knight backlog or storm results recorded here hold only for the star topology used by the earlier 3-node harness. In that harness, nodes 2 and 3 were started with `--connect`, which sets `inbound_limit = 0` (`kaspad/src/daemon.rs:566-568`), so the nodes formed a star centered on node 1, and the node 2 to node 3 pair had an effective delay of about twice the configured link delay. On the symmetric 3-cycle, Run 74b found no backlog at 500 ms: route-full rejects 0 in all 20 trials, onset 0/10 at 500 ms and 0/10 at 300 ms, and only CPU ms/block differed. See [stage11/asymmetric-star-root-cause.md](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/stage11/asymmetric-star-root-cause.md) (`53057ba`) and [Run 74b](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2027-01-01-run74b-stage11-sym-confirm.md) (`bcb7ba2`).

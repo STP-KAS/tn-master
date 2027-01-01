@@ -9,3 +9,8 @@
 - **Reading:** shared-core contention is associated with the 150 ms DK lag regime, but it is not necessary for a DK tip storm, because storms occurred with dedicated cores. Each node shared two cores with its miner, and there was no unpinned control at 300 or 500 ms, so delay and the core cap are not separated.
 - **Onset:** in the pinned storms checked, block-count lag above 100 appeared before or near the first tip count of 10 or more.
 - **Method self-challenge:** recorded in `audits/method-challenge.md` section 9.
+
+
+## Correction note (2027-01-01, 09:20 Brussels)
+
+The delay-dependent DAG Knight backlog or storm results recorded here hold only for the star topology used by the earlier 3-node harness. In that harness, nodes 2 and 3 were started with `--connect`, which sets `inbound_limit = 0` (`kaspad/src/daemon.rs:566-568`), so the nodes formed a star centered on node 1, and the node 2 to node 3 pair had an effective delay of about twice the configured link delay. On the symmetric 3-cycle, Run 74b found no backlog at 500 ms: route-full rejects 0 in all 20 trials, onset 0/10 at 500 ms and 0/10 at 300 ms, and only CPU ms/block differed. See [stage11/asymmetric-star-root-cause.md](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/stage11/asymmetric-star-root-cause.md) (`53057ba`) and [Run 74b](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2027-01-01-run74b-stage11-sym-confirm.md) (`bcb7ba2`).

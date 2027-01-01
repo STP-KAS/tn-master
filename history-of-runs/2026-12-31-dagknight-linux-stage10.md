@@ -10,3 +10,8 @@
 - **H3 refuted** for lag above 100 before onset and for a large unorphan burst. Lag above 100 preceded onset in 11 of 12 DK storms, not in unpinned DK 500 ms trial 4.
 - **Invalid merkle root:** observed again in unpinned trials, on the body-validation path `BadMerkleRoot`. Characterized as an observation, not a vulnerability claim. Cause not established.
 - Desk and Mini were not used.
+
+
+## Correction note (2027-01-01, 09:20 Brussels)
+
+The delay-dependent DAG Knight backlog or storm results recorded here hold only for the star topology used by the earlier 3-node harness. In that harness, nodes 2 and 3 were started with `--connect`, which sets `inbound_limit = 0` (`kaspad/src/daemon.rs:566-568`), so the nodes formed a star centered on node 1, and the node 2 to node 3 pair had an effective delay of about twice the configured link delay. On the symmetric 3-cycle, Run 74b found no backlog at 500 ms: route-full rejects 0 in all 20 trials, onset 0/10 at 500 ms and 0/10 at 300 ms, and only CPU ms/block differed. See [stage11/asymmetric-star-root-cause.md](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/stage11/asymmetric-star-root-cause.md) (`53057ba`) and [Run 74b](https://github.com/STP-KAS/kaspa-dagknight-study/blob/main/runs/2027-01-01-run74b-stage11-sym-confirm.md) (`bcb7ba2`).

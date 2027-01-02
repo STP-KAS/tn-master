@@ -77,3 +77,16 @@ We chose to start a clean measured series on desk and Mini only, retaining all e
 - **Order:** Amendment 26 (1000 ms interleaved repeat), Run 29b timers, Amendment 24 adaptation (k logging, latency steps), Amendment 22 (583 ms, no-hub asymmetric), Amendment 25 (jitter/loss, partition-heal, withheld release), then two-host Run 72 with Mini (one private Mini node, RAM gate at least 1.5 GB).
 
 Study commit: [a0c31f1](https://github.com/STP-KAS/kaspa-dagknight-study/commit/a0c31f186f1b53e090c3accb14a990c8b637ca30). [Disclaimer](../DISCLAIMER.md).
+
+## 2027-01-02, 13:17 Brussels — Amendment 29 A28 parent-set Stage 1 (GD, DK baseline, DK v2.1), desk
+
+Closed private devnet on desk, three nodes, symmetric 1000 ms, 300 s active window, vp-quiescence settle gate (900 s cap). Pre-registration: [Amendment 29](https://github.com/STP-KAS/kaspa-dagknight-study/blob/61685c9/docs/amendments/amendment-29-a28-parent-set-v21.md). Stage 1 ran 15 trials from 09:26:59 to 12:30:55 Brussels. Report: [Stage 1 report](https://github.com/STP-KAS/kaspa-dagknight-study/blob/d48791a/desk/a28-v21/stage1/2027-01-02-a28-v21-stage1-report.md) (commit `d48791a`).
+
+- Sinks equal at settle: GD 5/5, DK baseline 2/5, DK v2.1 5/5. vp-quiescent reached: GD 5/5, DK 3/5, DK v2.1 5/5.
+- Median CPU ms/block: GD 4.66, DK 322.04, DK v2.1 324.23. Median max tips: GD 4, DK 69, DK v2.1 70. Median avg lag: GD 51.3, DK 133.3, DK v2.1 97.4.
+- Virtual chain equal: GD 5/5, DK 2/5, DK v2.1 5/5. DK v2.1 post-sink fallback rate 9 / 11,695 = 0.077%.
+- Holm across the three primary endpoints, DK v2.1 vs DK baseline: E1 sinks equal raw p 0.1667, Holm 0.50; E2 CPU raw p 0.6905, Holm 1.00; E3 max tips raw p 0.8413, Holm 1.00. Nothing significant; Stage 1 is inconclusive.
+- Anomaly: DK t4 (54.69 ms/block, 23 tips) and DK t5 (12.01 ms/block, 4 tips) were checked for a host outage or harness artefact first. Host capture completed with planned exits, the baseline binary and DAG Knight log markers were present, and miners ran normally. Both are kept in the primary analysis. They look like real baseline-DK trials with a narrow DAG in the active window that then failed to settle within 900 s and ended with unequal sinks. The cause is not established.
+- Stage 2 (trials 6 to 10 per arm, same harness, separate output file) was launched on desk at 13:17:48 Brussels. Expected finish about 16:25 Brussels, later if several trials reach the settle cap.
+
+[Disclaimer](../DISCLAIMER.md).
